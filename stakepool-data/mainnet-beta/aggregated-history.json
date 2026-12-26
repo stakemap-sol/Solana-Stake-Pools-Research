@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "cluster": "mainnet-beta",
-  "generated_at": "2026-12-26T00:48:35Z",
-  "registry_source_url": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/main/stakepool-data/mainnet-beta/1125/mainnet-beta-analysis-20261226-023954.json",
+  "generated_at": "2026-12-26T18:50:03Z",
+  "registry_source_url": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/main/stakepool-data/mainnet-beta/1125/mainnet-beta-analysis-20261226-195003.json",
   "last_aggregated_epoch": 1124,
   "epochs_count": 305,
   "name_remap": {},
@@ -251284,6 +251284,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -251768,7 +251775,7 @@
         },
         "FIREDANCER": {
           "active_lamports": 5411936344,
-          "activating_lamports": 0,
+          "activating_lamports": 874999998333760,
           "deactivating_lamports": 0,
           "validator_count": 1
         },
@@ -251894,7 +251901,7 @@
         },
         "OTHER": {
           "active_lamports": 330337572671140000,
-          "activating_lamports": 1167938693402261,
+          "activating_lamports": 292938695068501,
           "deactivating_lamports": 1832239748657827,
           "validator_count": 649
         },
@@ -252508,6 +252515,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -252991,7 +253005,7 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5412672728,
+          "active_lamports": 875005411006488,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
@@ -253117,7 +253131,7 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 329708276700252540,
+          "active_lamports": 328833276701918700,
           "activating_lamports": 1047973567151015,
           "deactivating_lamports": 1709348213018872,
           "validator_count": 654
@@ -253732,6 +253746,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -254215,7 +254236,7 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5413408920,
+          "active_lamports": 875124423204227,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
@@ -254341,7 +254362,7 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 329234742617260600,
+          "active_lamports": 328359623607465300,
           "activating_lamports": 972437628130181,
           "deactivating_lamports": 510946161044055,
           "validator_count": 654
@@ -254956,6 +254977,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -255439,7 +255467,7 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5414145038,
+          "active_lamports": 875243423253295,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
@@ -255565,7 +255593,7 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 329732451155381400,
+          "active_lamports": 328857213146273150,
           "activating_lamports": 192575050564187,
           "deactivating_lamports": 1009156026582681,
           "validator_count": 656
@@ -256180,6 +256208,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -256663,9 +256698,9 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5414879576,
+          "active_lamports": 875362167888083,
           "activating_lamports": 0,
-          "deactivating_lamports": 0,
+          "deactivating_lamports": 100000000000000,
           "validator_count": 1
         },
         "FORWARD_SOL": {
@@ -256789,9 +256824,9 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 328954250014005400,
+          "active_lamports": 328078893260996860,
           "activating_lamports": 194091014772260,
-          "deactivating_lamports": 214268923888342,
+          "deactivating_lamports": 114268923888342,
           "validator_count": 656
         },
         "PHANTOM_POOL": {
@@ -257404,6 +257439,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -257887,10 +257929,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5415616214,
-          "activating_lamports": 0,
-          "deactivating_lamports": 0,
-          "validator_count": 1
+          "active_lamports": 775467648187572,
+          "activating_lamports": 100000000000000,
+          "deactivating_lamports": 100000000000000,
+          "validator_count": 6
         },
         "FORWARD_SOL": {
           "active_lamports": 2795341187511746,
@@ -258013,9 +258055,9 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 328984119367624450,
-          "activating_lamports": 766709394524754,
-          "deactivating_lamports": 338776484250649,
+          "active_lamports": 328208657135053060,
+          "activating_lamports": 666709394524754,
+          "deactivating_lamports": 238776484250649,
           "validator_count": 652
         },
         "PHANTOM_POOL": {
@@ -258628,6 +258670,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -259111,10 +259160,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5416351832,
-          "activating_lamports": 0,
-          "deactivating_lamports": 0,
-          "validator_count": 1
+          "active_lamports": 775559399045150,
+          "activating_lamports": 96000000000000,
+          "deactivating_lamports": 100000000000000,
+          "validator_count": 9
         },
         "FORWARD_SOL": {
           "active_lamports": 2795754953007129,
@@ -259237,9 +259286,9 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 329560287105682100,
-          "activating_lamports": 741062729635114,
-          "deactivating_lamports": 475997536369312,
+          "active_lamports": 328784733122988860,
+          "activating_lamports": 645062729635114,
+          "deactivating_lamports": 375997536369312,
           "validator_count": 653
         },
         "PHANTOM_POOL": {
@@ -259852,6 +259901,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -260335,10 +260391,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5417088458,
-          "activating_lamports": 0,
-          "deactivating_lamports": 0,
-          "validator_count": 1
+          "active_lamports": 771651276373925,
+          "activating_lamports": 100000000000000,
+          "deactivating_lamports": 100000000000000,
+          "validator_count": 14
         },
         "FORWARD_SOL": {
           "active_lamports": 2796167749788202,
@@ -260461,9 +260517,9 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 329919292200411650,
-          "activating_lamports": 602490128420803,
-          "deactivating_lamports": 877815315624553,
+          "active_lamports": 329147646341126140,
+          "activating_lamports": 502490128420803,
+          "deactivating_lamports": 777815315624553,
           "validator_count": 650
         },
         "PHANTOM_POOL": {
@@ -261076,6 +261132,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -261559,10 +261622,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5417854666,
-          "activating_lamports": 0,
-          "deactivating_lamports": 0,
-          "validator_count": 1
+          "active_lamports": 771743383527355,
+          "activating_lamports": 100000000000000,
+          "deactivating_lamports": 100000000000000,
+          "validator_count": 19
         },
         "FORWARD_SOL": {
           "active_lamports": 2796567789105672,
@@ -261685,9 +261748,9 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 329676825242268200,
-          "activating_lamports": 373159107477096,
-          "deactivating_lamports": 1621648055997977,
+          "active_lamports": 328905087276595500,
+          "activating_lamports": 273159107477096,
+          "deactivating_lamports": 1521648055997977,
           "validator_count": 651
         },
         "PHANTOM_POOL": {
@@ -262300,6 +262363,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -262783,10 +262853,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5418641758,
+          "active_lamports": 771837641729817,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 19
         },
         "FORWARD_SOL": {
           "active_lamports": 2796976628828953,
@@ -262909,7 +262979,7 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 328473346238251700,
+          "active_lamports": 327701514015163600,
           "activating_lamports": 887703931870240,
           "deactivating_lamports": 951718032420997,
           "validator_count": 654
@@ -263524,6 +263594,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -264007,10 +264084,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5419434364,
+          "active_lamports": 771942891391359,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 19
         },
         "FORWARD_SOL": {
           "active_lamports": 2797390490967834,
@@ -264133,7 +264210,7 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 328468805104204160,
+          "active_lamports": 327696867632247300,
           "activating_lamports": 194692854644739,
           "deactivating_lamports": 203694258982059,
           "validator_count": 654
@@ -264748,6 +264825,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -265231,10 +265315,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5420163664,
-          "activating_lamports": 0,
+          "active_lamports": 772047603609568,
+          "activating_lamports": 104070149164591,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 2797807158746291,
@@ -265357,8 +265441,8 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 328509805049269760,
-          "activating_lamports": 432201287548281,
+          "active_lamports": 327737762865823900,
+          "activating_lamports": 328131138383690,
           "deactivating_lamports": 1381081061406662,
           "validator_count": 654
         },
@@ -265972,6 +266056,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -266455,10 +266546,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5420869450,
+          "active_lamports": 876218363745468,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 2798191017685174,
@@ -266581,7 +266672,7 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 327617733222600770,
+          "active_lamports": 326741520279724600,
           "activating_lamports": 742689506304887,
           "deactivating_lamports": 607861490251986,
           "validator_count": 651
@@ -267196,6 +267287,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -267679,10 +267777,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5421562182,
+          "active_lamports": 876331651191171,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 2898645297364220,
@@ -267805,7 +267903,7 @@
           "validator_count": 135
         },
         "OTHER": {
-          "active_lamports": 327810552349911230,
+          "active_lamports": 326934226120281900,
           "activating_lamports": 959223918819028,
           "deactivating_lamports": 1590599411724310,
           "validator_count": 656
@@ -268420,6 +268518,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -268903,10 +269008,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5422262292,
+          "active_lamports": 876448109765283,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 2899069588050479,
@@ -269029,7 +269134,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 327877551959227000,
+          "active_lamports": 327001109271723900,
           "activating_lamports": 772641574160607,
           "deactivating_lamports": 2159476188005919,
           "validator_count": 654
@@ -269644,6 +269749,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -270127,10 +270239,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5423042038,
+          "active_lamports": 876570911928841,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 2899441821159394,
@@ -270253,7 +270365,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 326632219344259500,
+          "active_lamports": 325755653855372740,
           "activating_lamports": 1437673612810169,
           "deactivating_lamports": 3119609021548658,
           "validator_count": 655
@@ -270868,6 +270980,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -271351,10 +271470,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5423755578,
+          "active_lamports": 876689371217896,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 2899869934941952,
@@ -271477,7 +271596,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 325126676492199200,
+          "active_lamports": 324249992544736640,
           "activating_lamports": 302730250491248,
           "deactivating_lamports": 206937995664529,
           "validator_count": 655
@@ -272092,6 +272211,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -272575,10 +272701,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5424493522,
+          "active_lamports": 876808535743396,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 2900099853474542,
@@ -272701,7 +272827,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 325228947341378940,
+          "active_lamports": 324352144230128900,
           "activating_lamports": 986882048969186,
           "deactivating_lamports": 331403236331553,
           "validator_count": 655
@@ -273316,6 +273442,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -273799,10 +273932,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5425206614,
+          "active_lamports": 876925956435137,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 2900517184574007,
@@ -273925,7 +274058,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 325954126198779000,
+          "active_lamports": 325077205667550600,
           "activating_lamports": 1410975943662514,
           "deactivating_lamports": 1705178148831492,
           "validator_count": 653
@@ -274540,6 +274673,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -275023,10 +275163,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5425927154,
+          "active_lamports": 877045376498589,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 3050932257202990,
@@ -275149,7 +275289,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 326056856031418800,
+          "active_lamports": 325179816080847300,
           "activating_lamports": 923237083514422,
           "deactivating_lamports": 2620275320906997,
           "validator_count": 651
@@ -275764,6 +275904,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -276247,10 +276394,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5426664458,
+          "active_lamports": 877165215209092,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 3151366468645406,
@@ -276373,7 +276520,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 324415689285728640,
+          "active_lamports": 323538529497184000,
           "activating_lamports": 1363156726428134,
           "deactivating_lamports": 3640153717119666,
           "validator_count": 653
@@ -276988,6 +277135,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -277471,10 +277625,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5427380920,
+          "active_lamports": 877283148798768,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 3151817804637539,
@@ -277597,7 +277751,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 322270308875729340,
+          "active_lamports": 321393031154311300,
           "activating_lamports": 3974836990892452,
           "deactivating_lamports": 512476906694834,
           "validator_count": 656
@@ -278212,6 +278366,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -278695,10 +278856,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5428134404,
+          "active_lamports": 877404265866308,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 3152274004819452,
@@ -278821,7 +278982,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 326241559698420400,
+          "active_lamports": 325364160860688600,
           "activating_lamports": 229869596488913,
           "deactivating_lamports": 460453431371972,
           "validator_count": 657
@@ -279436,6 +279597,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -279919,10 +280087,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5428840748,
+          "active_lamports": 877522033284637,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 3152799731979206,
@@ -280045,7 +280213,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 326120739543888960,
+          "active_lamports": 325243222939445060,
           "activating_lamports": 375908080011340,
           "deactivating_lamports": 199606955005098,
           "validator_count": 658
@@ -280660,6 +280828,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -281143,10 +281318,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5429594930,
+          "active_lamports": 877642951151572,
           "activating_lamports": 0,
-          "deactivating_lamports": 0,
-          "validator_count": 1
+          "deactivating_lamports": 42073119876903,
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 3153249903084757,
@@ -281269,9 +281444,9 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 326328313003226300,
+          "active_lamports": 325450675481669800,
           "activating_lamports": 900300367929034,
-          "deactivating_lamports": 544408463431392,
+          "deactivating_lamports": 502335343554489,
           "validator_count": 660
         },
         "PHANTOM_POOL": {
@@ -281884,6 +282059,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -282367,10 +282549,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5430326474,
+          "active_lamports": 835683701729811,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3153701471095431,
@@ -282493,7 +282675,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 326699823155040060,
+          "active_lamports": 325864144883636740,
           "activating_lamports": 691060476746857,
           "deactivating_lamports": 1818455090259721,
           "validator_count": 661
@@ -283108,6 +283290,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -283591,10 +283780,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5431078672,
-          "activating_lamports": 0,
+          "active_lamports": 835798360326730,
+          "activating_lamports": 42081902630089,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3154161036790131,
@@ -283717,8 +283906,8 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 325610730665886660,
-          "activating_lamports": 1704717193262247,
+          "active_lamports": 324774937736638400,
+          "activating_lamports": 1662635290632158,
           "deactivating_lamports": 1760926902939996,
           "validator_count": 662
         },
@@ -284332,6 +284521,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -284815,10 +285011,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5431785688,
+          "active_lamports": 877991466168091,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3154626641975164,
@@ -284941,7 +285137,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 325627725967531900,
+          "active_lamports": 324749739933149300,
           "activating_lamports": 576562050732920,
           "deactivating_lamports": 1489985204419725,
           "validator_count": 661
@@ -285556,6 +285752,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -286039,10 +286242,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5432508124,
+          "active_lamports": 878109076977110,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3155092444895263,
@@ -286165,7 +286368,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 325232160474456300,
+          "active_lamports": 324354056829987200,
           "activating_lamports": 667309042626462,
           "deactivating_lamports": 3541220688040826,
           "validator_count": 661
@@ -286780,6 +286983,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -287263,10 +287473,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5433263574,
+          "active_lamports": 878229428345218,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 4040436948979154,
@@ -287389,7 +287599,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 322514807251824830,
+          "active_lamports": 321636583256743000,
           "activating_lamports": 438240541635600,
           "deactivating_lamports": 849169212093413,
           "validator_count": 660
@@ -288004,6 +288214,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -288487,10 +288704,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5433963764,
+          "active_lamports": 878346282585232,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 4041144440981944,
@@ -288613,7 +288830,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 322281097032447040,
+          "active_lamports": 321402756183825600,
           "activating_lamports": 385017163715058,
           "deactivating_lamports": 529130570596457,
           "validator_count": 662
@@ -289228,6 +289445,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -289711,10 +289935,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5434709564,
+          "active_lamports": 878468960344573,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 4041751487110291,
@@ -289837,7 +290061,7 @@
           "validator_count": 134
         },
         "OTHER": {
-          "active_lamports": 322355108162316200,
+          "active_lamports": 321476644636681150,
           "activating_lamports": 464803875433106,
           "deactivating_lamports": 947858743115081,
           "validator_count": 661
@@ -290452,6 +290676,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -290935,10 +291166,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5435450910,
+          "active_lamports": 878589786804513,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 4042337478789986,
@@ -291061,7 +291292,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 321960630232173060,
+          "active_lamports": 321082045880819460,
           "activating_lamports": 711500944278276,
           "deactivating_lamports": 2852571780481061,
           "validator_count": 642
@@ -291676,6 +291907,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -292159,10 +292397,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5436195314,
+          "active_lamports": 878711171911353,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3937171000813379,
@@ -292285,7 +292523,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 320016945532738200,
+          "active_lamports": 319138239797021950,
           "activating_lamports": 2771890799662673,
           "deactivating_lamports": 493729226647724,
           "validator_count": 646
@@ -292900,6 +293138,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -293383,10 +293628,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5436938450,
+          "active_lamports": 878830853986838,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3937636716324254,
@@ -293509,7 +293754,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 322343106885928400,
+          "active_lamports": 321464281468880200,
           "activating_lamports": 383358491920254,
           "deactivating_lamports": 438661795733695,
           "validator_count": 648
@@ -294124,6 +294369,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -294607,10 +294859,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5437653796,
+          "active_lamports": 878950294181985,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3938224638075890,
@@ -294733,7 +294985,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 322237931593627300,
+          "active_lamports": 321358986737099100,
           "activating_lamports": 540003414627440,
           "deactivating_lamports": 1275660972012599,
           "validator_count": 648
@@ -295348,6 +295600,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -295831,10 +296090,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5438414096,
+          "active_lamports": 879075572360057,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3938786742328265,
@@ -295957,7 +296216,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 321584714951659650,
+          "active_lamports": 320705644817713600,
           "activating_lamports": 229508564059809,
           "deactivating_lamports": 2882095404690726,
           "validator_count": 647
@@ -296572,6 +296831,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -297055,10 +297321,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5439148846,
+          "active_lamports": 879196572352835,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3939366621975706,
@@ -297181,7 +297447,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 318974153324302400,
+          "active_lamports": 318094962191098430,
           "activating_lamports": 595446771872928,
           "deactivating_lamports": 655605053934439,
           "validator_count": 646
@@ -297796,6 +298062,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -298279,10 +298552,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5439903860,
+          "active_lamports": 879319183950542,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3939942363037424,
@@ -298405,7 +298678,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 318948165429124200,
+          "active_lamports": 318068851685077500,
           "activating_lamports": 309839378878765,
           "deactivating_lamports": 991706034744480,
           "validator_count": 647
@@ -299020,6 +299293,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -299503,10 +299783,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5440636286,
+          "active_lamports": 879438513155586,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3940519369243695,
@@ -299629,7 +299909,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 319097970540783600,
+          "active_lamports": 318218537468264200,
           "activating_lamports": 552967267469308,
           "deactivating_lamports": 1846287447751569,
           "validator_count": 648
@@ -300244,6 +300524,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -300727,10 +301014,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5441376596,
+          "active_lamports": 879558966173537,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3941104834058270,
@@ -300853,7 +301140,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317836955340613500,
+          "active_lamports": 316957401815816800,
           "activating_lamports": 554178191421812,
           "deactivating_lamports": 313501751851473,
           "validator_count": 649
@@ -301468,6 +301755,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -301951,10 +302245,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5442128878,
+          "active_lamports": 879681004256445,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3942205192194164,
@@ -302077,7 +302371,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 318119062254782400,
+          "active_lamports": 317239386692655040,
           "activating_lamports": 396099294020703,
           "deactivating_lamports": 769963608311466,
           "validator_count": 649
@@ -302692,6 +302986,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -303175,10 +303476,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5442866248,
+          "active_lamports": 879801337327802,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3942788752933751,
@@ -303301,7 +303602,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317812481128386700,
+          "active_lamports": 316932685233925100,
           "activating_lamports": 233850786027719,
           "deactivating_lamports": 77968616689365,
           "validator_count": 642
@@ -303916,6 +304217,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -304399,10 +304707,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5443622262,
+          "active_lamports": 879926101045911,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3943378019428710,
@@ -304525,7 +304833,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 318009462525801700,
+          "active_lamports": 317129541868378100,
           "activating_lamports": 849539025543228,
           "deactivating_lamports": 177850949323011,
           "validator_count": 645
@@ -305140,6 +305448,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -305623,10 +305938,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5444359336,
+          "active_lamports": 880045704090162,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3943970639242778,
@@ -305749,7 +306064,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 319544808924761400,
+          "active_lamports": 318664768665030460,
           "activating_lamports": 994248071829310,
           "deactivating_lamports": 1580889972869824,
           "validator_count": 645
@@ -306364,6 +306679,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -306847,10 +307169,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5445144360,
+          "active_lamports": 880171251039592,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3944546738277124,
@@ -306973,7 +307295,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 319115577741333440,
+          "active_lamports": 318235411935438300,
           "activating_lamports": 959929441389942,
           "deactivating_lamports": 838112950137623,
           "validator_count": 647
@@ -307588,6 +307910,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -308071,10 +308400,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5445915156,
+          "active_lamports": 880292583325188,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3945196332562994,
@@ -308197,7 +308526,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 319319243094797400,
+          "active_lamports": 318438955957387600,
           "activating_lamports": 1172816668226102,
           "deactivating_lamports": 3038726058324873,
           "validator_count": 647
@@ -308812,6 +309141,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -309295,10 +309631,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5446665562,
+          "active_lamports": 880414411267842,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 3892764724818097,
@@ -309421,7 +309757,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 318433673340381950,
+          "active_lamports": 317553264375779600,
           "activating_lamports": 1185360723565081,
           "deactivating_lamports": 3729152683445527,
           "validator_count": 647
@@ -310036,6 +310372,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -310519,10 +310862,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5447425238,
+          "active_lamports": 880537638698582,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 981751867517825,
@@ -310645,7 +310988,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 319191007121983600,
+          "active_lamports": 318310474930710400,
           "activating_lamports": 945679310384115,
           "deactivating_lamports": 5057979424279194,
           "validator_count": 647
@@ -311260,6 +311603,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -311743,10 +312093,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5448194532,
+          "active_lamports": 880660710129186,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 978978103830206,
@@ -311869,7 +312219,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 315187911833560060,
+          "active_lamports": 314307256571625340,
           "activating_lamports": 770669988037856,
           "deactivating_lamports": 1150237319961606,
           "validator_count": 648
@@ -312484,6 +312834,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -312967,10 +313324,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5448959568,
+          "active_lamports": 880785580996459,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 979417645371748,
@@ -313093,7 +313450,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 315256741786581000,
+          "active_lamports": 314375961654544000,
           "activating_lamports": 550301148830677,
           "deactivating_lamports": 685829961143358,
           "validator_count": 648
@@ -313708,6 +314065,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -314191,10 +314555,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5449730284,
+          "active_lamports": 880909630402983,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 979563793829237,
@@ -314317,7 +314681,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 315213756966906100,
+          "active_lamports": 314332852786233340,
           "activating_lamports": 2294753472423611,
           "deactivating_lamports": 2237064245589576,
           "validator_count": 648
@@ -314932,6 +315296,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -315415,10 +315786,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5450521676,
+          "active_lamports": 881039251709472,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 557640394271,
@@ -315541,7 +315912,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 316486074279950400,
+          "active_lamports": 315605040478762560,
           "activating_lamports": 867947617087019,
           "deactivating_lamports": 1744538303485980,
           "validator_count": 649
@@ -316156,6 +316527,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -316639,10 +317017,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5451289306,
+          "active_lamports": 881165006008976,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 450485712024281,
@@ -316765,7 +317143,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317321713334436700,
+          "active_lamports": 316440553779716800,
           "activating_lamports": 709559198950550,
           "deactivating_lamports": 2399232643343997,
           "validator_count": 648
@@ -317380,6 +317758,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -317863,10 +318248,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5452047498,
+          "active_lamports": 881287829963830,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 449076360227599,
@@ -317989,7 +318374,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 315900255664308160,
+          "active_lamports": 315018973286391900,
           "activating_lamports": 1868845281851607,
           "deactivating_lamports": 656025754100526,
           "validator_count": 648
@@ -318604,6 +318989,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -318875,6 +319267,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -319087,10 +319486,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5452783414,
+          "active_lamports": 881409356041665,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 449188783609145,
@@ -319213,7 +319612,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317206475765620200,
+          "active_lamports": 316325071862362100,
           "activating_lamports": 331792985341723,
           "deactivating_lamports": 264268498953399,
           "validator_count": 649
@@ -319273,16 +319672,22 @@
           "validator_count": 208
         },
         "SFDP_STAKE": {
-          "active_lamports": 25763191542388384,
+          "active_lamports": 25013191538257224,
           "activating_lamports": 152281447171089,
           "deactivating_lamports": 354728233557576,
-          "validator_count": 336
+          "validator_count": 333
         },
         "SFSOL_LST": {
           "active_lamports": 47253275035,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 750000004131160,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 3
         },
         "SF_INCENTIVE": {
           "active_lamports": 7250608473076025,
@@ -319828,6 +320233,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -320099,6 +320511,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -320311,10 +320730,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5453550168,
+          "active_lamports": 881533748004999,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 449240464762333,
@@ -320437,7 +320856,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317610464689923840,
+          "active_lamports": 316728936395469060,
           "activating_lamports": 452735484378413,
           "deactivating_lamports": 476393909307572,
           "validator_count": 648
@@ -320497,16 +320916,22 @@
           "validator_count": 208
         },
         "SFDP_STAKE": {
-          "active_lamports": 25564276472266304,
+          "active_lamports": 24814276468135150,
           "activating_lamports": 354782305148792,
           "deactivating_lamports": 205888609994920,
-          "validator_count": 337
+          "validator_count": 334
         },
         "SFSOL_LST": {
           "active_lamports": 47260274275,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 750000004131160,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 3
         },
         "SF_INCENTIVE": {
           "active_lamports": 7251668476697434,
@@ -321052,6 +321477,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -321323,6 +321755,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -321535,10 +321974,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5454299632,
+          "active_lamports": 881657949992316,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 449308168911860,
@@ -321661,7 +322100,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317894095658986500,
+          "active_lamports": 317012443163294200,
           "activating_lamports": 662703585748792,
           "deactivating_lamports": 777952471647789,
           "validator_count": 649
@@ -321721,16 +322160,22 @@
           "validator_count": 209
         },
         "SFDP_STAKE": {
-          "active_lamports": 25716788327785500,
-          "activating_lamports": 655958039945571,
+          "active_lamports": 24966715777271484,
+          "activating_lamports": 205958073752531,
           "deactivating_lamports": 534460317654418,
-          "validator_count": 340
+          "validator_count": 334
         },
         "SFSOL_LST": {
           "active_lamports": 47267292535,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 750072550514019,
+          "activating_lamports": 449999966193040,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7252725497829618,
@@ -322276,6 +322721,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -322547,6 +322999,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -322759,10 +323218,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5455052146,
+          "active_lamports": 881780590461591,
           "activating_lamports": 0,
-          "deactivating_lamports": 0,
-          "validator_count": 1
+          "deactivating_lamports": 20000000000000,
+          "validator_count": 20
         },
         "FORWARD_SOL": {
           "active_lamports": 449371205931537,
@@ -322885,9 +323344,9 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317874778480456640,
+          "active_lamports": 316993003345047230,
           "activating_lamports": 1647342107385811,
-          "deactivating_lamports": 763117985563084,
+          "deactivating_lamports": 743117985563084,
           "validator_count": 649
         },
         "PHANTOM_POOL": {
@@ -322945,16 +323404,22 @@
           "validator_count": 209
         },
         "SFDP_STAKE": {
-          "active_lamports": 25841821195505276,
+          "active_lamports": 24641678989734748,
           "activating_lamports": 534623857985787,
           "deactivating_lamports": 416820736878587,
-          "validator_count": 340
+          "validator_count": 334
         },
         "SFSOL_LST": {
           "active_lamports": 47273997221,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1200142205770526,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7253760880511030,
@@ -323500,6 +323965,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -323771,6 +324243,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -323983,10 +324462,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5455823736,
-          "activating_lamports": 0,
+          "active_lamports": 861901883174382,
+          "activating_lamports": 20002838623104,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 421693593269758,
@@ -324109,8 +324588,8 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 318845355811685950,
-          "activating_lamports": 377485193696307,
+          "active_lamports": 317983459384335400,
+          "activating_lamports": 357482355073203,
           "deactivating_lamports": 2675952880719859,
           "validator_count": 649
         },
@@ -324169,16 +324648,22 @@
           "validator_count": 208
         },
         "SFDP_STAKE": {
-          "active_lamports": 25963199240607148,
+          "active_lamports": 24762926446716130,
           "activating_lamports": 2248307569746,
           "deactivating_lamports": 465772483264383,
-          "validator_count": 338
+          "validator_count": 332
         },
         "SFSOL_LST": {
           "active_lamports": 47280777950,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1200272793891007,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7254818004334412,
@@ -324724,6 +325209,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -324995,6 +325487,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -325207,10 +325706,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5456604620,
+          "active_lamports": 882026206042956,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 421711919855478,
@@ -325333,7 +325832,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 316844951361661800,
+          "active_lamports": 315962930612223600,
           "activating_lamports": 505143669755049,
           "deactivating_lamports": 672578837924229,
           "validator_count": 648
@@ -325393,16 +325892,22 @@
           "validator_count": 209
         },
         "SFDP_STAKE": {
-          "active_lamports": 25503256966114530,
+          "active_lamports": 24302853663372820,
           "activating_lamports": 430733226402799,
           "deactivating_lamports": 119282883727805,
-          "validator_count": 337
+          "validator_count": 331
         },
         "SFSOL_LST": {
           "active_lamports": 47287776567,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1200403302741702,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7255855322330490,
@@ -325948,6 +326453,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -326219,6 +326731,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -326431,10 +326950,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5457369478,
+          "active_lamports": 882157463305901,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 421829389412209,
@@ -326557,7 +327076,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 316752518276198340,
+          "active_lamports": 315870366270261950,
           "activating_lamports": 567546466532212,
           "deactivating_lamports": 422177697433003,
           "validator_count": 650
@@ -326617,16 +327136,22 @@
           "validator_count": 209
         },
         "SFDP_STAKE": {
-          "active_lamports": 25818306159534770,
+          "active_lamports": 24617773789171080,
           "activating_lamports": 119301593654689,
           "deactivating_lamports": 173566023845224,
-          "validator_count": 338
+          "validator_count": 332
         },
         "SFSOL_LST": {
           "active_lamports": 47294692376,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1200532370363695,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7256904182784641,
@@ -327172,6 +327697,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -327443,6 +327975,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -327655,10 +328194,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5458150604,
+          "active_lamports": 882284306160522,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 621891376584732,
@@ -327781,7 +328320,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 316930864193525300,
+          "active_lamports": 316048585345515300,
           "activating_lamports": 315048836941565,
           "deactivating_lamports": 153379740655558,
           "validator_count": 650
@@ -327841,16 +328380,22 @@
           "validator_count": 210
         },
         "SFDP_STAKE": {
-          "active_lamports": 25767730702373620,
+          "active_lamports": 24567027059529916,
           "activating_lamports": 173592236140815,
           "deactivating_lamports": 66029932539841,
-          "validator_count": 338
+          "validator_count": 332
         },
         "SFSOL_LST": {
           "active_lamports": 47301718901,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1200703642843702,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7257945857230558,
@@ -328396,6 +328941,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -328667,6 +329219,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -328879,10 +329438,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5458943586,
+          "active_lamports": 882411807033378,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 621974950547824,
@@ -329005,7 +329564,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317225343732185340,
+          "active_lamports": 316342937384095550,
           "activating_lamports": 444541739477202,
           "deactivating_lamports": 647608451644220,
           "validator_count": 650
@@ -329065,16 +329624,22 @@
           "validator_count": 211
         },
         "SFDP_STAKE": {
-          "active_lamports": 25878996471318184,
+          "active_lamports": 24678119971532780,
           "activating_lamports": 66040087305993,
           "deactivating_lamports": 90989078690662,
-          "validator_count": 338
+          "validator_count": 332
         },
         "SFSOL_LST": {
           "active_lamports": 47308828433,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1200876499785403,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7259031471028081,
@@ -329620,6 +330185,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -329891,6 +330463,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -330103,10 +330682,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5459721648,
+          "active_lamports": 882537245548207,
           "activating_lamports": 0,
-          "deactivating_lamports": 0,
-          "validator_count": 1
+          "deactivating_lamports": 32245517038878,
+          "validator_count": 21
         },
         "FORWARD_SOL": {
           "active_lamports": 622069537364485,
@@ -330229,9 +330808,9 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 317182407504103100,
+          "active_lamports": 316299875718276540,
           "activating_lamports": 2237313542153077,
-          "deactivating_lamports": 612316477953842,
+          "deactivating_lamports": 580070960914964,
           "validator_count": 650
         },
         "PHANTOM_POOL": {
@@ -330289,16 +330868,22 @@
           "validator_count": 213
         },
         "SFDP_STAKE": {
-          "active_lamports": 25857710057258092,
+          "active_lamports": 24656661491104930,
           "activating_lamports": 91002119457693,
           "deactivating_lamports": 90567630983355,
-          "validator_count": 338
+          "validator_count": 332
         },
         "SFSOL_LST": {
           "active_lamports": 47315973585,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1201048566153156,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7260064715616239,
@@ -330844,6 +331429,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -331115,6 +331707,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -331327,10 +331926,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5460550270,
-          "activating_lamports": 0,
+          "active_lamports": 850416224785209,
+          "activating_lamports": 32251674340915,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 22
         },
         "FORWARD_SOL": {
           "active_lamports": 622164987911630,
@@ -331453,8 +332052,8 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 318859179860823000,
-          "activating_lamports": 311531921466912,
+          "active_lamports": 318008769096587970,
+          "activating_lamports": 279280247125997,
           "deactivating_lamports": 226983376426998,
           "validator_count": 653
         },
@@ -331513,16 +332112,22 @@
           "validator_count": 214
         },
         "SFDP_STAKE": {
-          "active_lamports": 25861856884519364,
+          "active_lamports": 24660636346747492,
           "activating_lamports": 90592507468167,
           "deactivating_lamports": 114891494996035,
-          "validator_count": 337
+          "validator_count": 331
         },
         "SFSOL_LST": {
           "active_lamports": 47322868765,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1201220537771864,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7261133636768251,
@@ -332068,6 +332673,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -332339,6 +332951,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -332551,10 +333170,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5461335058,
+          "active_lamports": 882788668315916,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 22
         },
         "FORWARD_SOL": {
           "active_lamports": 622262467632826,
@@ -332677,7 +333296,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 319278798785411400,
+          "active_lamports": 318396015578430700,
           "activating_lamports": 717945643178626,
           "deactivating_lamports": 456252318982342,
           "validator_count": 651
@@ -332737,16 +333356,22 @@
           "validator_count": 213
         },
         "SFDP_STAKE": {
-          "active_lamports": 25841225017411130,
+          "active_lamports": 24639837963585956,
           "activating_lamports": 114910020028197,
           "deactivating_lamports": 90590252948084,
-          "validator_count": 339
+          "validator_count": 333
         },
         "SFSOL_LST": {
           "active_lamports": 47329810496,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1201387053825164,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7262175530466864,
@@ -333292,6 +333917,13 @@
         {
           "group": "FIREDANCER",
           "category": "DELEGATION_PROGRAMS",
+          "short_name": "FIREDANCER_2",
+          "public_key": "7qEUESqKRPPKE2jycEPuLW8TWtEwHHHBp6Gxf6Ewz9SS",
+          "type": "W"
+        },
+        {
+          "group": "FIREDANCER",
+          "category": "DELEGATION_PROGRAMS",
           "short_name": "FIREDANCER",
           "public_key": "AjLzAtJHDVQ4c2WMnSXt94a5BNt4CorH63af2uEmgkyF",
           "type": "W"
@@ -333563,6 +334195,13 @@
           "type": "W"
         },
         {
+          "group": "SF_DISCRETIONARY",
+          "category": "DELEGATION_PROGRAMS",
+          "short_name": "SF_DISCRETIONARY",
+          "public_key": "2671HKw31w4GfTH4mK8e9JCEUWL9snZRrUKMhPSgE5SG",
+          "type": "S"
+        },
+        {
           "group": "SF_INCENTIVE",
           "category": "DELEGATION_PROGRAMS",
           "short_name": "SF_INCENTIVE",
@@ -333775,10 +334414,10 @@
           "validator_count": 1
         },
         "FIREDANCER": {
-          "active_lamports": 5462058072,
+          "active_lamports": 882908296158612,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
-          "validator_count": 1
+          "validator_count": 22
         },
         "FORWARD_SOL": {
           "active_lamports": 622354232837579,
@@ -333901,7 +334540,7 @@
           "validator_count": 133
         },
         "OTHER": {
-          "active_lamports": 319594921773372300,
+          "active_lamports": 318712018939271800,
           "activating_lamports": 224875110529906,
           "deactivating_lamports": 346050891480393,
           "validator_count": 654
@@ -333961,16 +334600,22 @@
           "validator_count": 213
         },
         "SFDP_STAKE": {
-          "active_lamports": 25869160235837690,
+          "active_lamports": 24667607829027070,
           "activating_lamports": 90604563323786,
           "deactivating_lamports": 24426830559394,
-          "validator_count": 339
+          "validator_count": 333
         },
         "SFSOL_LST": {
           "active_lamports": 47336872271,
           "activating_lamports": 0,
           "deactivating_lamports": 0,
           "validator_count": 1
+        },
+        "SF_DISCRETIONARY": {
+          "active_lamports": 1201552406810624,
+          "activating_lamports": 0,
+          "deactivating_lamports": 0,
+          "validator_count": 45
         },
         "SF_INCENTIVE": {
           "active_lamports": 7263211304345059,
