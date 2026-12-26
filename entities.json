@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "entities": [
+    {
+      "key": "SOLANA_FOUNDATION",
+      "name": "Solana Foundation",
+      "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/solana.svg",
+      "url": "https://solana.org",
+      "category": "DELEGATION_PROGRAMS",
+      "description": "The non-profit behind the Solana network. It gives its stake to validators in three ways: by the rules of its delegation program, through a second wallet with grants, and at its own discretion",
+      "groups": [
+        {"group": "SFDP_STAKE", "label": "Delegation Program"},
+        {"group": "SF_INCENTIVE", "label": "Incentive Stake"},
+        {"group": "SF_DISCRETIONARY", "label": "Discretionary Stake"}
+      ]
+    }
+  ]
+}
