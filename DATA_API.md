@@ -90,6 +90,12 @@ All amounts are lamports (integers, 1 SOL = 1e9 lamports). Commissions in `meta`
 
 `validators/index.json` lists all validators with `vote`, `identity`, `name`, `aliases`, `first_epoch`, `last_epoch`, `epochs`, `active_lamports`, `stake_rank`, `groups` (count), `validator_age`, `validator_age_epoch`, `validator_age_source` and `validator_age_is_min` as of each validator's last epoch, sorted by last epoch then stake; `active_validators_count` counts the ones present in the latest epoch.
 
+## Corrections of past epochs
+
+Sometimes a program or a pool is found late: its stake has stood inside another row, or in `OTHER`, in every snapshot before. When its past amounts can be worked out exactly from the chain, they are published in [`history-corrections/`](history-corrections/), one file per registry row, and `aggregated-history.json` and the per-validator files are built with them.
+
+The snapshots themselves are never changed: a snapshot shows what was known in its epoch, the history shows what is known now.
+
 ## Data quality guarantees
 
 A snapshot is published only if it passes all pipeline guards: at least 95 percent of validators processed, epoch consistent across the whole run, and total active stake not dropping more than 2 percent against the last published snapshot (which, within an epoch, would only mean missing validators, not market movement). Since checker 6.4 every stake account of the cluster is read in one pass and each validator is reconciled with the `activatedStake` the cluster itself reports. A validator that does not reconcile is read again individually instead of being skipped or published unverified. In short: what is published is complete or it is not published.
