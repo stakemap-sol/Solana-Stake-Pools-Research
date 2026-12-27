@@ -315,5 +315,6 @@
   "history_app_url": "https://data.stakemap.info/v1/mainnet-beta/app/history-1125-67f55b25.json",
   "live_app_url": "https://data.stakemap.info/v1/mainnet-beta/app/live.json",
   "events_url": "https://data.stakemap.info/v1/mainnet-beta/events/",
-  "programs_url": "https://data.stakemap.info/v1/mainnet-beta/programs/"
+  "programs_url": "https://data.stakemap.info/v1/mainnet-beta/programs/",
+  "offers_url": "https://data.stakemap.info/v1/mainnet-beta/programs/offers.json"
 }
