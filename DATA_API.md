@@ -13,6 +13,8 @@ The data is licensed under CC BY 4.0: free for any use, commercial included, as 
 - HTML: `<a href="https://stakemap.info/">Data: StakeMap by CryptoVik</a>`
 - Research or media: `Data: StakeMap by CryptoVik, as of epoch N` with a link to https://stakemap.info/ or to this repository.
 
+Many files carry the same line themselves, in the field `cite_as`.
+
 ## Base URLs
 
 | Origin | Purpose |
@@ -24,7 +26,11 @@ Earlier addresses keep working. `https://data.cryptovik.info/v1/` serves the sam
 
 The `/v1/` prefix is a compatibility contract: fields may be added, but existing fields and paths will not change or disappear. A breaking change would ship as `/v2/` while `/v1/` keeps serving.
 
+Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a bare Python script, `Python-urllib`, is refused by the CDN; `requests`, `curl`, Node, Go and browsers work as they are.
+
 ## Endpoints
+
+`https://data.stakemap.info/v1/index.json` lists all of them for programs.
 
 | Path (after `https://data.stakemap.info/`) | Refreshed | Cache-Control | Contents |
 | --- | --- | --- | --- |
@@ -41,7 +47,7 @@ The `/v1/` prefix is a compatibility contract: fields may be added, but existing
 | `v1/mainnet-beta/app/pools.json` | once per epoch | `max-age=300` | Every stake pool of Solana with 1 SOL or more, named in the registry or not. See [All stake pools](#all-stake-pools). |
 | `v1/mainnet-beta/events/latest.json`, `v1/mainnet-beta/events/by-group/<GROUP>.json` | once per epoch | `max-age=300` | Who came, who grew, who shrank, who left. See [Events](#events). |
 | `v1/mainnet-beta/programs/` | once per epoch | `max-age=300` | What a delegation program says about its validators: plan, verdict, rules. See [Why stake is given](#why-stake-is-given). |
-| `v1/registry/stakepools_list.csv` | with every archived snapshot (content changes only when the registry changes) | `max-age=60` | The curated registry of pools, programs and stakeholder groups the pipeline classifies against. |
+| `v1/registry/stakepools_list.csv` | with every archived snapshot (content changes only when the registry changes) | `max-age=14400` | The curated registry of pools, programs and stakeholder groups the pipeline classifies against. |
 
 ## status.json
 
@@ -155,6 +161,7 @@ Some programs publish why a validator gets their stake. `programs/index.json` li
 | Path | Contents |
 | --- | --- |
 | `programs/<key>/<epoch>.json`, `programs/<key>/latest.json` | Every validator of the program in one epoch, `rules` (the limits of that epoch), `parts_total` (the plan of the whole program by reason). |
+| `programs/<key>/versions.json` | The client versions the program asks for, from the current epoch as far ahead as it has announced: `epoch`, `agave_min`, `firedancer_min` and, where set, the highest ones allowed. Read several times per day, so a validator can see a new minimum days before it counts. |
 | `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. No file means that no program covered here has ever looked at the validator. |
 
 One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program plans), `actual` (what it counts today), `parts` (the plan by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. `target` and `parts` are the plan of the program, not facts of the chain.
