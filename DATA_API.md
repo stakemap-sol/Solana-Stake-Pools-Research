@@ -36,7 +36,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | --- | --- | --- | --- |
 | `v1/mainnet-beta/live.json` | continuously during the epoch, after every published run | `max-age=60` | The latest full snapshot (same schema as archived snapshots). |
 | `v1/mainnet-beta/status.json` | after every pipeline run attempt | `max-age=30` | Pipeline health. Drive your own staleness checks from it. |
-| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (the last two are folders). |
+| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders) and `offers_url` (what every program gives, for what). |
 | `v1/mainnet-beta/aggregated-history.json` | once per epoch | `max-age=300` | Compact epoch-by-epoch history used by the StakeMap charts. |
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
@@ -189,20 +189,20 @@ Some programs show why a validator gets their stake. `programs/index.json` lists
 | `programs/<key>/versions.json` | The client versions the program asks for, from the current epoch as far ahead as it has announced: `epoch`, `agave_min`, `firedancer_min` and, where set, the highest ones allowed. Read several times per day, so a validator can see a new minimum days before it counts. |
 | `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. `why` holds the reasons of its moves by registry group, newest first, as `[epoch, until, type, reason]`. No file means that no program covered here has ever looked at the validator. |
 
-One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program means to give), `actual` (what it counts today), `parts` (the target by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For every program but `jito`, `target` and `parts` are the numbers of the program, not facts of the chain. The words in `issues` are ours; what a pool writes about a validator in free text stays on its own page. The bot of The Vault moves only a part of the pool per epoch, so a target can stand for many epochs before the stake follows; its parts are `directed` (directed stake), `leaders` (direct stake leaders), `performance` (elite performance) and `gauges`.
+One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program means to give), `actual` (what it counts today), `parts` (the target by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For every program but `jito`, `target` and `parts` are the numbers of the program, not facts of the chain. The words in `issues` are ours; what a pool writes about a validator in free text stays on its own page. The bot of The Vault moves only a part of the pool per epoch, so a target can stand for many epochs before the stake follows; its parts are `directed` (directed stake), `leaders` (direct stake leaders), `performance` (elite performance) and `gauges`. `approved` says whether the validator is on its list of approved validators, which opens the parts for the leaders and for elite performance.
 
-The pool of Jito chooses its validators every ten epochs, ranks those that pass its rules and gives an equal share to everyone who has a seat. Its records say more:
+The pool of Jito selects its validators every ten epochs, ranks those that pass its rules and gives an equal share to everyone who has a seat. Its records say more:
 
 | Field | Meaning |
 | --- | --- |
-| `rank`, `of` | The place among the validators that passed the last choice (`chosen_in_epoch`), counted from the best. |
+| `rank`, `of` | The place among the validators that passed the last selection (`chosen_in_epoch`), counted from the best. |
 | `parts` | What the validator holds from the pool: `share` (equal share, for a validator with a seat), `directed` (stake that holders of the token directed to it) and `leaving` (stake of a validator without a seat that the pool has not taken back yet, `kind` = `chain`). |
 | `moves` | Every increase and decrease of the epoch with its reason and transaction: `up`, `scoring`, `instant`, `deposit`, `directed_up`, `directed_down`. |
 | `issues` | The rules that keep a validator out. |
 | `score`, `checks` | Newest epoch only: the numbers behind the place, and the rules with their limits. |
-| `ahead` | Newest epoch only: `epoch` of the next choice, `place` in it if nothing changes, `seats`, `ok` when the place is inside them, `share` (what one seat is worth then, in lamports), `made_after_epoch` (the newest epoch the forecast is made from). `issues` when the validator does not pass; for the rule about BAM with `value`, the epochs it comes to until the choice, and `limit`. |
+| `ahead` | Newest epoch only: `epoch` of the next selection, `place` in it if nothing changes, `seats`, `ok` when the place is inside them, `share` (what one seat is worth then, in lamports), `made_after_epoch` (the newest epoch the forecast is made from). `issues` when the validator does not pass; for the rule about BAM with `value`, the epochs it comes to until the selection, and `limit`. |
 
-`rules` and `ahead` in `latest.json` hold the settings of the pool as they stand on the chain, the epoch of the next choice, its seats and what the last seat takes. `ahead` is a forecast: made ten epochs before the choice of epoch 1120, it put 297 of 307 validators on the right side of the last seat.
+`rules` and `ahead` in `latest.json` hold the settings of the pool as they stand on the chain, the epoch of the next selection, its seats and what the last seat takes. `ahead` is a forecast: made ten epochs before the selection of epoch 1120, it put 297 of 307 validators on the right side of the last seat.
 
 JPool gives slots, and its records cover every validator of the network, because `issues` also says what the ones without a slot are missing: a bond of at least 1 SOL, a published name and picture, a place inside the slots. `label` is the slot; `rank`, `of` and `rank_in` are the place, the number of slots and the kind of slot (Community Good, Direct Stake or Performance). The parts are `community_good`, `performance`, `matching` (direct stake matching) and `direct` (direct stake), and they add up to the target of the whole pool. The places are counted anew in every epoch, but a slot stays with its holder, and a free one goes to one of the best places: from epoch 1066 to 1125 the Performance slots changed hands in 21 of 60 epochs. `waits` tells a validator without a slot where it stands: `in` (the kind of slot), `place`, `seats`. The records go back to epoch 1015.
 
@@ -212,14 +212,14 @@ BlazeStake publishes a target for each validator of its Verified Validators prog
 
 JagPool stakes with validators in Latin America and Asia-Pacific and publishes the target of each one by reason: `performance`, `goods` (public goods, what a validator has contributed to the community), `partners` and `directed` (directed stake and snapshot providers). `goods` next to `parts` is the weight of the contributions, 1 to 4. These records begin with epoch 1126 as well.
 
-`programs/jito/rules.json` holds the settings of Jito's pool that decide who gets stake (`now`) and every change of them since July 2026 (`changes`, newest first), each with `epoch`, `time`, `tx` and, per setting, `from` and `to`. All of it is read from the chain.
+`programs/jito/rules.json` holds the settings of Jito's pool that decide who gets stake (`now`) and every change of them since July 2026 (`changes`, newest first), each with `epoch`, `time`, `tx` and, per setting, `from` and `to`. All of it is read from the chain. The newest file of the pool names it in `rules_url`.
 
 ## How a validator gets stake
 
 `programs/offers.json` turns the records of the last epoch around: not what one validator got, but what every program gives and for what. Each program has
 
 - `asks`: the limits every validator has to meet (`label`, `limit`, `rule` min or max, `unit`),
-- `slots`: where the program counts seats, how many there are and how many are `taken`; `next` when their number changes at a coming choice,
+- `slots`: where the program counts seats, how many there are and how many are `taken`; `next` when their number changes at a coming selection,
 - `offers`: one entry per part of the target, with its `total`, the number of `validators` that get it, and a `kind`.
 
 | `kind` | Meaning |
