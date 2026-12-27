@@ -156,7 +156,7 @@ What stood there when the record of an owner began is no event, a gap of one or 
 
 ## Why stake is given
 
-Some programs publish why a validator gets their stake. `programs/index.json` lists the programs covered; the first one is the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation.
+Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, and the pool of Jito (`jito`), read from its accounts on the chain and its public API.
 
 | Path | Contents |
 | --- | --- |
@@ -164,7 +164,20 @@ Some programs publish why a validator gets their stake. `programs/index.json` li
 | `programs/<key>/versions.json` | The client versions the program asks for, from the current epoch as far ahead as it has announced: `epoch`, `agave_min`, `firedancer_min` and, where set, the highest ones allowed. Read several times per day, so a validator can see a new minimum days before it counts. |
 | `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. No file means that no program covered here has ever looked at the validator. |
 
-One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program plans), `actual` (what it counts today), `parts` (the plan by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. `target` and `parts` are the plan of the program, not facts of the chain.
+One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program plans), `actual` (what it counts today), `parts` (the plan by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For `sfdp`, `target` and `parts` are the plan of the program, not facts of the chain.
+
+The pool of Jito chooses its validators every ten epochs, ranks those that pass its rules and gives an equal share to everyone who has a seat. Its records say more:
+
+| Field | Meaning |
+| --- | --- |
+| `rank`, `of` | The place among the validators that passed the last choice (`chosen_in_epoch`), counted from the best. |
+| `parts` | What the validator holds from the pool: `share` (equal share) and `directed` (stake that holders of the token directed to it). |
+| `moves` | Every increase and decrease of the epoch with its reason and transaction: `up`, `scoring`, `instant`, `deposit`, `directed_up`, `directed_down`. |
+| `issues` | The rules that keep a validator out. |
+| `score`, `checks` | Newest epoch only: the numbers behind the place, and the rules with their limits. |
+| `ahead` | Newest epoch only: the place at the next choice if nothing changes, the number of seats, `ok` when the place is inside them. |
+
+`rules` and `ahead` in `latest.json` hold the settings of the pool as they stand on the chain, the epoch of the next choice, its seats and what the last seat takes. `ahead` is a forecast: made ten epochs before the choice of epoch 1120, it put 297 of 307 validators on the right side of the last seat.
 
 ## Data quality guarantees
 
