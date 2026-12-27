@@ -184,6 +184,7 @@ Some programs show why a validator gets their stake. `programs/index.json` lists
 | Path | Contents |
 | --- | --- |
 | `programs/<key>/<epoch>.json`, `programs/<key>/latest.json` | Every validator of the program in one epoch, `rules` (the limits of that epoch), `parts_total` (the target of the whole program by reason). |
+| `programs/<key>/parts.json` | The same `parts_total` for all epochs side by side, in columns: `epochs`, `validators` (how many were in the program), `target`, `actual`, and for every part its `lamports` and `validators`, one number per epoch, 0 where the part did not exist. One small file shows how a pool changed what it gives stake for. |
 | `programs/offers.json` | What every program gives, for what, and what it asks for. See [How a validator gets stake](#how-a-validator-gets-stake). |
 | `programs/<key>/versions.json` | The client versions the program asks for, from the current epoch as far ahead as it has announced: `epoch`, `agave_min`, `firedancer_min` and, where set, the highest ones allowed. Read several times per day, so a validator can see a new minimum days before it counts. |
 | `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. `why` holds the reasons of its moves by registry group, newest first, as `[epoch, until, type, reason]`. No file means that no program covered here has ever looked at the validator. |
@@ -195,7 +196,7 @@ The pool of Jito chooses its validators every ten epochs, ranks those that pass 
 | Field | Meaning |
 | --- | --- |
 | `rank`, `of` | The place among the validators that passed the last choice (`chosen_in_epoch`), counted from the best. |
-| `parts` | What the validator holds from the pool: `share` (equal share) and `directed` (stake that holders of the token directed to it). |
+| `parts` | What the validator holds from the pool: `share` (equal share, for a validator with a seat), `directed` (stake that holders of the token directed to it) and `leaving` (stake of a validator without a seat that the pool has not taken back yet, `kind` = `chain`). |
 | `moves` | Every increase and decrease of the epoch with its reason and transaction: `up`, `scoring`, `instant`, `deposit`, `directed_up`, `directed_down`. |
 | `issues` | The rules that keep a validator out. |
 | `score`, `checks` | Newest epoch only: the numbers behind the place, and the rules with their limits. |
@@ -229,6 +230,8 @@ JagPool stakes with validators in Latin America and Asia-Pacific and publishes t
 | `range` | From `low` to `high`. |
 
 `how` says the same in one or two sentences with the numbers of the epoch. At epoch 1125, for example, every SOL of direct stake in JPool brought 1.9 SOL more from the pool, and the 100 validators with the most directed stake at The Vault got 4,315 SOL each, the smallest of them with 116 SOL directed to it. Amounts are in lamports.
+
+`programs/<key>/parts.json` tells the other half of it, how the shares of a program changed. At The Vault, for example, elite performance went from 48 validators in epoch 1109 to 7 in epoch 1110, when the pool began to give it only to validators that build their own blocks, and the same 540,000 SOL are now shared by 6.
 
 ## Data quality guarantees
 
