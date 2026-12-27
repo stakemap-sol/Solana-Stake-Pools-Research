@@ -7,7 +7,7 @@
   "category": "BIG_OLD_LOCK_STAKES",
   "public_key": "2Wk4x9xaxmqvXr7amKA36UaQzPcqri3HCGmg6wWxo7c5",
   "long_name": "Big locked stakes",
-  "description": "Large stake accounts with a lockup that still runs. A part of them opens every month, most of it on the 7th and the 11th, the last one in January 2028. The owners are not public",
+  "description": "Large stake accounts with a lockup that still runs. A part of them opens every month, most of it on the 7th and the 11th, the last one in March 2028. The owners are not public",
   "url": "https://solanacompass.com/tokenomics",
   "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/big_locked.svg"
  },
