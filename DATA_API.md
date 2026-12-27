@@ -112,7 +112,7 @@ All amounts are lamports (integers, 1 SOL = 1e9 lamports). Commissions in `meta`
 
 ## Corrections of past epochs
 
-Sometimes a program or a pool is found late: its stake has stood inside another row, or in `OTHER`, in every snapshot before. When its past amounts can be worked out exactly from the chain, they are published in [`history-corrections/`](history-corrections/), one file per registry row, and `aggregated-history.json` and the per-validator files are built with them. So the history of every stake pool begins with the pool itself, or with epoch 820, and not with the day its row was added.
+Sometimes a program or a pool is found late: its stake has stood inside another row, or in `OTHER`, in every snapshot before. When its past amounts can be worked out from the chain, they are published in [`history-corrections/`](history-corrections/), one file per registry row with the way it was done and how exact it is, and `aggregated-history.json` and the per-validator files are built with them. So the history of every stake pool begins with the pool itself, or with epoch 820, and not with the day its row was added.
 
 The snapshots themselves are never changed: a snapshot shows what was known in its epoch, the history shows what is known now. The light snapshots in `app/epochs/` are corrected copies: `metadata.corrected_rows` names the rows, `metadata.recorded_snapshot_url` leads to the recorded file.
 
