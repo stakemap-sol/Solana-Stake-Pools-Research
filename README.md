@@ -178,7 +178,7 @@ https://kobe.mainnet.jito.network/api/v1/steward_events?limit=10000&event_type=S
 - **Frontier Score** (0 to 100): the distance from the network's densest stake, counted at the least remote point of the measured area. The farther from the crowd, the higher the score
 - Pass the checks: commission at or below 7%, no excess delinquency, no low vote credits in recent epochs, not in the superminority, less than 750,000 SOL of existing stake
 - Be among the top 40 after the seat limits: at most 6 validators per hosting provider, at most 6 per place (within about 100 km), and at most 4 from one provider in one place. Seats go to the best Frontier Scores first
-- Each validator's page on [xshin.fi](https://xshin.fi/) shows its score and the reason if it is held out. In December 2026 the pool stakes with 40 validators, 20,000 to 31,000 SOL each
+- Each validator's page on [xshin.fi](https://xshin.fi/) shows its score and the reason if it is held out. In December 2026 the pool stakes with 40 validators, 14,000 to 31,000 SOL each, 38 of them above 23,000
 
 <details>
 <summary><b>APIs</b></summary>
