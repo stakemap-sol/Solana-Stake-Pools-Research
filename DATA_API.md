@@ -176,7 +176,7 @@ Validators name the address of their logo on the chain, and these addresses are 
 
 ## Why stake is given
 
-Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, JPool (`jpool`), read from its public API, The Vault (`vault`), read from the public folder of its stake bot, the Shinobi Frontier Pool (`shinobi`), read from the data behind its own page, and BlazeStake (`blaze`), read from the page of its Verified Validators program and its public API.
+Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, JPool (`jpool`), read from its public API, The Vault (`vault`), read from the public folder of its stake bot, the Shinobi Frontier Pool (`shinobi`), read from the data behind its own page, BlazeStake (`blaze`), read from the page of its Verified Validators program and its public API, and JagPool (`jag`), read from the page of its pool.
 
 | Path | Contents |
 | --- | --- |
@@ -204,6 +204,8 @@ JPool gives slots, and its records cover every validator of the network, because
 The Shinobi Frontier Pool measures how far a validator stands from the rest of the stake and stakes with the highest scores that fit into its limits per hosting provider and place. `score` is its Frontier Score (0 to 100), `rank` and `of` are the place among all measured validators, `rules.last_score` is the lowest score that has stake. `issues` applies the published rules of the pool to its published measurements, and `rules.explained` says how many of the validators it really chose are found this way: all 40 in most epochs, at least 38 in all but two of the first 62. The records begin with epoch 1064, the first one under the present rules.
 
 BlazeStake publishes a target for each validator of its Verified Validators program and the stake that its holders have directed to a validator of their choice. These two parts, `verified` and `custom`, are the plan; the part `rest` is what the chain shows above it, the votes of the gauges and the equal part of the set, and is marked with `kind` = `chain`. BlazeStake keeps no past, so these records begin with epoch 1126.
+
+JagPool stakes with validators in Latin America and Asia-Pacific and publishes the target of each one by reason: `performance`, `goods` (public goods, what a validator has contributed to the community), `partners` and `directed` (directed stake and snapshot providers). `goods` next to `parts` is the weight of the contributions, 1 to 4. These records begin with epoch 1126 as well.
 
 ## Data quality guarantees
 
