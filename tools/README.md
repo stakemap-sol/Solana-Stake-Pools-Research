@@ -8,6 +8,8 @@ Small programs behind the [StakeMap](https://stakemap.info) data. Each one is a 
 | `stake_ledger.py` | Reads the history of a stake authority: every stake account it ever held, who received stake, when and how much |
 | `stake_history.py` | Works out the stake of known accounts in every past epoch, to the lamport |
 | `split_row.py` | Rebuilds a published snapshot after a registry row was split in two |
+| `staker_yield.py` | Tells what a staker really earned with a validator in the last epochs, and the rate of a year |
+| `pool_price.py` | Tells what the token of a stake pool was worth in SOL, now and in any past epoch |
 
 ## Find the pools
 
@@ -39,6 +41,30 @@ $ python3 split_row.py snapshots/1121.json plan/1121.moves.json 1121.json
 ```
 
 `row.json` is the new registry row as a JSON object. The accounts must not have been split or merged since the first epoch of interest.
+
+## What a staker earned
+
+```
+$ python3 staker_yield.py --vote Fhks5gukimP6vxKYbRY4V1aw888EgHhpdDSscD9V6bub --epochs 30
+epoch   stake, SOL  commission  inflation %     MEV %    fees %
+...
+ 1124      152,679          0%     0.014246  0.000266  0.000000
+ 1125      152,469          0%     0.014415  0.000524  0.000000
+At the pace of these 30 epochs: 5.28% a year, 5.04% inflation and 0.24% MEV and fees
+```
+
+Stake, commission and reward come from the accounts of Jito's open validator history program, the tips from Jito's public interface. No estimate is made: the numbers are what stake accounts received. The files in [`yields/`](../DATA_API.md#yields) have the same for every validator since July 2025.
+
+## What a pool token was worth
+
+```
+$ python3 pool_price.py --pool stk9ApL5HeVAwPLr3TLhDXdZS8ptVu7zp6ov8HFDuMi --epochs 820
+epoch  price in SOL   1,000 SOL of then today   from
+  820  1.232790044               1081.53        withdrawal of SOL 4zP7FyUkURaZcPY4V6PfKnCPospAnMD6foc4fjjJ3nFwqMbdjrSAbsGXcLoaKH26VDLJ6pBnvPYCzaw2xcD2ksa6
+ 1126  1.333295788               1000.00        the account of the pool
+```
+
+The price of a pool token grows with every reward of the pool, so two prices say what its holders earned in between, after the fee of the pool. The account of the pool holds only the price of now. The past shows in every deposit and withdrawal: SOL against the tokens minted or burned for it. The tool finds one near the end of each epoch and names the transaction. The prices in [`pool-prices/`](../pool-prices/) were found this way.
 
 ## Tests
 
