@@ -90,7 +90,7 @@ The short version of this update. Details and links are in the sections below.
 
 - **All pools**: Alpenglow went live on October 21, 2026, and pools that scored validators by votes had to change their formulas.
 - **Shinobi** no longer ranks validators by voting performance. It measures how far a validator is from the rest of the stake, and pays for distance. The old set of validators was replaced between epochs 1061 and 1068 (October 19-26).
-- **Jito** moved a quarter of its pool to its own validator (JIP-39). The equal share of everyone else fell from about 30,000 SOL at epoch 1070 to about 22,000 SOL at epoch 1126.
+- **Jito** moved a quarter of its pool to its own validator (JIP-39). The equal share of everyone else fell from about 30,000 SOL at epoch 1070 to about 22,000 SOL at epoch 1126. From epoch 1130 (New Year's Eve) the pool takes 250 validators instead of up to 400 (JIP-43), so the place in the ranking decides again.
 - **The Vault**: since December 10 its largest bucket goes only to 0% commission validators that build their own blocks. BAM and Harmonic are not eligible.
 - **JPool** published new Community Good criteria in November: impact proven by evidence, no bonus points. The first round of applications closed on December 15.
 - **SFDP**: since November 6 a membership lasts 12 months and has to be renewed by application. Two more rules start on January 4, 2027: metrics have to be reported through the whole epoch, and validators with 25,000 SOL or more need at least 95% voting performance.
@@ -138,15 +138,15 @@ This repository also serves as a source for curated stake pool data.
 **Docs**: [Delegation criteria](https://www.jito.network/docs/jitosol/jitosol-liquid-staking/stake-pool-operations/delegation-criteria/) | [Steward overview](https://www.jito.network/docs/stakenet/jito-steward/program-overview/) | [Scoring system](https://www.jito.network/docs/stakenet/jito-steward/validators/scoring-system/) | [How and when stake arrives](https://github.com/jito-foundation/stakenet/blob/master/agent-guides/jitosol-stake-timing-reference.md)  
 **Solana Compass Pool Page**: [View](https://solanacompass.com/stake-pools/Jito4APyf642JPZPx3hGc6WWJ8zPKtRbRs4P815Awbb)  
 **StakeMap**: [Live stake flows](https://stakemap.info/?pool=JITO_POOL)  
-**Delegation Frequency**: steward cycles of 10 epochs; only about 1% of the pool per cycle is moved for rebalancing, so a new share arrives slowly  
-**Recommended Commission**: 0% inflation / lower MEV always ranks higher; in practice up to 5% inflation / 10% MEV currently passes, because the set is not full  
+**Delegation Frequency**: steward cycles of 10 epochs; since December 22 at most 3.75% of the pool per cycle is taken from validators that lost their place, so shares still move slowly  
+**Recommended Commission**: 0% inflation / lower MEV always ranks higher. Up to 5% inflation / 10% MEV passes the checks, but with 250 seats it is no longer enough: in the ranking of epoch 1120 place 250 was at 5% inflation / 7.75% MEV  
 **Blacklist Policy**: subject to DAO vote; instant unstaking on commission rugs, heavy delinquency, or blacklisting  
 **Requirements**:
 - Run **BAM** (Block Assembly Marketplace): connected in at least 6 of the last 10 full epochs, otherwise the score is zero
 - Enter the pool validator set: at least 5 epochs of voting and 5,000 SOL minimum stake
 - Pass all binary checks: commission and MEV commission under thresholds, not in the superminority, not blacklisted, correct merkle upload authorities, and a performance ratio of at least 0.97 in every epoch of the window. Since Alpenglow this ratio compares the rewards a validator earned with the rewards it was expected to earn, so skipped leader slots lower it too
 - Eligible validators are then ranked by a strict 4-tier score: **inflation commission**, then **MEV commission**, then **validator age** (epochs with vote credits), then **performance ratio** - a higher tier always dominates lower ones
-- The set holds up to 400 validators, and every member gets an equal share of the undirected stake. About 300 validators hold a share in December 2026, so passing the checks decides, not the rank
+- Every member of the set gets an equal share of the undirected stake. The set held up to 400 validators until December 2026 and was never full, so passing the checks was enough. The next selection, at epoch 1130 (around December 31), takes the best 250 ([JIP-43](https://thedefiant.io/news/defi/jito-proposal-would-cut-jitosol-validator-target-to-250); the setting is on chain since December 22). At epoch 1120 312 validators passed the checks, so about 60 of them stand behind the last seat
 - The share itself became smaller: about 30,000 SOL at epoch 1070, about 22,000 SOL at epoch 1126, after 25% of the pool moved to Jito's validator
 
 <details>
