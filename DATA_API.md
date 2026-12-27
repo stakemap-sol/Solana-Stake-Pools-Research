@@ -36,7 +36,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | --- | --- | --- | --- |
 | `v1/mainnet-beta/live.json` | continuously during the epoch, after every published run | `max-age=60` | The latest full snapshot (same schema as archived snapshots). |
 | `v1/mainnet-beta/status.json` | after every pipeline run attempt | `max-age=30` | Pipeline health. Drive your own staleness checks from it. |
-| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry), `cards_url` (pictures for links) and `alerts_url` (a feed of alerts per validator). |
+| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry), `cards_url` (pictures for links), `alerts_url` (a feed of alerts per validator) and `yields_url` (what a staker really earned). |
 | `v1/mainnet-beta/aggregated-history.json` | once per epoch | `max-age=300` | Compact epoch-by-epoch history used by the StakeMap charts. |
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
@@ -51,6 +51,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/mainnet-beta/unlocks.json` | once per epoch | `max-age=300` | Staked SOL that is still locked: every date it opens, with the amount, the validators and the owners. See [Unlocks](#unlocks). |
 | `v1/mainnet-beta/logos/index.json`, `v1/mainnet-beta/logos/<vote_pubkey>.webp` | when a logo changes | `max-age=300`, `max-age=86400` | The logos of the validators from one place, square, 128 pixels. See [Logos](#logos). |
 | `v1/imgs/index.json`, `v1/imgs/<name>`, `v1/imgs/192/<stem>.webp` | when a logo changes | `max-age=300`, `max-age=2592000` | The logos of the registry, as they lie in `imgs/` of this repository and small. See [Logos](#logos). |
+| `v1/mainnet-beta/yields/latest.json`, `v1/mainnet-beta/yields/network.json`, `v1/mainnet-beta/yields/by-validator/<vote_pubkey>.json`, `v1/mainnet-beta/yields/pools.json` | once per epoch | `max-age=300` | What a staker really earned with every validator, epoch by epoch since July 2025, and the rate of a year. See [Yields](#yields). |
 | `v1/mainnet-beta/alerts/<vote_pubkey>.xml`, `v1/mainnet-beta/alerts/<vote_pubkey>.json`, `v1/mainnet-beta/alerts/index.json` | every hour, a file when its alerts change | `max-age=300` | Stake alerts of a validator: what comes, what is about to leave and what puts stake at risk, as an Atom feed and as JSON. See [Alerts](#alerts). |
 | `v1/mainnet-beta/cards/index.json`, `v1/mainnet-beta/cards/validators/<vote_pubkey>.jpg`, `v1/mainnet-beta/cards/stakers/<slug>.jpg` | once per epoch | `max-age=300`, `max-age=3600` | A picture for a link, 1200 x 630: the validator or the staker with its stake over time. See [Pictures for links](#pictures-for-links). |
 | `v1/registry/stakepools_list.csv` | with every archived snapshot (content changes only when the registry changes) | `max-age=14400` | The curated registry of pools, programs and stakeholder groups the pipeline classifies against. |
@@ -240,6 +241,53 @@ BlazeStake publishes a target for each validator of its Verified Validators prog
 JagPool stakes with validators in Latin America and Asia-Pacific and publishes the target of each one by reason: `performance`, `goods` (public goods, what a validator has contributed to the community), `partners` and `directed` (directed stake and snapshot providers). `goods` next to `parts` is the weight of the contributions, 1 to 4. These records begin with epoch 1126 as well.
 
 `programs/jito/rules.json` holds the settings of Jito's pool that decide who gets stake (`now`) and every change of them since July 2026 (`changes`, newest first), each with `epoch`, `time`, `tx` and, per setting, `from` and `to`. All of it is read from the chain. The newest file of the pool names it in `rules_url`.
+
+## Yields
+
+What a staker really earned with a validator, measured epoch by epoch since epoch 820 (July 2025): the inflation reward after commission, the MEV tips after commission and after the 3.09 percent that stay with Jito, and the priority fees that a validator shares, less 1.5 percent on their way. Past rates are no promise.
+
+`yields/latest.json` has the rates of a year, `fields` names the columns:
+
+| Field | Meaning |
+| --- | --- |
+| `vote`, `stake`, `commission`, `mev_commission` | Vote account, stake in SOL, commission in percent, MEV commission in basis points (`null`: no tips). |
+| `year10`, `year30`, `year90` | Percent a year at the pace of the last 10, 30 and 90 epochs, for a steady stake. The inflation reward joins the stake by itself and is compounded, tips and fees lie beside the stake and are not. |
+| `inflation10` ..., `mev10` ... | The two parts of it, `mev` with the shared fees. |
+| `earned10` ... | The same with the effect of stake that came or left, see below: what those who were there have earned. |
+| `epochs10` ... | How many epochs were counted. |
+| `thousand`, `place_all` | What 1,000 SOL staked at the beginning of epoch 820 are today, tips and fees included, and the place by it: for validators that were there in every epoch. Over so many epochs luck evens out. `ranked_all` says how many there are, `thousand_median` what the one in the middle has. |
+| `commission_max`, `mev_commission_max`, `raises` | The highest commission (percent) and MEV commission (basis points) of the validator in all these epochs, and how many times the commission went up. |
+| `place` | By `year30`, for validators with 10,000 SOL or more, all 30 epochs and a commission below 100 percent; `ranked` says how many there are. |
+
+`network` holds the median, the best tenth and the average by stake for each of the three windows, and how long their epochs were on average (`epoch_seconds`). `yields/network.json` has the same for every single epoch.
+
+`yields/by-validator/<vote_pubkey>.json`: `inflation`, `mev` and `fees`, one number per epoch from `first_epoch` to `last_epoch`, in parts per billion of the stake (150,000 = 0.015 percent), `null` where nothing is known; `stake` in SOL; `commission` and `mev_commission` as `[[epoch, value], ...]`, the first value and every change. What 1,000 SOL have become since an epoch: 1,000 times the product of all (1 + `inflation` / 1,000,000,000), plus the tips and fees of each epoch.
+
+How it is measured, and what it was compared with:
+
+- Inflation: stake, commission, vote credits and rewards of every validator stand on the chain, in the accounts of Jito's open validator history program. Since Alpenglow (epoch 1065) the reward of the validator is divided by its stake; before that its vote credits are multiplied by what one credit earned in that epoch, which is measured on stake that nobody had touched. Since epoch 990 the commission of two epochs before counts. In 119,117 cases, one validator in one epoch each, our own snapshots show how much untouched stake grew: in 98 percent of them the two agree to 0.001 percent, and most of the rest is stake that only looked untouched.
+- MEV: the tips of the validator from Jito's public API. On 60 stake accounts the part that arrived is the one worked out here, to four digits.
+- Fees: what the validator handed over to its stakers, from the same accounts on the chain, compared in the same way.
+
+Alpenglow counts the reward of an epoch by the stake of the epoch before, and shares it among the stake of now. When half of the stake of a validator leaves, those who stay earn twice as much, once; when its stake doubles, everyone earns half. The files of the validators and `earned` have what really arrived. `year` and `place` take this effect out, because it says nothing about the validator.
+
+### Pool tokens
+
+`yields/pools.json` has the same for those who hold the token of a pool. The price of a token is the SOL of the pool divided by its tokens, and both stand in the pool's own account on the chain (Marinade's program keeps the price itself). It grows with every reward, after the fee of the pool.
+
+| Field | Meaning |
+| --- | --- |
+| `group`, `symbol`, `name`, `mint`, `pool` | The group in the registry, the token and the account of the pool. |
+| `sol`, `price`, `epoch` | SOL in the pool, SOL for one token, and the epoch of this price. |
+| `year30`, `year90` | Percent a year at the pace of the last 30 and 90 epochs, compounded. `null` when the price is not known for long enough, or when it jumped in this time. |
+| `thousand` | What 1,000 SOL put in in epoch 820 are today, before a fee for leaving. Comparable with `thousand` of the validators: both hold the rewards of the same epochs. |
+| `place`, `place_all` | By `year30` and by `thousand`, for pools with 10,000 SOL or more; `ranked` and `ranked_all` say how many there are. |
+| `jumps` | `[[from, to, percent], ...]`: steps far above what staking can bring, for example when somebody gives SOL to a pool. A gain for its holders, but no rate; a pool with one has no `place_all`. |
+| `fee` | The part of the rewards that the pool keeps, in percent. |
+| `stake_deposit_fee`, `stake_withdraw_fee`, `sol_deposit_fee`, `sol_withdraw_fee` | What the pool takes when stake or SOL comes and leaves, in percent. Not given for Marinade. |
+| `prices` | `[[epoch, price], ...]`, every epoch since 1125 and single epochs before, from 820 on. |
+
+The prices before that come from deposits and withdrawals of those epochs, SOL against tokens. [`pool-prices/past.csv`](pool-prices/past.csv) names the transaction of every single one. Between two known epochs a price is taken to have grown evenly. On an exchange a token can cost more or less than the pool gives for it.
 
 ## Alerts
 
