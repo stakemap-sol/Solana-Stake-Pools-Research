@@ -36,7 +36,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | --- | --- | --- | --- |
 | `v1/mainnet-beta/live.json` | continuously during the epoch, after every published run | `max-age=60` | The latest full snapshot (same schema as archived snapshots). |
 | `v1/mainnet-beta/status.json` | after every pipeline run attempt | `max-age=30` | Pipeline health. Drive your own staleness checks from it. |
-| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders) and `offers_url` (what every program gives, for what). |
+| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry) and `cards_url` (pictures for links). |
 | `v1/mainnet-beta/aggregated-history.json` | once per epoch | `max-age=300` | Compact epoch-by-epoch history used by the StakeMap charts. |
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
@@ -50,6 +50,8 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/mainnet-beta/programs/` | once per epoch | `max-age=300` | What a delegation program says about its validators: target, verdict, rules. See [Why stake is given](#why-stake-is-given). |
 | `v1/mainnet-beta/unlocks.json` | once per epoch | `max-age=300` | Staked SOL that is still locked: every date it opens, with the amount, the validators and the owners. See [Unlocks](#unlocks). |
 | `v1/mainnet-beta/logos/index.json`, `v1/mainnet-beta/logos/<vote_pubkey>.webp` | when a logo changes | `max-age=300`, `max-age=86400` | The logos of the validators from one place, square, 128 pixels. See [Logos](#logos). |
+| `v1/imgs/index.json`, `v1/imgs/<name>`, `v1/imgs/192/<stem>.webp` | when a logo changes | `max-age=300`, `max-age=2592000` | The logos of the registry, as they lie in `imgs/` of this repository and small. See [Logos](#logos). |
+| `v1/mainnet-beta/cards/index.json`, `v1/mainnet-beta/cards/validators/<vote_pubkey>.jpg`, `v1/mainnet-beta/cards/stakers/<slug>.jpg` | once per epoch | `max-age=300`, `max-age=3600` | A picture for a link, 1200 x 630: the validator or the staker with its stake over time. See [Pictures for links](#pictures-for-links). |
 | `v1/registry/stakepools_list.csv` | with every archived snapshot (content changes only when the registry changes) | `max-age=14400` | The curated registry of pools, programs and stakeholder groups the pipeline classifies against. |
 
 ## status.json
@@ -142,7 +144,7 @@ The files the StakeMap app reads. They hold the same numbers as the documented o
 
 ## Stakers
 
-A staker is a pool, a program or a large holder: one registry group. `stakers/index.json` has one line for each of them, `fields` names the columns: `group`, `name`, `category`, `image`, `url`, `active`, `validators` (count), `previous` (active stake one epoch earlier). The line `OTHER` is all stake without a known owner and has no file of its own.
+A staker is a pool, a program or a large holder: one registry group. `stakers/index.json` has one line for each of them, `fields` names the columns: `group`, `name`, `category`, `image`, `url`, `active`, `validators` (count), `previous` (active stake one epoch earlier), `funded` (validators with 100 SOL or more from this staker; many pools leave about 1 SOL with validators they do not fund) and `median` (what the one in the middle of them has, `null` when there are fewer than six). The line `OTHER` is all stake without a known owner and has no file of its own.
 
 `stakers/<GROUP>.json` is one of them in the running epoch: `active`, `previous`, `network` (all active stake), `joined` and `left` (validators, against the epoch before), `validators` as rows of `[vote, name, active, activating, deactivating, active one epoch earlier]`, `keys` as `[type, public key, registry row]`, `history` as columns (`epochs`, `ts`, `active`, `validators`). For the pools and programs that say why they move stake, `why` adds up the reasons of the last ten epochs: `epochs` (first and last), `left` and `came`, each a list of `[reason, validators, lamports]` with the largest sum first; the line without a reason, if there is one, has `null` in its place.
 
@@ -178,6 +180,12 @@ A stake account can carry a lockup: until its date nobody can withdraw the SOL, 
 ## Logos
 
 Validators name the address of their logo on the chain, and these addresses are of every kind: slow, very large, gone, or a page instead of a picture. `logos/index.json` lists the validators with a working one (`logos`: vote account -> the first 8 characters of its checksum, useful as `?v=`), and `logos/<vote_pubkey>.webp` is that picture, square, 128 pixels. The logos belong to their validators; use them to show the validator they stand for.
+
+The logos of the pools, programs and holders of the registry are served from `v1/imgs/`: every file under the name it has in `imgs/` of this repository, and `192/<stem>.webp`, the same picture fitted into 192 x 192 pixels with a transparent ground, a few KB each. An SVG is small as it is and has no such twin. `imgs/index.json` names them all: `files` (name -> the first 8 characters of its checksum, useful as `?v=`) and `small` (the stems with a small picture).
+
+## Pictures for links
+
+For every validator with stake and for every staker with a page on StakeMap there is a picture of 1200 x 630 pixels, the size that X, Telegram, Discord and Slack show under a link: name, place, stake, commission, and the stake since epoch 820 drawn as land. `cards/index.json` lists them (`epoch`, `validators` as vote accounts, `stakers` as slugs, `groups`: registry group -> slug). They are drawn anew once per epoch and may be used with a link to StakeMap.
 
 ## Why stake is given
 
