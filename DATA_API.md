@@ -36,7 +36,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | --- | --- | --- | --- |
 | `v1/mainnet-beta/live.json` | continuously during the epoch, after every published run | `max-age=60` | The latest full snapshot (same schema as archived snapshots). |
 | `v1/mainnet-beta/status.json` | after every pipeline run attempt | `max-age=30` | Pipeline health. Drive your own staleness checks from it. |
-| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch. |
+| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (the last two are folders). |
 | `v1/mainnet-beta/aggregated-history.json` | once per epoch | `max-age=300` | Compact epoch-by-epoch history used by the StakeMap charts. |
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
@@ -183,7 +183,7 @@ The pool of Jito chooses its validators every ten epochs, ranks those that pass 
 | `moves` | Every increase and decrease of the epoch with its reason and transaction: `up`, `scoring`, `instant`, `deposit`, `directed_up`, `directed_down`. |
 | `issues` | The rules that keep a validator out. |
 | `score`, `checks` | Newest epoch only: the numbers behind the place, and the rules with their limits. |
-| `ahead` | Newest epoch only: the place at the next choice if nothing changes, the number of seats, `ok` when the place is inside them. |
+| `ahead` | Newest epoch only: `epoch` of the next choice, `place` in it if nothing changes, `seats`, `ok` when the place is inside them, `made_after_epoch` (the newest epoch the forecast is made from). |
 
 `rules` and `ahead` in `latest.json` hold the settings of the pool as they stand on the chain, the epoch of the next choice, its seats and what the last seat takes. `ahead` is a forecast: made ten epochs before the choice of epoch 1120, it put 297 of 307 validators on the right side of the last seat.
 
