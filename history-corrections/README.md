@@ -9,6 +9,9 @@ A registry row that was added late has stood inside another row, or in `OTHER`, 
 | `SF_INCENTIVE_3.json` | Solana Foundation Incentive Stake, the stake behind the development of Firedancer | 820-1125 | `FOUNDATION` |
 | `FIREDANCER_2.json` | Firedancer Delegation Program, the wallet of October 2026 | 1057-1125 | `OTHER` |
 | `JAPAN_SOL.json` | japanSOL, from the first epoch of the pool | 1021-1125 | `OTHER` |
+| 35 files, one per row | Stake pools that began before the registry knew them, see the list below | from epoch 820 or the first epoch of the pool to the last one before its row | `OTHER` |
+
+The stake pools with their epochs: 820-825: `DOUBLEZERO`; 820-827: `BINANCE_POOL`; 820-829: `BITGET_POOL`, `BONK_POOL`, `BYBIT_POOL`, `DRIFT_POOL`, `HELIUS_POOL`, `JUPITER_POOL`, `MEXC_POOL`, `PHANTOM_POOL`, `PICO_POOL`, `SANCTUM_POOL`, `SOLAYER_POOL`, `STRONGHOLD_POOL`; 820-830: `SHARK_POOL`; 820-831: `ADRA_POOL`, `BACKPACK_POOL`, `CRYPTO_COM_POOL`, `DFDVSOL_POOL`, `HANABI_POOL`, `LANTERN_POOL`, `MANGO_SOL`, `STARKE_POOL`; 820-1017: `RAKURAI_SOL`, `SAVE_SOL`, `SFSOL_LST`, `THETA_SOL`; 831-1017: `HYLO_SOL`; 837-1017: `GATE_SOL`; 871-1017: `BULK_SOL`; 878-1017: `FORWARD_SOL`; 883-970: `LAYER33_POOL`; 889-1017: `AXIOM_SOL`; 906-1017: `CORVUS_SOL`; 971-982: `RAIKU_SOL`.
 
 ## Format
 
@@ -33,3 +36,4 @@ Stake accounts earn a reward in every epoch and the chain keeps those rewards, s
 - `SF_INCENTIVE_2.json`, `SF_INCENTIVE_3.json`: every order of the two stake authorities was read from the chain. Where a grant stands alone on a validator, the published snapshot has its amount; next to stake of the program it is followed back through the rewards of every epoch. What stays in the row of the program equals the program's own number on all 335 validators of epoch 1124.
 - `FIREDANCER_2.json`: all transactions of the program's stake authority were replayed from 14 October 2026. The replay ends at exactly the stake that its 23 accounts hold on the chain on 26 December 2026.
 - `JAPAN_SOL.json`: a stake pool keeps one stake account per validator, so its past can be read from the balance of those accounts after every reward. Exact to 0.002 SOL; stake on its way into or out of the pool is not included.
+- The 35 stake pools: like `JAPAN_SOL.json`. The addresses of the stake accounts follow from the pool and the vote account, their balance after the reward of an epoch comes from `getInflationReward`. In the first four epochs that the checker counted itself the two agree: 28 of the 35 to 0.01 percent, the others to 0.2 percent as long as nothing was on its way out. Stake that was warming up is included, where the snapshot shows the whole amount in `OTHER` on the same validator. Stake that was cooling down is included for `DOUBLEZERO` and `SHARK_POOL`, which move stake between their validators; what leaves the other pools goes to their users. A validator that a pool had left before its row was added is not covered.
