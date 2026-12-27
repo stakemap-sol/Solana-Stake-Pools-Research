@@ -36,7 +36,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | --- | --- | --- | --- |
 | `v1/mainnet-beta/live.json` | continuously during the epoch, after every published run | `max-age=60` | The latest full snapshot (same schema as archived snapshots). |
 | `v1/mainnet-beta/status.json` | after every pipeline run attempt | `max-age=30` | Pipeline health. Drive your own staleness checks from it. |
-| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (the last two are folders). |
+| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders) and `offers_url` (what every program gives, for what). |
 | `v1/mainnet-beta/aggregated-history.json` | once per epoch | `max-age=300` | Compact epoch-by-epoch history used by the StakeMap charts. |
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
@@ -47,7 +47,9 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/mainnet-beta/app/pools.json` | once per epoch | `max-age=300` | Every stake pool of Solana with 1 SOL or more, named in the registry or not. See [All stake pools](#all-stake-pools). |
 | `v1/mainnet-beta/stakers/index.json`, `v1/mainnet-beta/stakers/<GROUP>.json` | once per epoch | `max-age=300` | Every pool, program and large holder: stake, validators, who joined, who left. See [Stakers](#stakers). |
 | `v1/mainnet-beta/events/latest.json`, `v1/mainnet-beta/events/by-group/<GROUP>.json` | once per epoch | `max-age=300` | Who came, who left, who added, who took back. See [Events](#events). |
-| `v1/mainnet-beta/programs/` | once per epoch | `max-age=300` | What a delegation program says about its validators: plan, verdict, rules. See [Why stake is given](#why-stake-is-given). |
+| `v1/mainnet-beta/programs/` | once per epoch | `max-age=300` | What a delegation program says about its validators: target, verdict, rules. See [Why stake is given](#why-stake-is-given). |
+| `v1/mainnet-beta/unlocks.json` | once per epoch | `max-age=300` | Staked SOL that is still locked: every date it opens, with the amount, the validators and the owners. See [Unlocks](#unlocks). |
+| `v1/mainnet-beta/logos/index.json`, `v1/mainnet-beta/logos/<vote_pubkey>.webp` | when a logo changes | `max-age=300`, `max-age=86400` | The logos of the validators from one place, square, 128 pixels. See [Logos](#logos). |
 | `v1/registry/stakepools_list.csv` | with every archived snapshot (content changes only when the registry changes) | `max-age=14400` | The curated registry of pools, programs and stakeholder groups the pipeline classifies against. |
 
 ## status.json
@@ -142,7 +144,9 @@ The files the StakeMap app reads. They hold the same numbers as the documented o
 
 A staker is a pool, a program or a large holder: one registry group. `stakers/index.json` has one line for each of them, `fields` names the columns: `group`, `name`, `category`, `image`, `url`, `active`, `validators` (count), `previous` (active stake one epoch earlier). The line `OTHER` is all stake without a known owner and has no file of its own.
 
-`stakers/<GROUP>.json` is one of them in the running epoch: `active`, `previous`, `network` (all active stake), `joined` and `left` (validators, against the epoch before), `validators` as rows of `[vote, name, active, activating, deactivating, active one epoch earlier]`, `keys` as `[type, public key, registry row]`, `history` as columns (`epochs`, `ts`, `active`, `validators`).
+`stakers/<GROUP>.json` is one of them in the running epoch: `active`, `previous`, `network` (all active stake), `joined` and `left` (validators, against the epoch before), `validators` as rows of `[vote, name, active, activating, deactivating, active one epoch earlier]`, `keys` as `[type, public key, registry row]`, `history` as columns (`epochs`, `ts`, `active`, `validators`). For the pools and programs that say why they move stake, `why` adds up the reasons of the last ten epochs: `epochs` (first and last), `left` and `came`, each a list of `[reason, validators, lamports]` with the largest sum first; the line without a reason, if there is one, has `null` in its place.
+
+Some owners hold more than one row of the registry. `entities.json` in this repository names them (`key`, `name`, `image`, `url`, `description`) with their `groups`, each with a short `label`; `app/live.json` carries the same list as `entities`. The stake of an owner is the sum of its rows, but a validator can have stake from two of them, so `entities` in the history as columns holds the number of different `validators` for every owner and every epoch, with the `groups` it was counted for.
 
 ## Events
 
@@ -155,6 +159,7 @@ An event is one move of stake between one staker and one validator, found in the
 | `type` | `came`, `back` (after an earlier stay), `left`, `more`, `less`, `passed` (the stake went over to another staker and stayed with the validator). |
 | `before`, `after` | Active stake in lamports. |
 | `other` | The second staker of a `passed` move, which stands in the files of both. |
+| `why` | The reason, when the program behind the stake shows it (see [Why stake is given](#why-stake-is-given)): `client version below the minimum`, `got one of the 40 seats`, `down to its target`. In our words, made from the records of the program around the move; `null` when they do not tell, and for stakers whose reasons are not covered. |
 
 A staker is present from 0.1 percent of the largest stake the validator ever had, 10 SOL at least and 100 SOL at most, and gone below half of that. A change counts when it is more than 10 percent of the staker's stake and more than 1 percent of the validator's stake or 1,000 SOL, whichever is less. A gap of one or two epochs with about the same stake on both sides is no event. Stake without a known owner (`OTHER`) stands in `latest.json` from 10,000 SOL up and has no file of its own.
 
@@ -162,30 +167,71 @@ A staker is present from 0.1 percent of the largest stake the validator ever had
 
 `app/pools.json` lists every pool of the three stake pool programs (SPL and the two of Sanctum) that holds 1 SOL or more, sorted by active stake: `pool`, `authority`, `mint`, `name`, `symbol`, `program`, `lamports`, `active`, `validators` (count), `vote` when there is only one validator, `group` when the registry names the pool. Names and symbols come from the metadata of the token and are free text of its creator.
 
+## Unlocks
+
+A stake account can carry a lockup: until its date nobody can withdraw the SOL, but it can be staked, so it counts for a validator like any other stake. `unlocks.json` lists what is still locked and when it opens. It is read from every stake account of the network, not from announcements.
+
+`total` has the SOL, the accounts and the validators that hold them. `days` and `months` are ascending; each entry has `date` or `month` (UTC), `lamports`, `accounts`, `validators` (count) and `groups` (registry group -> lamports, `OTHER` = no registry entry). `validators` maps a vote account to its own dates and amounts, `[[date, lamports], ...]`. `without_a_date` counts accounts that are locked for more than 20 years or by an epoch only. On its date a lockup only ends: the SOL stays staked until its owner decides otherwise.
+
+## Logos
+
+Validators name the address of their logo on the chain, and these addresses are of every kind: slow, very large, gone, or a page instead of a picture. `logos/index.json` lists the validators with a working one (`logos`: vote account -> the first 8 characters of its checksum, useful as `?v=`), and `logos/<vote_pubkey>.webp` is that picture, square, 128 pixels. The logos belong to their validators; use them to show the validator they stand for.
+
 ## Why stake is given
 
-Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, and The Vault (`vault`), read from the public folder of its stake bot.
+Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, JPool (`jpool`), read from its public API, The Vault (`vault`), read from the public folder of its stake bot, the Shinobi Frontier Pool (`shinobi`), read from the data behind its own page, BlazeStake (`blaze`), read from the page of its Verified Validators program and its public API, and JagPool (`jag`), read from the page of its pool.
 
 | Path | Contents |
 | --- | --- |
-| `programs/<key>/<epoch>.json`, `programs/<key>/latest.json` | Every validator of the program in one epoch, `rules` (the limits of that epoch), `parts_total` (the plan of the whole program by reason). |
+| `programs/<key>/<epoch>.json`, `programs/<key>/latest.json` | Every validator of the program in one epoch, `rules` (the limits of that epoch), `parts_total` (the target of the whole program by reason). |
+| `programs/<key>/parts.json` | The same `parts_total` for all epochs side by side, in columns: `epochs`, `validators` (how many were in the program), `target`, `actual`, and for every part its `lamports` and `validators`, one number per epoch, 0 where the part did not exist. One small file shows how a pool changed what it gives stake for. |
+| `programs/offers.json` | What every program gives, for what, and what it asks for. See [How a validator gets stake](#how-a-validator-gets-stake). |
 | `programs/<key>/versions.json` | The client versions the program asks for, from the current epoch as far ahead as it has announced: `epoch`, `agave_min`, `firedancer_min` and, where set, the highest ones allowed. Read several times per day, so a validator can see a new minimum days before it counts. |
-| `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. No file means that no program covered here has ever looked at the validator. |
+| `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. `why` holds the reasons of its moves by registry group, newest first, as `[epoch, until, type, reason]`. No file means that no program covered here has ever looked at the validator. |
 
-One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program plans), `actual` (what it counts today), `parts` (the plan by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For `sfdp` and `vault`, `target` and `parts` are the plan of the program, not facts of the chain. The bot of The Vault moves only a part of the pool per epoch, so a plan can stand for many epochs before the stake follows; its parts are `directed` (directed stake), `leaders` (direct stake leaders), `performance` (elite performance) and `gauges`.
+One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program means to give), `actual` (what it counts today), `parts` (the target by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For every program but `jito`, `target` and `parts` are the numbers of the program, not facts of the chain. The words in `issues` are ours; what a pool writes about a validator in free text stays on its own page. The bot of The Vault moves only a part of the pool per epoch, so a target can stand for many epochs before the stake follows; its parts are `directed` (directed stake), `leaders` (direct stake leaders), `performance` (elite performance) and `gauges`. `approved` says whether the validator is on its list of approved validators, which opens the parts for the leaders and for elite performance.
 
-The pool of Jito chooses its validators every ten epochs, ranks those that pass its rules and gives an equal share to everyone who has a seat. Its records say more:
+The pool of Jito selects its validators every ten epochs, ranks those that pass its rules and gives an equal share to everyone who has a seat. Its records say more:
 
 | Field | Meaning |
 | --- | --- |
-| `rank`, `of` | The place among the validators that passed the last choice (`chosen_in_epoch`), counted from the best. |
-| `parts` | What the validator holds from the pool: `share` (equal share) and `directed` (stake that holders of the token directed to it). |
+| `rank`, `of` | The place among the validators that passed the last selection (`chosen_in_epoch`), counted from the best. |
+| `parts` | What the validator holds from the pool: `share` (equal share, for a validator with a seat), `directed` (stake that holders of the token directed to it) and `leaving` (stake of a validator without a seat that the pool has not taken back yet, `kind` = `chain`). |
 | `moves` | Every increase and decrease of the epoch with its reason and transaction: `up`, `scoring`, `instant`, `deposit`, `directed_up`, `directed_down`. |
-| `issues` | The rules that keep a validator out. |
-| `score`, `checks` | Newest epoch only: the numbers behind the place, and the rules with their limits. |
-| `ahead` | Newest epoch only: `epoch` of the next choice, `place` in it if nothing changes, `seats`, `ok` when the place is inside them, `made_after_epoch` (the newest epoch the forecast is made from). |
+| `issues` | The rules that keep a validator out, for selections since epoch 1120 with its `value`, the `limit` and the `epoch` the value comes from. `new` = it entered the pool after the last selection. |
+| `score`, `checks` | Newest epoch only: the numbers behind the place, and the rules with their limits. `performance` is what the validator earned in its weakest epoch of the last 30, as a share of what its stake and its blocks could have earned. |
+| `ahead` | Newest epoch only: `epoch` of the next selection, `place` in it if nothing changes, `seats`, `ok` when the place is inside them, `share` (what one seat is worth then, in lamports), `made_after_epoch` (the newest epoch the forecast is made from). `issues` when the validator does not pass, with `value`, `limit` and `epoch`; for the rule about BAM `value` is the number of epochs it comes to until the selection. `later` holds its place in each of the three selections after that as `[epoch, place]`, when everybody stays as they are now; `null` where it still does not pass. |
 
-`rules` and `ahead` in `latest.json` hold the settings of the pool as they stand on the chain, the epoch of the next choice, its seats and what the last seat takes. `ahead` is a forecast: made ten epochs before the choice of epoch 1120, it put 297 of 307 validators on the right side of the last seat.
+`rules` and `ahead` in `latest.json` hold the settings of the pool as they stand on the chain, the epoch of the next selection, its seats and what the last seat takes, and in `ahead.later` the same for the three selections after it. Reasons and forecast are made from the accounts the program of the pool reads itself (Jito's ValidatorHistory: both commissions, the connection to BAM and the rewards of every epoch), with the rules of its published code. `rebuilt` is the proof: the last selection made once more from these accounts, the number of its `scores` and how many of them came out `equal`. For the selection of epoch 1120 all 624 did. `ahead` stays a forecast, because validators change their settings: made ten epochs before the selection of epoch 1120, it put 297 of 307 validators on the right side of the last seat.
+
+JPool gives slots, and its records cover every validator of the network, because `issues` also says what the ones without a slot are missing: a bond of at least 1 SOL, a published name and picture, a place inside the slots. `label` is the slot; `rank`, `of` and `rank_in` are the place, the number of slots and the kind of slot (Community Good, Direct Stake or Performance). The parts are `community_good`, `performance`, `matching` (direct stake matching) and `direct` (direct stake), and they add up to the target of the whole pool. The places are counted anew in every epoch, but a slot stays with its holder, and a free one goes to one of the best places: from epoch 1066 to 1125 the Performance slots changed hands in 21 of 60 epochs. `waits` tells a validator without a slot where it stands: `in` (the kind of slot), `place`, `seats`. The records go back to epoch 1015.
+
+The Shinobi Frontier Pool measures how far a validator stands from the rest of the stake and stakes with the highest scores that fit into its limits per hosting provider and place. `score` is its Frontier Score (0 to 100), `rank` and `of` are the place among all measured validators, `rules.last_score` is the lowest score that has stake. `issues` applies the published rules of the pool to its published measurements, and `rules.explained` says how many of the validators it really chose are found this way: all 40 in most epochs, at least 38 in all but two of the first 62. The records begin with epoch 1064, the first one under the present rules.
+
+BlazeStake publishes a target for each validator of its Verified Validators program and the stake that its holders have directed to a validator of their choice. These two parts, `verified` and `custom`, are the target; the part `rest` is what the chain shows above it, the votes of the gauges and the equal part of the set, and is marked with `kind` = `chain`. BlazeStake keeps no past, so these records begin with epoch 1126.
+
+JagPool stakes with validators in Latin America and Asia-Pacific and publishes the target of each one by reason: `performance`, `goods` (public goods, what a validator has contributed to the community), `partners` and `directed` (directed stake and snapshot providers). `goods` next to `parts` is the weight of the contributions, 1 to 4. These records begin with epoch 1126 as well.
+
+`programs/jito/rules.json` holds the settings of Jito's pool that decide who gets stake (`now`) and every change of them since July 2026 (`changes`, newest first), each with `epoch`, `time`, `tx` and, per setting, `from` and `to`. All of it is read from the chain. The newest file of the pool names it in `rules_url`.
+
+## How a validator gets stake
+
+`programs/offers.json` turns the records of the last epoch around: not what one validator got, but what every program gives and for what. Each program has
+
+- `asks`: the limits every validator has to meet (`label`, `limit`, `rule` min or max, `unit`),
+- `slots`: where the program counts seats, how many there are and how many are `taken`; `next` when their number changes at a coming selection,
+- `offers`: one entry per part of the target, with its `total`, the number of `validators` that get it, and a `kind`.
+
+| `kind` | Meaning |
+| --- | --- |
+| `rate` | `rate` SOL for every SOL of `input`, at most `cap`. `basis` is the sum of the inputs that share the total, and `null` when a rule fixes the rate. |
+| `equal` | `each` for everybody inside. `entry` is the smallest `input` that is inside. |
+| `steps` | A multiple of `each`, up to `high`. |
+| `range` | From `low` to `high`. |
+
+`how` says the same in one or two sentences with the numbers of the epoch. At epoch 1125, for example, every SOL of direct stake in JPool brought 1.9 SOL more from the pool, and the 100 validators with the most directed stake at The Vault got 4,315 SOL each, the smallest of them with 116 SOL directed to it. Amounts are in lamports.
+
+`programs/<key>/parts.json` tells the other half of it, how the shares of a program changed. At The Vault, for example, elite performance went from 48 validators in epoch 1109 to 7 in epoch 1110, when the pool began to give it only to validators that build their own blocks, and the same 540,000 SOL are now shared by 6.
 
 ## Data quality guarantees
 

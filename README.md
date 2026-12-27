@@ -138,13 +138,13 @@ This repository also serves as a source for curated stake pool data.
 **Docs**: [Delegation criteria](https://www.jito.network/docs/jitosol/jitosol-liquid-staking/stake-pool-operations/delegation-criteria/) | [Steward overview](https://www.jito.network/docs/stakenet/jito-steward/program-overview/) | [Scoring system](https://www.jito.network/docs/stakenet/jito-steward/validators/scoring-system/) | [How and when stake arrives](https://github.com/jito-foundation/stakenet/blob/master/agent-guides/jitosol-stake-timing-reference.md)  
 **Solana Compass Pool Page**: [View](https://solanacompass.com/stake-pools/Jito4APyf642JPZPx3hGc6WWJ8zPKtRbRs4P815Awbb)  
 **StakeMap**: [Live stake flows](https://stakemap.info/?pool=JITO_POOL)  
-**Delegation Frequency**: steward cycles of 10 epochs; since December 22 at most 3.75% of the pool per cycle is taken from validators that lost their place, so shares still move slowly  
+**Delegation Frequency**: steward cycles of 10 epochs; since November 24 at most 3.75% of the pool per cycle is taken from validators that lost their place, so shares still move slowly  
 **Recommended Commission**: 0% inflation / lower MEV always ranks higher. Up to 5% inflation / 10% MEV passes the checks, but with 250 seats it is no longer enough: in the ranking of epoch 1120 place 250 was at 5% inflation / 7.75% MEV  
 **Blacklist Policy**: subject to DAO vote; instant unstaking on commission rugs, heavy delinquency, or blacklisting  
 **Requirements**:
 - Run **BAM** (Block Assembly Marketplace): connected in at least 6 of the last 10 full epochs, otherwise the score is zero
-- Enter the pool validator set: at least 5 epochs of voting and 5,000 SOL minimum stake
-- Pass all binary checks: commission and MEV commission under thresholds, not in the superminority, not blacklisted, correct merkle upload authorities, and a performance ratio of at least 0.97 in every epoch of the window. Since Alpenglow this ratio compares the rewards a validator earned with the rewards it was expected to earn, so skipped leader slots lower it too
+- Enter the pool validator set: at least 5 epochs of voting and 25,000 SOL of active stake. Until December 22, 2026 the minimum was 5,000 SOL; the settings in force are on the [config page](https://www.jito.network/stakenet/steward/config) of the steward
+- Pass all binary checks: commission and MEV commission under thresholds, not in the superminority, not blacklisted, correct merkle upload authorities, and a performance ratio of at least 0.5 in every epoch of the window (0.97 before Alpenglow). The ratio now compares the rewards a validator earned with the rewards it was expected to earn, so skipped leader slots lower it too
 - Eligible validators are then ranked by a strict 4-tier score: **inflation commission**, then **MEV commission**, then **validator age** (epochs with vote credits), then **performance ratio** - a higher tier always dominates lower ones
 - Every member of the set gets an equal share of the undirected stake. The set held up to 400 validators until December 2026 and was never full, so passing the checks was enough. The next selection, at epoch 1130 (around December 31), takes the best 250 ([JIP-43](https://thedefiant.io/news/defi/jito-proposal-would-cut-jitosol-validator-target-to-250); the setting is on chain since December 22). At epoch 1120 312 validators passed the checks, so about 60 of them stand behind the last seat
 - The share itself became smaller: about 30,000 SOL at epoch 1070, about 22,000 SOL at epoch 1126, after 25% of the pool moved to Jito's validator
@@ -281,7 +281,7 @@ https://raw.githubusercontent.com/SolanaVault/stake-as-a-service-data/refs/heads
 **Twitter**: [x.com/solblaze_org](https://x.com/solblaze_org)  
 **StakeMap**: [Live stake flows](https://stakemap.info/?pool=BLAZESTAKE)  
 **Delegation Frequency**: every epoch  
-**Recommended Commission**: 5% inflation / 10% MEV; 0% commission validators receive double the Verified allocation (about 2,580 SOL vs 1,290 SOL in December 2026)  
+**Recommended Commission**: 5% inflation / 10% MEV; 0% commission validators receive double the Verified allocation (in December 2026: 2,603 SOL against 1,302; 52 of the 133 verified validators have a larger base, 3,954 against 1,978)  
 **Blacklist Policy**: sybil operators are filtered out during Verified Validators review  
 **Requirements**:
 - **SolBlaze Verified Validators** program is the main path: apply with a hot wallet (not your validator keys) at [stake.solblaze.org/verified](https://stake.solblaze.org/verified/); reviews reward non-sybil operators with a track record of unique ecosystem contributions
