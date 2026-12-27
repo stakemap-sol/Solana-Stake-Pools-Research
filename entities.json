@@ -37,6 +37,18 @@
         {"group": "BINANCE_POOL", "label": "BNSOL"},
         {"group": "BINANCE_STAKING", "label": "Direct staking"}
       ]
+    },
+    {
+      "key": "OTHER_STAKES",
+      "name": "Other Stakes",
+      "image": "",
+      "url": "",
+      "category": "OTHER",
+      "description": "Stake whose owner is not known in public. The largest staker of Solana holds a tenth of all stake in one hand, so it stands apart",
+      "groups": [
+        {"group": "LARGEST_STAKER", "label": "The largest staker"},
+        {"group": "OTHER", "label": "Everyone else"}
+      ]
     }
   ],
   "proofs": {
