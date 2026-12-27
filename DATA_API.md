@@ -36,7 +36,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | --- | --- | --- | --- |
 | `v1/mainnet-beta/live.json` | continuously during the epoch, after every published run | `max-age=60` | The latest full snapshot (same schema as archived snapshots). |
 | `v1/mainnet-beta/status.json` | after every pipeline run attempt | `max-age=30` | Pipeline health. Drive your own staleness checks from it. |
-| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry), `cards_url` (pictures for links), `alerts_url` (a feed of alerts per validator) and `yields_url` (what a staker really earned). |
+| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry), `cards_url` (pictures for links), `alerts_url` (a feed of alerts per validator), `yields_url` (what a staker really earned) and `digest_url` (the story of every epoch). |
 | `v1/mainnet-beta/aggregated-history.json` | once per epoch | `max-age=300` | Compact epoch-by-epoch history used by the StakeMap charts. |
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
@@ -53,6 +53,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/imgs/index.json`, `v1/imgs/<name>`, `v1/imgs/192/<stem>.webp` | when a logo changes | `max-age=300`, `max-age=2592000` | The logos of the registry, as they lie in `imgs/` of this repository and small. See [Logos](#logos). |
 | `v1/mainnet-beta/yields/latest.json`, `v1/mainnet-beta/yields/network.json`, `v1/mainnet-beta/yields/by-validator/<vote_pubkey>.json`, `v1/mainnet-beta/yields/pools.json` | once per epoch | `max-age=300` | What a staker really earned with every validator, epoch by epoch since July 2025, and the rate of a year. See [Yields](#yields). |
 | `v1/mainnet-beta/alerts/<vote_pubkey>.xml`, `v1/mainnet-beta/alerts/<vote_pubkey>.json`, `v1/mainnet-beta/alerts/index.json` | every hour, a file when its alerts change | `max-age=300` | Stake alerts of a validator: what comes, what is about to leave and what puts stake at risk, as an Atom feed and as JSON. See [Alerts](#alerts). |
+| `v1/mainnet-beta/digest/latest.json`, `v1/mainnet-beta/digest/<epoch>.json`, `v1/mainnet-beta/digest/week.json`, `v1/mainnet-beta/digest/epochs.xml` | once per epoch | `max-age=300` | The story of every epoch and of the last seven days, in numbers and in plain sentences. See [Epoch by epoch](#epoch-by-epoch). |
 | `v1/mainnet-beta/cards/index.json`, `v1/mainnet-beta/cards/validators/<vote_pubkey>.jpg`, `v1/mainnet-beta/cards/stakers/<slug>.jpg` | once per epoch | `max-age=300`, `max-age=3600` | A picture for a link, 1200 x 630: the validator or the staker with its stake over time. See [Pictures for links](#pictures-for-links). |
 | `v1/registry/stakepools_list.csv` | with every archived snapshot (content changes only when the registry changes) | `max-age=14400` | The curated registry of pools, programs and stakeholder groups the pipeline classifies against. |
 
@@ -150,7 +151,7 @@ A staker is a pool, a program or a large holder: one registry group. `stakers/in
 
 `stakers/<GROUP>.json` is one of them in the running epoch: `active`, `previous`, `network` (all active stake), `joined` and `left` (validators, against the epoch before), `validators` as rows of `[vote, name, active, activating, deactivating, active one epoch earlier]`, `keys` as `[type, public key, registry row]`, `history` as columns (`epochs`, `ts`, `active`, `validators`). For the pools and programs that say why they move stake, `why` adds up the reasons of the last ten epochs: `epochs` (first and last), `left` and `came`, each a list of `[reason, validators, lamports]` with the largest sum first; the line without a reason, if there is one, has `null` in its place.
 
-Some owners hold more than one row of the registry. `entities.json` in this repository names them (`key`, `name`, `image`, `url`, `description`) with their `groups`, each with a short `label`; `app/live.json` carries the same list as `entities`. The stake of an owner is the sum of its rows, but a validator can have stake from two of them, so `entities` in the history as columns holds the number of different `validators` for every owner and every epoch, with the `groups` it was counted for.
+Some owners hold more than one row of the registry. `entities.json` in this repository names them (`key`, `name`, `image`, `url`, `description`) with their `groups`, each with a short `label`; `app/live.json` carries the same list as `entities`. `proofs` in both files says how the owner of a group is known: one to three links per group, each with a `label` and a `url`. The stake of an owner is the sum of its rows, but a validator can have stake from two of them, so `entities` in the history as columns holds the number of different `validators` for every owner and every epoch, with the `groups` it was counted for.
 
 A row whose owner is known from the chain and from block explorers says so in its `description` ("How we know: ..."), and `proofs` in `entities.json` leads to the public pages where it can be checked: registry group -> list of `label` and `url`. The largest staker of Solana, 40 million SOL in one hand, has no public name and stands apart as `LARGEST_STAKER`, one of the two parts of the owner `OTHER_STAKES`.
 
@@ -310,6 +311,23 @@ Every validator with stake has a feed. Put its address into Slack (`/feed subscr
 A move is told in the epoch in which it is ordered, so up to a day before the stake counts or stops to count; when the epoch is over the same alert says what happened and, where the program tells it, why. Told are moves of 1,000 SOL or more that are at least a tenth of what the staker has with the validator, the whole stake of a staker from 100 SOL, and stake without a name from 10,000 SOL. A minimum version is told as soon as the program has announced it, up to three epochs ahead, and once more on the last day.
 
 `alerts/index.json` lists the validators with an open warning: `warnings`, vote account -> titles.
+
+## Epoch by epoch
+
+What moved in the stake of Solana, told after every epoch. Follow it with any feed reader or bot: `https://data.stakemap.info/v1/mainnet-beta/digest/epochs.xml` (Atom), one entry per epoch, a few hours after its end.
+
+`digest/<epoch>.json` is one finished epoch, `digest/latest.json` the newest of them, `digest/week.json` the last seven days together, and `digest/index.json` lists all epochs that have a story with their titles. The stories begin with epoch 1116 (December 2026).
+
+| Field | Meaning |
+| --- | --- |
+| `title`, `text` | A headline and a list of sentences, ready to show or to quote with the source. |
+| `epoch`, `ended` | The epoch and its end. The week has `epoch_from`, `epoch_to`, `began` and `ended`. |
+| `network` | `active` stake in lamports and its `change`, `validators` with stake and `validators_change`, the vote accounts that got their first stake (`came`) or have none any more (`left`), and `median_rate`, what a staker of the validator in the middle earned in this epoch, in parts per billion. |
+| `groups` | The twelve groups of the registry that changed most: `before`, `after`, `change` in lamports. `OTHER` is stake whose owner has no public name. |
+| `moves` | The 15 largest arrivals and the 15 largest departures: validator, group, `change`, `type` as in [Events](#events), and `why` when the program says it. |
+| `reasons` | The same reasons added up: how many validators, how much stake, `came` or `gone`. |
+
+`change` is against the epoch before (for the week: against the epoch before its first one). Names of validators come from the chain and are written by the validators themselves.
 
 ## How a validator gets stake
 

@@ -117,6 +117,7 @@ What else is in the open data, free and without a key:
 
 * **What a staker really earned** with every validator and with the token of every pool, epoch by epoch since July 2025, measured on the chain: [Yields](DATA_API.md#yields). The prices of the pool tokens in past epochs are in [`pool-prices/`](pool-prices/), each with its transaction.
 * **Stake alerts:** a feed for every validator with what comes, what is about to leave and what puts stake at risk: [Alerts](DATA_API.md#alerts).
+* **The story of every epoch:** who added stake, who took it back and why, in plain sentences and as a feed: [Epoch by epoch](DATA_API.md#epoch-by-epoch).
 * **Why stake is given:** what seven pools and programs say about each validator, and what a place with them brings: [Why stake is given](DATA_API.md#why-stake-is-given), [How a validator gets stake](DATA_API.md#how-a-validator-gets-stake).
 * **Locked stake:** every date on which staked SOL opens: [Unlocks](DATA_API.md#unlocks).
 
