@@ -184,6 +184,7 @@ Some programs show why a validator gets their stake. `programs/index.json` lists
 | Path | Contents |
 | --- | --- |
 | `programs/<key>/<epoch>.json`, `programs/<key>/latest.json` | Every validator of the program in one epoch, `rules` (the limits of that epoch), `parts_total` (the target of the whole program by reason). |
+| `programs/offers.json` | What every program gives, for what, and what it asks for. See [How a validator gets stake](#how-a-validator-gets-stake). |
 | `programs/<key>/versions.json` | The client versions the program asks for, from the current epoch as far ahead as it has announced: `epoch`, `agave_min`, `firedancer_min` and, where set, the highest ones allowed. Read several times per day, so a validator can see a new minimum days before it counts. |
 | `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. `why` holds the reasons of its moves by registry group, newest first, as `[epoch, until, type, reason]`. No file means that no program covered here has ever looked at the validator. |
 
@@ -209,6 +210,25 @@ The Shinobi Frontier Pool measures how far a validator stands from the rest of t
 BlazeStake publishes a target for each validator of its Verified Validators program and the stake that its holders have directed to a validator of their choice. These two parts, `verified` and `custom`, are the target; the part `rest` is what the chain shows above it, the votes of the gauges and the equal part of the set, and is marked with `kind` = `chain`. BlazeStake keeps no past, so these records begin with epoch 1126.
 
 JagPool stakes with validators in Latin America and Asia-Pacific and publishes the target of each one by reason: `performance`, `goods` (public goods, what a validator has contributed to the community), `partners` and `directed` (directed stake and snapshot providers). `goods` next to `parts` is the weight of the contributions, 1 to 4. These records begin with epoch 1126 as well.
+
+`programs/jito/rules.json` holds the settings of Jito's pool that decide who gets stake (`now`) and every change of them since July 2026 (`changes`, newest first), each with `epoch`, `time`, `tx` and, per setting, `from` and `to`. All of it is read from the chain.
+
+## How a validator gets stake
+
+`programs/offers.json` turns the records of the last epoch around: not what one validator got, but what every program gives and for what. Each program has
+
+- `asks`: the limits every validator has to meet (`label`, `limit`, `rule` min or max, `unit`),
+- `slots`: where the program counts seats, how many there are and how many are `taken`; `next` when their number changes at a coming choice,
+- `offers`: one entry per part of the target, with its `total`, the number of `validators` that get it, and a `kind`.
+
+| `kind` | Meaning |
+| --- | --- |
+| `rate` | `rate` SOL for every SOL of `input`, at most `cap`. `basis` is the sum of the inputs that share the total, and `null` when a rule fixes the rate. |
+| `equal` | `each` for everybody inside. `entry` is the smallest `input` that is inside. |
+| `steps` | A multiple of `each`, up to `high`. |
+| `range` | From `low` to `high`. |
+
+`how` says the same in one or two sentences with the numbers of the epoch. At epoch 1125, for example, every SOL of direct stake in JPool brought 1.9 SOL more from the pool, and the 100 validators with the most directed stake at The Vault got 4,315 SOL each, the smallest of them with 116 SOL directed to it. Amounts are in lamports.
 
 ## Data quality guarantees
 
