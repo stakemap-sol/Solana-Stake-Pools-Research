@@ -15,11 +15,12 @@ A registry row that was added late has stood inside another row, or in `OTHER`, 
  "row": {the registry row},
  "from": "the row that held this stake in the snapshots",
  "method": "how the amounts were worked out",
+ "orders": {"<vote account>": [[epoch, unix time, transaction, "in" or "out"], ...], ...},
  "epochs": {"1062": {"<vote account>": [active, activating, deactivating, accounts], ...}, ...}
 }
 ```
 
-Amounts are lamports at the time of the final snapshot of the epoch.
+Amounts are lamports at the time of the final snapshot of the epoch. `orders`, where they were read, are the transactions in which the owner told the stake to come or to go; the [events](../DATA_API.md#events) take their exact time from here.
 
 ## How they are made
 
