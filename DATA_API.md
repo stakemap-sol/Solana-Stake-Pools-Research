@@ -36,7 +36,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | --- | --- | --- | --- |
 | `v1/mainnet-beta/live.json` | continuously during the epoch, after every published run | `max-age=60` | The latest full snapshot (same schema as archived snapshots). |
 | `v1/mainnet-beta/status.json` | after every pipeline run attempt | `max-age=30` | Pipeline health. Drive your own staleness checks from it. |
-| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry) and `cards_url` (pictures for links). |
+| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry), `cards_url` (pictures for links) and `alerts_url` (a feed of alerts per validator). |
 | `v1/mainnet-beta/aggregated-history.json` | once per epoch | `max-age=300` | Compact epoch-by-epoch history used by the StakeMap charts. |
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
@@ -51,6 +51,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/mainnet-beta/unlocks.json` | once per epoch | `max-age=300` | Staked SOL that is still locked: every date it opens, with the amount, the validators and the owners. See [Unlocks](#unlocks). |
 | `v1/mainnet-beta/logos/index.json`, `v1/mainnet-beta/logos/<vote_pubkey>.webp` | when a logo changes | `max-age=300`, `max-age=86400` | The logos of the validators from one place, square, 128 pixels. See [Logos](#logos). |
 | `v1/imgs/index.json`, `v1/imgs/<name>`, `v1/imgs/192/<stem>.webp` | when a logo changes | `max-age=300`, `max-age=2592000` | The logos of the registry, as they lie in `imgs/` of this repository and small. See [Logos](#logos). |
+| `v1/mainnet-beta/alerts/<vote_pubkey>.xml`, `v1/mainnet-beta/alerts/<vote_pubkey>.json`, `v1/mainnet-beta/alerts/index.json` | every hour, a file when its alerts change | `max-age=300` | Stake alerts of a validator: what comes, what is about to leave and what puts stake at risk, as an Atom feed and as JSON. See [Alerts](#alerts). |
 | `v1/mainnet-beta/cards/index.json`, `v1/mainnet-beta/cards/validators/<vote_pubkey>.jpg`, `v1/mainnet-beta/cards/stakers/<slug>.jpg` | once per epoch | `max-age=300`, `max-age=3600` | A picture for a link, 1200 x 630: the validator or the staker with its stake over time. See [Pictures for links](#pictures-for-links). |
 | `v1/registry/stakepools_list.csv` | with every archived snapshot (content changes only when the registry changes) | `max-age=14400` | The curated registry of pools, programs and stakeholder groups the pipeline classifies against. |
 
@@ -239,6 +240,28 @@ BlazeStake publishes a target for each validator of its Verified Validators prog
 JagPool stakes with validators in Latin America and Asia-Pacific and publishes the target of each one by reason: `performance`, `goods` (public goods, what a validator has contributed to the community), `partners` and `directed` (directed stake and snapshot providers). `goods` next to `parts` is the weight of the contributions, 1 to 4. These records begin with epoch 1126 as well.
 
 `programs/jito/rules.json` holds the settings of Jito's pool that decide who gets stake (`now`) and every change of them since July 2026 (`changes`, newest first), each with `epoch`, `time`, `tx` and, per setting, `from` and `to`. All of it is read from the chain. The newest file of the pool names it in `rules_url`.
+
+## Alerts
+
+Every validator with stake has a feed. Put its address into Slack (`/feed subscribe`), a Discord or Telegram bot for feeds, a service that sends feeds by e-mail, or any feed reader, and the alerts come by themselves. No account, no key, and nobody learns who reads it:
+
+`https://data.stakemap.info/v1/mainnet-beta/alerts/<vote_pubkey>.xml`
+
+`<vote_pubkey>.json` holds the same for programs: `alerts`, newest first, each with
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stays the same for the life of an alert. |
+| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, or the testnet node puts the stake at risk), `seat` (a seat in the pool of Jito, by the numbers of now), `begin` (the first entry of a feed). |
+| `level` | `good`, `bad`, `warning`, `info`. |
+| `open` | `true` while it is on its way or still a risk. A warning that is over is closed under the same `id` and says so. |
+| `title`, `text` | Ready to show. |
+| `group`, `epoch`, `lamports` | The registry group, the epoch from which the stake counts or stops to count, or from which the rule holds, and the stake it is about. |
+| `published`, `updated` | UTC. |
+
+A move is told in the epoch in which it is ordered, so up to a day before the stake counts or stops to count; when the epoch is over the same alert says what happened and, where the program tells it, why. Told are moves of 1,000 SOL or more that are at least a tenth of what the staker has with the validator, the whole stake of a staker from 100 SOL, and stake without a name from 10,000 SOL. A minimum version is told as soon as the program has announced it, up to three epochs ahead, and once more on the last day.
+
+`alerts/index.json` lists the validators with an open warning: `warnings`, vote account -> titles.
 
 ## How a validator gets stake
 
