@@ -13,6 +13,18 @@
         {"group": "SF_INCENTIVE", "label": "Incentive Stake"},
         {"group": "SF_DISCRETIONARY", "label": "Discretionary Stake"}
       ]
+    },
+    {
+      "key": "MARINADE_DAO",
+      "name": "Marinade",
+      "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/marinade.png",
+      "url": "https://marinade.finance",
+      "category": "PAID_STAKEPOOLS",
+      "description": "Liquid and native staking on Solana. Marinade gives stake in two ways: by auction to validators that post a bond, and to the chosen set of Marinade Select",
+      "groups": [
+        {"group": "MARINADE", "label": "Marinade"},
+        {"group": "MAR_SELECT", "label": "Select"}
+      ]
     }
   ]
 }
