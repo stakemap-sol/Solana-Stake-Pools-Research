@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use this dataset, please cite it with the epoch of the data you used.
+type: dataset
+title: "StakeMap dataset: Solana stake by pool and validator"
+abstract: >-
+  Who stakes with every Solana validator, epoch by epoch since epoch 820
+  (July 2025): stake pools, delegation programs, exchanges and other large
+  holders, matched to a curated registry of on-chain keys. Open data with a
+  public JSON API, growing every epoch.
+authors:
+  - name: CryptoVik
+    website: https://cryptovik.info/
+url: https://stakemap.info/
+repository: https://github.com/stakemap-sol/Solana-Stake-Pools-Research
+license: CC-BY-4.0
+keywords:
+  - solana
+  - staking
+  - stake pools
+  - validators
+  - delegation program
+  - dataset
