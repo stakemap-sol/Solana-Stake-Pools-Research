@@ -164,7 +164,7 @@ A staker is present from 0.1 percent of the largest stake the validator ever had
 
 ## Why stake is given
 
-Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, and The Vault (`vault`), read from the public folder of its stake bot.
+Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, JPool (`jpool`), read from its public API, The Vault (`vault`), read from the public folder of its stake bot, the Shinobi Frontier Pool (`shinobi`), read from the data behind its own page, and BlazeStake (`blaze`), read from the page of its Verified Validators program and its public API.
 
 | Path | Contents |
 | --- | --- |
@@ -172,7 +172,7 @@ Some programs show why a validator gets their stake. `programs/index.json` lists
 | `programs/<key>/versions.json` | The client versions the program asks for, from the current epoch as far ahead as it has announced: `epoch`, `agave_min`, `firedancer_min` and, where set, the highest ones allowed. Read several times per day, so a validator can see a new minimum days before it counts. |
 | `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. No file means that no program covered here has ever looked at the validator. |
 
-One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program plans), `actual` (what it counts today), `parts` (the plan by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For `sfdp` and `vault`, `target` and `parts` are the plan of the program, not facts of the chain. The bot of The Vault moves only a part of the pool per epoch, so a plan can stand for many epochs before the stake follows; its parts are `directed` (directed stake), `leaders` (direct stake leaders), `performance` (elite performance) and `gauges`.
+One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program plans), `actual` (what it counts today), `parts` (the plan by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For every program but `jito`, `target` and `parts` are the plan of the program, not facts of the chain. The words in `issues` are ours; what a pool writes about a validator in free text stays on its own page. The bot of The Vault moves only a part of the pool per epoch, so a plan can stand for many epochs before the stake follows; its parts are `directed` (directed stake), `leaders` (direct stake leaders), `performance` (elite performance) and `gauges`.
 
 The pool of Jito chooses its validators every ten epochs, ranks those that pass its rules and gives an equal share to everyone who has a seat. Its records say more:
 
@@ -186,6 +186,12 @@ The pool of Jito chooses its validators every ten epochs, ranks those that pass 
 | `ahead` | Newest epoch only: `epoch` of the next choice, `place` in it if nothing changes, `seats`, `ok` when the place is inside them, `made_after_epoch` (the newest epoch the forecast is made from). |
 
 `rules` and `ahead` in `latest.json` hold the settings of the pool as they stand on the chain, the epoch of the next choice, its seats and what the last seat takes. `ahead` is a forecast: made ten epochs before the choice of epoch 1120, it put 297 of 307 validators on the right side of the last seat.
+
+JPool gives slots, and its records cover every validator of the network, because `issues` also says what the ones without a slot are missing: a bond of at least 1 SOL, a published name and picture, a place inside the slots. `label` is the slot; `rank`, `of` and `rank_in` are the place, the number of slots and the kind of slot (Community Good, Direct Stake or Performance). The parts are `community_good`, `performance`, `matching` (direct stake matching) and `direct` (direct stake), and they add up to the plan of the whole pool. Its plans go back to epoch 1015; the older ones are read here little by little.
+
+The Shinobi Frontier Pool measures how far a validator stands from the rest of the stake and stakes with the highest scores that fit into its limits per hosting provider and place. `score` is its Frontier Score (0 to 100), `rank` and `of` are the place among all measured validators, `rules.last_score` is the lowest score that has stake. `issues` applies the published rules of the pool to its published measurements, and `rules.explained` says how many of the validators it really chose are found this way: all 40 in most epochs, at least 38 in all but two of the first 62. The records begin with epoch 1064, the first one under the present rules.
+
+BlazeStake publishes a target for each validator of its Verified Validators program and the stake that its holders have directed to a validator of their choice. These two parts, `verified` and `custom`, are the plan; the part `rest` is what the chain shows above it, the votes of the gauges and the equal part of the set, and is marked with `kind` = `chain`. BlazeStake keeps no past, so these records begin with epoch 1126.
 
 ## Data quality guarantees
 
