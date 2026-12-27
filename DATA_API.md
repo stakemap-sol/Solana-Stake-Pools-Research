@@ -48,6 +48,8 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/mainnet-beta/stakers/index.json`, `v1/mainnet-beta/stakers/<GROUP>.json` | once per epoch | `max-age=300` | Every pool, program and large holder: stake, validators, who joined, who left. See [Stakers](#stakers). |
 | `v1/mainnet-beta/events/latest.json`, `v1/mainnet-beta/events/by-group/<GROUP>.json` | once per epoch | `max-age=300` | Who came, who left, who added, who took back. See [Events](#events). |
 | `v1/mainnet-beta/programs/` | once per epoch | `max-age=300` | What a delegation program says about its validators: plan, verdict, rules. See [Why stake is given](#why-stake-is-given). |
+| `v1/mainnet-beta/unlocks.json` | once per epoch | `max-age=300` | Staked SOL that is still locked: every date it opens, with the amount, the validators and the owners. See [Unlocks](#unlocks). |
+| `v1/mainnet-beta/logos/index.json`, `v1/mainnet-beta/logos/<vote_pubkey>.webp` | when a logo changes | `max-age=300`, `max-age=86400` | The logos of the validators from one place, square, 128 pixels. See [Logos](#logos). |
 | `v1/registry/stakepools_list.csv` | with every archived snapshot (content changes only when the registry changes) | `max-age=14400` | The curated registry of pools, programs and stakeholder groups the pipeline classifies against. |
 
 ## status.json
@@ -161,6 +163,16 @@ A staker is present from 0.1 percent of the largest stake the validator ever had
 ## All stake pools
 
 `app/pools.json` lists every pool of the three stake pool programs (SPL and the two of Sanctum) that holds 1 SOL or more, sorted by active stake: `pool`, `authority`, `mint`, `name`, `symbol`, `program`, `lamports`, `active`, `validators` (count), `vote` when there is only one validator, `group` when the registry names the pool. Names and symbols come from the metadata of the token and are free text of its creator.
+
+## Unlocks
+
+A stake account can carry a lockup: until its date nobody can withdraw the SOL, but it can be staked, so it counts for a validator like any other stake. `unlocks.json` lists what is still locked and when it opens. It is read from every stake account of the network, not from announcements.
+
+`total` has the SOL, the accounts and the validators that hold them. `days` and `months` are ascending; each entry has `date` or `month` (UTC), `lamports`, `accounts`, `validators` (count) and `groups` (registry group -> lamports, `OTHER` = no registry entry). `validators` maps a vote account to its own dates and amounts, `[[date, lamports], ...]`. `without_a_date` counts accounts that are locked for more than 20 years or by an epoch only. On its date a lockup only ends: the SOL stays staked until its owner decides otherwise.
+
+## Logos
+
+Validators name the address of their logo on the chain, and these addresses are of every kind: slow, very large, gone, or a page instead of a picture. `logos/index.json` lists the validators with a working one (`logos`: vote account -> the first 8 characters of its checksum, useful as `?v=`), and `logos/<vote_pubkey>.webp` is that picture, square, 128 pixels. The logos belong to their validators; use them to show the validator they stand for.
 
 ## Why stake is given
 
