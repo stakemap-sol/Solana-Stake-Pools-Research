@@ -148,6 +148,8 @@ A staker is a pool, a program or a large holder: one registry group. `stakers/in
 
 Some owners hold more than one row of the registry. `entities.json` in this repository names them (`key`, `name`, `image`, `url`, `description`) with their `groups`, each with a short `label`; `app/live.json` carries the same list as `entities`. The stake of an owner is the sum of its rows, but a validator can have stake from two of them, so `entities` in the history as columns holds the number of different `validators` for every owner and every epoch, with the `groups` it was counted for.
 
+A row whose owner is known from the chain and from block explorers says so in its `description` ("How we know: ..."), and `proofs` in `entities.json` leads to the public pages where it can be checked: registry group -> list of `label` and `url`.
+
 ## Events
 
 An event is one move of stake between one staker and one validator, found in the active stake of neighbouring epochs. `events/by-group/<GROUP>.json` holds every move of one staker since epoch 820, `events/latest.json` the last ten finished epochs of the whole network, from 1,000 SOL up. Rows are arrays, `fields` names their columns, newest first:

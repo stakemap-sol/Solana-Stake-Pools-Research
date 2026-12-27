@@ -4,7 +4,7 @@
 
 This repository provides a structured and technical overview of major Solana stake pools and delegation programs as of December 2026. It is also the open dataset behind **[StakeMap](https://stakemap.info/)**, which shows whose stake is where on Solana, and it links to **live tools** that help validators check their eligibility and performance across these pools.
 
-The detailed notes below cover pools that have a formal, published path for validators to join. The underlying registry tracks 100+ entries in total - CEX pools, DEX and DeFi pools, locked stakes, Foundation wallets and more - and all of them are visible on StakeMap.
+The detailed notes below cover pools that have a formal, published path for validators to join. The underlying registry tracks 100+ entries in total - CEX pools, the SOL that exchanges such as Coinbase, Kraken and Upbit stake themselves, DEX and DeFi pools, locked stakes, Foundation wallets and more - and all of them are visible on StakeMap.
 
 The research is intended for validator operators, contributors, and tooling developers who want to understand delegation criteria, performance benchmarks, and integration points with each pool.
 
