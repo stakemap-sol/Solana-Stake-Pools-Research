@@ -10,6 +10,7 @@ Small programs behind the [StakeMap](https://stakemap.info) data. Each one is a 
 | `split_row.py` | Rebuilds a published snapshot after a registry row was split in two |
 | `staker_yield.py` | Tells what a staker really earned with a validator in the last epochs, and the rate of a year |
 | `pool_price.py` | Tells what the token of a stake pool was worth in SOL, now and in any past epoch |
+| `marinade_auction.py` | Holds Marinade's stake auction once more and tells what a larger bond or another bid would have brought a validator |
 
 ## Find the pools
 
@@ -65,6 +66,24 @@ epoch  price in SOL   1,000 SOL of then today   from
 ```
 
 The price of a pool token grows with every reward of the pool, so two prices say what its holders earned in between, after the fee of the pool. The account of the pool holds only the price of now. The past shows in every deposit and withdrawal: SOL against the tokens minted or burned for it. The tool finds one near the end of each epoch and names the transaction. The prices in [`pool-prices/`](../pool-prices/) were found this way.
+
+## What a bond brings in Marinade's auction
+
+```
+$ python3 marinade_auction.py --vote Fhks5gukimP6vxKYbRY4V1aw888EgHhpdDSscD9V6bub --bond 20 --wants 60000
+Auction of epoch 1126: 4,620,220 SOL, 31 of 82 validators won, the price is 0.16673 SOL an epoch for every 1,000 SOL
+Held once more: the same stake for 639 of 639 validators
+...
+With a bond of 20 SOL and a wish of 60000 SOL: 60,000 SOL, for 0.93 SOL an epoch
+The smallest bid that reached the price: 0.01544
+
+bond, SOL   stake, SOL   SOL an epoch    for an offer that nobody beats, without a wish
+        7       32,723           0.51
+       10       42,524           0.66
+...
+```
+
+Marinade publishes every auction with its settings, its inputs and its result. The tool holds the newest one again by the published rules and compares: from epoch 1003 to 1126 the same stake came out for every validator, in every auction. Then it changes the bond, the bid or the wish of one validator and holds it once more. A winner pays the price of the auction and not its own bid, so a higher bid is safer and costs no more. That is what would have happened with everybody else unchanged, and no promise for the next auction. The files in [`programs/marinade/`](../DATA_API.md#why-stake-is-given) say the same for every validator of the network.
 
 ## Tests
 

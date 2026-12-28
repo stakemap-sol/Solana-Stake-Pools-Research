@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 import find_pools as pools
+import marinade_auction
 import pool_price as price
 import split_row
 import stake_history as history
@@ -132,6 +133,39 @@ class Price(unittest.TestCase):
     def test_the_account(self):
         raw = bytes(162) + pools.b58decode(self.MINT) + pools.b58decode(JITO) + bytes(32) + (1319).to_bytes(8, "little") + (1000).to_bytes(8, "little") + (1126).to_bytes(8, "little")
         self.assertEqual(price.read_pool(raw), {"mint": self.MINT, "fees_to": JITO, "lamports": 1319, "tokens": 1000, "epoch": 1126})
+
+
+class Auction(unittest.TestCase):
+    RULES = {"minBondBalanceSol": 7, "minBondEpochs": 4, "idealBondEpochs": 12, "maxMarinadeTvlSharePerValidatorDec": 0.5, "minMaxStakeWanted": 10000, "minExpectedEffBidPmpe": 0.005, "maxNetworkStakeConcentrationPerAsoDec": 0.3,
+             "maxNetworkStakeConcentrationPerCountryDec": 0.4, "maxMarinadeStakeConcentrationPerAsoDec": 1, "maxMarinadeStakeConcentrationPerCountryDec": 1}
+
+    def setUp(self):
+        def bidder(vote, bid, won=0, bond=1000, wants=None, gates=(), others=1000):
+            return {"voteAccount": vote, "marinadeActivatedStakeSol": 0, "bondBalanceSol": bond, "maxStakeWanted": wants, "samEligible": not gates, "samIneligibilityGates": list(gates), "aso": vote, "country": "any", "unprotectedStakeCapSol": 0,
+                    "auctionStake": {"externalActivatedSol": others, "marinadeSamTargetSol": won}, "revShare": {"totalPmpe": 0.15 + bid, "bidPmpe": bid, "onchainDistributedPmpe": 0.15, "expectedMaxEffBidPmpe": 0.01}}
+        self.result = {"winningTotalPmpe": 0.33, "auctionData": {"stakeAmounts": {"marinadeSamTvlSol": 400000, "networkTotalSol": 10000000}, "validators": [
+            bidder("A", 0.3, 200000), bidder("B", 0.2, 50000, wants=50000), bidder("C", 0.2, 120000, wants=120000), bidder("D", 0.18, 30000), bidder("E", 0.25, others=3000000), bidder("F", 0.29, bond=2.0), bidder("G", 0.4, gates=["blacklist"]), bidder("H", 0.1, bond=None, gates=["noBond"])]}}
+
+    def test_the_same_stake_comes_out(self):
+        won, price = marinade_auction.hold(self.result, self.RULES)
+        self.assertEqual({k: round(x) for k, x in won.items()}, {"A": 200000, "B": 50000, "C": 120000, "D": 30000, "E": 0, "F": 0, "G": 0, "H": 0}); self.assertAlmostEqual(price, 0.33)
+
+    def test_another_bond_or_bid(self):
+        won, price = marinade_auction.hold(self.result, self.RULES, "F", bond=14.0)
+        self.assertEqual((round(won["F"]), round(won["A"]), round(won["D"])), (50000, 200000, 0)); self.assertAlmostEqual(price, 0.35)       # 14 SOL / 0.28 SOL for 1,000; the last one of before gets nothing now
+        self.assertEqual(round(marinade_auction.hold(self.result, self.RULES, "F", bond=6.0)[0]["F"]), 0)
+        self.assertEqual(round(marinade_auction.hold(self.result, self.RULES, "H", bond=14.0, bid=0.5)[0]["H"]), 50000); self.assertEqual(round(marinade_auction.hold(self.result, self.RULES, "H", bond=14.0)[0]["H"]), 0)
+        self.assertEqual(round(marinade_auction.hold(self.result, self.RULES, "B", wants=0)[0]["B"]), 100000)                            # B and C share what A leaves
+
+    def test_the_words(self):
+        said = "\n".join(marinade_auction.report(self.result, self.RULES, 1126, "F", bond=14.0))
+        for part in ("Auction of epoch 1126: 400,000 SOL, 4 of 6 validators won, the price is 0.33000", "the same stake for 8 of 8 validators\n", "F offers 0.44000, its bond is 2.00 SOL, it asks for no limit: it won 0 SOL", "With a bond of 14 SOL: 50,000 SOL, for 10.00 SOL an epoch", "The smallest bid that reached the price: 0.18000"):
+            self.assertIn(part, said)
+        self.assertIn("(blacklist), so a bond", "\n".join(marinade_auction.report(self.result, self.RULES, 1126, "G"))); self.assertRaises(SystemExit, marinade_auction.report, self.result, self.RULES, 1126, "Z")
+
+    def test_the_newest_folder(self):
+        names = [".gitkeep", "1125.38094", "1126.9275", "1126.39275", "998.41563"]; self.assertEqual(marinade_auction.folder(names), (1126, "1126.39275")); self.assertEqual(marinade_auction.folder(names, 998), (998, "998.41563"))
+        self.assertRaises(SystemExit, marinade_auction.folder, names, 5)
 
 
 class Yield(unittest.TestCase):
