@@ -49,6 +49,37 @@
         {"group": "FOUNDERS_NINE", "label": "Nine positions"},
         {"group": "FOUNDERS_THREE", "label": "Three more positions"}
       ]
+    },
+    {
+      "key": "BIG_CURRENT_LOCKED",
+      "name": "Big locked stakes",
+      "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/big_locked.svg",
+      "url": "",
+      "category": "BIG_OLD_LOCK_STAKES",
+      "description": "Stake under a lockup that still runs. A part of it opens every month, most of it on the 7th and the 11th, the last large part in March 2028. More than half of it comes from two sales of the Solana Foundation in 2020 and 2021: what was sold to Alameda in 2020 and is still locked lies with the estate of FTX, the rest was sold on to others in 2024. When a lockup ends, the stake goes by itself to \"Old big once locked stakes\"",
+      "groups": [
+        {"group": "LOCKED_FTX_2021", "label": "Sold to FTX, 2021"},
+        {"group": "LOCKED_FOUNDATION", "label": "Locked by Foundation"},
+        {"group": "LOCKED_FTX_2020", "label": "Sold to Alameda, 2020"},
+        {"group": "LOCKED_OTHER", "label": "Other"}
+      ]
+    },
+    {
+      "key": "BIG_OLD_ONCE_LOCKED",
+      "name": "Old big once locked stakes",
+      "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/once_locked.svg",
+      "url": "",
+      "category": "BIG_OLD_LOCK_STAKES",
+      "description": "Stake that was under a lockup once. Every account still carries the mark of it: the key that kept the lock and the day it ended, the earliest on 7 January 2021. When a lockup of the \"Big locked stakes\" ends, its stake comes here by itself, to the part of the same name",
+      "groups": [
+        {"group": "ONCE_INVESTORS", "label": "First investors, 2020"},
+        {"group": "ONCE_FROM_FOUNDERS", "label": "From founders, 2021"},
+        {"group": "ONCE_FOUNDATION", "label": "Locked by Foundation"},
+        {"group": "ONCE_TDS22", "label": "TdS22 rewards"},
+        {"group": "ONCE_FTX_2021", "label": "Sold to FTX, 2021"},
+        {"group": "ONCE_FTX_2020", "label": "Sold to Alameda, 2020"},
+        {"group": "ONCE_OTHER", "label": "Other"}
+      ]
     }
   ],
   "proofs": {
@@ -99,6 +130,51 @@
     "FOUNDERS_THREE": [
       {"label": "The launch code of Solana, the group CREATOR", "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"},
       {"label": "The Solana Foundation on the tokens of the founders, 2020", "url": "https://solana.com/news/solana-foundation-transparency-reports"}
+    ],
+    "LOCKED_FTX_2021": [
+      {"label": "The Solana Foundation on its sales, November 2022", "url": "https://solana.com/news/solana-facts-ftx-bankruptcy"},
+      {"label": "The Block on the sale of 2024", "url": "https://www.theblock.co/post/286717"},
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "LOCKED_FTX_2020": [
+      {"label": "The Solana Foundation on its sales, November 2022", "url": "https://solana.com/news/solana-facts-ftx-bankruptcy"},
+      {"label": "FTX/Alameda Staking Address at Solscan", "url": "https://solscan.io/account/H4yiPhdSsmSMJTznXzmZvdqWuhxDRzzkoQMEWXZ6agFZ"},
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "LOCKED_FOUNDATION": [
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "LOCKED_OTHER": [
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "ONCE_FTX_2021": [
+      {"label": "The Solana Foundation on its sales, November 2022", "url": "https://solana.com/news/solana-facts-ftx-bankruptcy"},
+      {"label": "The Block on the sale of 2024", "url": "https://www.theblock.co/post/286717"},
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "ONCE_FTX_2020": [
+      {"label": "The Solana Foundation on its sales, November 2022", "url": "https://solana.com/news/solana-facts-ftx-bankruptcy"},
+      {"label": "FTX/Alameda Staking Address at Solscan", "url": "https://solscan.io/account/H4yiPhdSsmSMJTznXzmZvdqWuhxDRzzkoQMEWXZ6agFZ"},
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "ONCE_FOUNDATION": [
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "ONCE_INVESTORS": [
+      {"label": "Transparency reports of the Solana Foundation, 2020", "url": "https://solana.com/news/solana-foundation-transparency-reports"},
+      {"label": "The launch code of Solana", "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"},
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "ONCE_FROM_FOUNDERS": [
+      {"label": "The launch code of Solana", "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"},
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "ONCE_TDS22": [
+      {"label": "Questions and answers on TdS22", "url": "https://solana.org/tds22/faq"},
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "ONCE_OTHER": [
+      {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
     ]
   }
 }

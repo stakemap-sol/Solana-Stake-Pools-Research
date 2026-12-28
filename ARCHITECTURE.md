@@ -65,7 +65,7 @@ How StakeMap reads the data: the manifest, the aggregated history and past epoch
 
 ## Components
 
-**Checker** (`cryptovik-stakepools-cluster-checker.sh`). One run = one full scan of every mainnet validator. It reads every delegated stake account of the cluster, classifies stake authorities against the curated registry (`stakepools_list.csv`, fetched fresh for every run), and aggregates by pool, group and category. What belongs to no row there is told by the lockup its account carries: one that still runs, or the mark of one that is over, which stays on the account with the date and the key that kept it. Two run modes: `full` (`--upload`) archives an immutable epoch snapshot to GitHub and R2 and updates the manifest; `light` (`--light`) publishes only `live.json` to R2. Both modes do the same complete scan and pass the same guards. The mode is recorded in `script_info.run_mode`, the checker version in `script_info.checker_version`.
+**Checker** (`cryptovik-stakepools-cluster-checker.sh`). One run = one full scan of every mainnet validator. It reads every delegated stake account of the cluster, classifies stake authorities against the curated registry (`stakepools_list.csv`, fetched fresh for every run), and aggregates by pool, group and category. Stake that is or was under a lockup is told by the mark its account carries, the date and the key that kept the lockup, and [`lock-families.json`](lock-families.json) says where it comes from. Two run modes: `full` (`--upload`) archives an immutable epoch snapshot to GitHub and R2 and updates the manifest; `light` (`--light`) publishes only `live.json` to R2. Both modes do the same complete scan and pass the same guards. The mode is recorded in `script_info.run_mode`, the checker version in `script_info.checker_version`.
 
 **Stake engine** (`cvk_stake_engine.py`, since checker 6.4, October 2026). Stake accounts are read in one paginated pass over the whole Stake program instead of one request per validator. For every account the engine computes active, activating and deactivating stake of the current epoch with a port of the activation math of the Agave client, so the figures equal what `solana stakes` prints. It then reconciles every validator with the `activatedStake` the cluster itself reports. When a large share of validators does not reconcile, epoch rewards are still being distributed, and the engine waits and repeats the pass once. A single validator that does not reconcile is re-read on its own. If it still does not reconcile, it is not taken from the engine: the checker reads it through the CLI path below, so an unverified figure never reaches a snapshot. Diagnostics are published in `script_info.engine`.
 
@@ -119,6 +119,7 @@ How StakeMap reads the data: the manifest, the aggregated history and past epoch
 | - | `v1/mainnet-beta/validators/<vote_pubkey>.json` (R2 only) |
 | `history-corrections/<ROW>.json` | worked into the history, not served |
 | `entities.json` | inside `v1/mainnet-beta/app/live.json` |
+| `lock-families.json` | the rows of type `L` and `U` in every snapshot |
 | `imgs/` | `v1/imgs/` |
 | `pool-prices/past.csv` | inside `v1/mainnet-beta/yields/pools.json` |
 | - | `v1/mainnet-beta/app/`, `events/`, `stakers/`, `programs/`, `yields/`, `alerts/`, `digest/`, `logos/`, `cards/`, `unlocks.json` (R2 only) |

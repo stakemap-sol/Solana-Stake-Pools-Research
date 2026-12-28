@@ -119,7 +119,7 @@ What else is in the open data, free and without a key:
 * **Stake alerts:** a feed for every validator with what comes, what is about to leave and what puts stake at risk: [Alerts](DATA_API.md#alerts).
 * **The story of every epoch:** who added stake, who took it back and why, in plain sentences and as a feed: [Epoch by epoch](DATA_API.md#epoch-by-epoch).
 * **Why stake is given:** what the pools and programs of this guide say about each validator, how it stands against their rules, and what a place with them brings: [Why stake is given](DATA_API.md#why-stake-is-given), [How a validator gets stake](DATA_API.md#how-a-validator-gets-stake).
-* **Locked stake:** every date on which staked SOL opens: [Unlocks](DATA_API.md#unlocks).
+* **Locked stake:** every date on which staked SOL opens: [Unlocks](DATA_API.md#unlocks), and where locked stake comes from, with the proof for each part: [lock-families.json](lock-families.json).
 
 **Public JSON API:** the same data is served from `https://data.stakemap.info/v1/` with a live endpoint, a machine-readable status file and immutable epoch archives. See [DATA_API.md](DATA_API.md) for the endpoint reference and [ARCHITECTURE.md](ARCHITECTURE.md) for how the pipeline works.
 
