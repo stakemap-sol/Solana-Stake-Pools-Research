@@ -1,4 +1,4 @@
-![Solana Stake Pools Banner](solana-stake-pools-banner.png)
+![Solana Stake Pools Research 2026: streams run down from the mountains into lakes of different colours, as stake runs into pools](solana-stake-pools-banner.png)
 
 # 🔥 Solana Stake Pools Research (2025-2026)
 
