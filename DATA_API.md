@@ -331,7 +331,7 @@ Every validator with stake has a feed. Put its address into Slack (`/feed subscr
 | Field | Meaning |
 | --- | --- |
 | `id` | Stays the same for the life of an alert. |
-| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, or a rule that is announced would not be met), `seat` (a seat in the pool of Jito, by the numbers of now), `auction` (the newest auction of Marinade gave the validator more or less than it has, and the stake follows step by step), `begin` (the first entry of a feed). |
+| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, or a rule that is announced would not be met), `seat` (a seat in the pool of Jito, by the numbers of now), `auction` (the newest auction of Marinade gave the validator more or less than it has, and the stake follows step by step), `terms` (the validator takes another commission or MEV commission than before, for those who stake with it), `begin` (the first entry of a feed). |
 | `level` | `good`, `bad`, `warning`, `info`. |
 | `open` | `true` while it is on its way or still a risk. A warning that is over is closed under the same `id` and says so. |
 | `title`, `text` | Ready to show. |
