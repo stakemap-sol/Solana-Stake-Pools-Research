@@ -271,7 +271,7 @@ What a staker really earned with a validator, measured epoch by epoch since epoc
 
 `network` holds the median, the best tenth and the average by stake for each of the three windows, and how long their epochs were on average (`epoch_seconds`). `yields/network.json` has the same for every single epoch.
 
-`yields/by-validator/<vote_pubkey>.json`: `inflation`, `mev` and `fees`, one number per epoch from `first_epoch` to `last_epoch`, in parts per billion of the stake (150,000 = 0.015 percent), `null` where nothing is known; `stake` in SOL; `commission` and `mev_commission` as `[[epoch, value], ...]`, the first value and every change. What 1,000 SOL have become since an epoch: 1,000 times the product of all (1 + `inflation` / 1,000,000,000), plus the tips and fees of each epoch.
+`yields/by-validator/<vote_pubkey>.json`: `inflation`, `mev` and `fees`, one number per epoch from `first_epoch` to `last_epoch`, in parts per billion of the stake (150,000 = 0.015 percent), `null` where nothing is known; `stake` in SOL; `commission` and `mev_commission` as `[[epoch, value], ...]`, the first value and every change. `now` is the line of this validator in `yields/latest.json` with the network next to it (`median10`, `median30`, `median90`, `best_tenth30`, `thousand_median`, `ranked`, `ranked_all`), so a page about one validator reads one small file; `null` when it has no stake any more. What 1,000 SOL have become since an epoch: 1,000 times the product of all (1 + `inflation` / 1,000,000,000), plus the tips and fees of each epoch.
 
 How it is measured, and what it was compared with:
 
@@ -293,6 +293,7 @@ Alpenglow counts the reward of an epoch by the stake of the epoch before, and sh
 | `thousand` | What 1,000 SOL put in in epoch 820 are today, before a fee for leaving. Comparable with `thousand` of the validators: both hold the rewards of the same epochs. |
 | `place`, `place_all` | By `year30` and by `thousand`, for pools with 10,000 SOL or more; `ranked` and `ranked_all` say how many there are. |
 | `jumps` | `[[from, to, percent], ...]`: steps far above what staking can bring, for example when somebody gives SOL to a pool. A gain for its holders, but no rate; a pool with one has no `place_all`. |
+| `note` | Why there is no yearly rate, in a sentence, when the price moved in a way that staking does not explain. |
 | `fee` | The part of the rewards that the pool keeps, in percent. |
 | `stake_deposit_fee`, `stake_withdraw_fee`, `sol_deposit_fee`, `sol_withdraw_fee` | What the pool takes when stake or SOL comes and leaves, in percent. Not given for Marinade. |
 | `prices` | `[[epoch, price], ...]`, every epoch since 1125 and single epochs before, from 820 on. |
@@ -323,7 +324,7 @@ A move is told in the epoch in which it is ordered, so up to a day before the st
 
 ## Epoch by epoch
 
-What moved in the stake of Solana, told after every epoch. Follow it with any feed reader or bot: `https://data.stakemap.info/v1/mainnet-beta/digest/epochs.xml` (Atom), one entry per epoch, a few hours after its end.
+What moved in the stake of Solana, told after every epoch. A story tells what was ordered in its epoch; stake counts, or stops to count, from the next epoch on. Follow it with any feed reader or bot: `https://data.stakemap.info/v1/mainnet-beta/digest/epochs.xml` (Atom), one entry per epoch, a few hours after its end.
 
 `digest/<epoch>.json` is one finished epoch, `digest/latest.json` the newest of them, `digest/week.json` the last seven days together, and `digest/index.json` lists all epochs that have a story with their titles. The stories begin with epoch 1116 (December 2026).
 
@@ -331,13 +332,13 @@ What moved in the stake of Solana, told after every epoch. Follow it with any fe
 | --- | --- |
 | `title`, `text` | A headline and a list of sentences, ready to show or to quote with the source. |
 | `epoch`, `ended` | The epoch and its end. The week has `epoch_from`, `epoch_to`, `began` and `ended`. |
-| `network` | `active` stake in lamports and its `change`, `validators` with stake and `validators_change`, the vote accounts that got their first stake (`came`) or have none any more (`left`), and `median_rate`, what a staker of the validator in the middle earned in this epoch, in parts per billion. |
-| `groups` | The twelve groups of the registry that changed most: `before`, `after`, `change` in lamports. `OTHER` is stake whose owner has no public name. |
+| `network` | `active` stake of the epoch in lamports, `next` = what counts from the next epoch on and `change` between the two, `validators` with stake in the epoch, the vote accounts that got their first stake (`came`) or have none any more after it (`left`) and `validators_change`, and `median_rate`, what a staker of the validator in the middle earned in this epoch, in parts per billion. |
+| `groups` | The twelve groups of the registry that changed most: `before` = active in the epoch, `after` = with everything that was ordered in it, `change`, in lamports. `OTHER` is stake whose owner has no public name. |
 | `moves` | The 15 largest arrivals and the 15 largest departures: validator, group, `change`, `type` as in [Events](#events), and `why` when the program says it. |
 | `reasons` | The same reasons added up: how many validators, how much stake, `came` or `gone`. |
 | `announced` | Rules of the Foundation's program that begin on a coming day, and how many validators would not meet them by the numbers of this epoch, as in [Rules that are announced](#rules-that-are-announced). |
 
-`change` is against the epoch before (for the week: against the epoch before its first one). Names of validators come from the chain and are written by the validators themselves.
+For the week `before` is the stake in its first epoch, and `after` holds the orders of its last one. Names of validators come from the chain and are written by the validators themselves.
 
 ## How a validator gets stake
 
