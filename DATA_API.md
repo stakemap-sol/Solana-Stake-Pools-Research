@@ -205,6 +205,15 @@ Some programs show why a validator gets their stake. `programs/index.json` lists
 
 One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program means to give), `actual` (what it counts today), `parts` (the target by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For every program but `jito`, `target` and `parts` are the numbers of the program, not facts of the chain. The words in `issues` are ours; what a pool writes about a validator in free text stays on its own page. The bot of The Vault moves only a part of the pool per epoch, so a target can stand for many epochs before the stake follows; its parts are `directed` (directed stake), `leaders` (direct stake leaders), `performance` (elite performance) and `gauges`. `approved` says whether the validator is on its list of approved validators, which opens the parts for the leaders and for elite performance.
 
+### Rules that are announced
+
+From 4 January 2027 on the Foundation's program asks for two more things: metrics through the whole epoch, with at most 5 missed hours, and a voting performance of 95% for validators with 25,000 SOL of stake or more. The program measures both already, so the newest epoch says who would not meet them, while there is time to do something about it:
+
+- `coming` of a validator in `programs/sfdp/latest.json`: the announced rules it would not meet by the numbers of this epoch, each as in `checks` with `value`, `limit` and the day `from` which it counts. An empty list means ready.
+- `coming` of the whole file: the day (`from`), the `rules`, and for each of them and for both together (`failing`) how many `validators` would not meet them, how many of these have stake of the program now (`with_stake`) and how much (`lamports`).
+
+Once a rule counts, it stands in `checks` and `issues` like all the others and `coming` is gone.
+
 ### The testnet node
 
 A validator keeps the stake of the Foundation's program on mainnet only while its testnet node is good in 5 of the last 10 testnet epochs, and an epoch that the node begins with an older client than the program asks for there does not count. So the stake can leave although everything on mainnet is right. `programs/sfdp/testnet.json` puts the word of the program for the past epochs and the versions it has announced for the coming ones together, and says days ahead what will happen. `validators` holds one record per member, by the vote account on mainnet:
@@ -301,14 +310,14 @@ Every validator with stake has a feed. Put its address into Slack (`/feed subscr
 | Field | Meaning |
 | --- | --- |
 | `id` | Stays the same for the life of an alert. |
-| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, or the testnet node puts the stake at risk), `seat` (a seat in the pool of Jito, by the numbers of now), `begin` (the first entry of a feed). |
+| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, or a rule that is announced would not be met), `seat` (a seat in the pool of Jito, by the numbers of now), `begin` (the first entry of a feed). |
 | `level` | `good`, `bad`, `warning`, `info`. |
 | `open` | `true` while it is on its way or still a risk. A warning that is over is closed under the same `id` and says so. |
 | `title`, `text` | Ready to show. |
 | `group`, `epoch`, `lamports` | The registry group, the epoch from which the stake counts or stops to count, or from which the rule holds, and the stake it is about. |
 | `published`, `updated` | UTC. |
 
-A move is told in the epoch in which it is ordered, so up to a day before the stake counts or stops to count; when the epoch is over the same alert says what happened and, where the program tells it, why. Told are moves of 1,000 SOL or more that are at least a tenth of what the staker has with the validator, the whole stake of a staker from 100 SOL, and stake without a name from 10,000 SOL. A minimum version is told as soon as the program has announced it, up to three epochs ahead, and once more on the last day.
+A move is told in the epoch in which it is ordered, so up to a day before the stake counts or stops to count; when the epoch is over the same alert says what happened and, where the program tells it, why. Told are moves of 1,000 SOL or more that are at least a tenth of what the staker has with the validator, the whole stake of a staker from 100 SOL, and stake without a name from 10,000 SOL. A minimum version is told as soon as the program has announced it, up to three epochs ahead, and once more on the last day; so is a [rule that is announced](#rules-that-are-announced).
 
 `alerts/index.json` lists the validators with an open warning: `warnings`, vote account -> titles.
 
@@ -326,6 +335,7 @@ What moved in the stake of Solana, told after every epoch. Follow it with any fe
 | `groups` | The twelve groups of the registry that changed most: `before`, `after`, `change` in lamports. `OTHER` is stake whose owner has no public name. |
 | `moves` | The 15 largest arrivals and the 15 largest departures: validator, group, `change`, `type` as in [Events](#events), and `why` when the program says it. |
 | `reasons` | The same reasons added up: how many validators, how much stake, `came` or `gone`. |
+| `announced` | Rules of the Foundation's program that begin on a coming day, and how many validators would not meet them by the numbers of this epoch, as in [Rules that are announced](#rules-that-are-announced). |
 
 `change` is against the epoch before (for the week: against the epoch before its first one). Names of validators come from the chain and are written by the validators themselves.
 
@@ -333,7 +343,7 @@ What moved in the stake of Solana, told after every epoch. Follow it with any fe
 
 `programs/offers.json` turns the records of the last epoch around: not what one validator got, but what every program gives and for what. Each program has
 
-- `asks`: the limits every validator has to meet (`label`, `limit`, `rule` min or max, `unit`),
+- `asks`: the limits every validator has to meet (`label`, `limit`, `rule` min or max, `unit`); `asks_from` has the ones that are announced and count only `from` a coming day,
 - `slots`: where the program counts seats, how many there are and how many are `taken`; `next` when their number changes at a coming selection,
 - `offers`: one entry per part of the target, with its `total`, the number of `validators` that get it, and a `kind`.
 
