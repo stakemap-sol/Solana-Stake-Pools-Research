@@ -4,7 +4,7 @@
   "short_name": "FOUNDERS_10",
   "type": "W",
   "group": "FOUNDERS_THREE",
-  "category": "OWN_STAKES",
+  "category": "BIG_OLD_LOCK_STAKES",
   "public_key": "FW8M25Lc4B5U7Ym8oUNLdK3uX7bQ6eHq7hA6TrsvSg9h",
   "long_name": "Solana founders (genesis)",
   "description": "Three more of the fifteen stake positions that the genesis of Solana gave to its founders, 8.8 million SOL. How we know: the stake lies at addresses that Solana's own launch code computes for that group, with the lock of that group, half until 7 January 2021 and the rest monthly until January 2023. The code gives no names of people",
