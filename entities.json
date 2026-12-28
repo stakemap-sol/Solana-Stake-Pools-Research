@@ -22,7 +22,7 @@
       "category": "PAID_STAKEPOOLS",
       "description": "Liquid and native staking on Solana. Marinade gives stake in two ways: by auction to validators that post a bond, and to the chosen set of Marinade Select",
       "groups": [
-        {"group": "MARINADE", "label": "Marinade"},
+        {"group": "MARINADE", "label": "Auction"},
         {"group": "MAR_SELECT", "label": "Select"}
       ]
     },
@@ -43,7 +43,7 @@
       "name": "Solana founders (genesis)",
       "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/solana_founders.png",
       "url": "",
-      "category": "OWN_STAKES",
+      "category": "BIG_OLD_LOCK_STAKES",
       "description": "Twelve of the fifteen stake positions that the genesis of Solana gave to its founders, 48.8 million SOL. How we know: the stake lies at addresses that Solana's own launch code computes for that group, with the lock of that group, half until 7 January 2021 and the rest monthly until January 2023. The code gives no names of people",
       "groups": [
         {"group": "FOUNDERS_NINE", "label": "Nine positions"},
