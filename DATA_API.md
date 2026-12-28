@@ -176,6 +176,8 @@ A staker is present from 0.1 percent of the largest stake the validator ever had
 
 `app/pools.json` lists every pool of the three stake pool programs (SPL and the two of Sanctum) that holds 1 SOL or more, sorted by active stake: `pool`, `authority`, `mint`, `name`, `symbol`, `program`, `lamports`, `active`, `validators` (count), `vote` when there is only one validator, `group` when the registry names the pool. Names and symbols come from the metadata of the token and are free text of its creator.
 
+**New pools enter the registry by themselves.** Once per epoch the list is held against [`stakepools_list.csv`](stakepools_list.csv). A pool with 10 SOL or more that has no row gets one in the group "Small stake pools"; one with 1,000 SOL or more in two epochs in a row stands on its own from then on, with the name and the logo that its token names, and its whole past goes with it. A name that looks like one that is there already carries the first signs of the address of the pool behind it. The pools that are smaller than 10 SOL are in the list above and stay in "Other". [`registry-rules.json`](registry-rules.json) holds the two limits, the pools that never get a row (`never`), names that a person has chosen (`names`), and a switch for all of it (`scout`).
+
 ## Unlocks
 
 A stake account can carry a lockup: until its date nobody can withdraw the SOL, but it can be staked, so it counts for a validator like any other stake. `unlocks.json` lists what is still locked and when it opens. It is read from every stake account of the network, not from announcements.
@@ -194,7 +196,7 @@ For every validator with stake and for every staker with a page on StakeMap ther
 
 ## Why stake is given
 
-Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, Marinade (`marinade`), read from the open repository of its stake auction, JPool (`jpool`), read from its public API, The Vault (`vault`), read from the public folder of its stake bot, the Shinobi Frontier Pool (`shinobi`), read from the data behind its own page, BlazeStake (`blaze`), read from the page of its Verified Validators program and its public API, and JagPool (`jag`), read from the page of its pool.
+Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, Marinade (`marinade`), read from the open repository of its stake auction, JPool (`jpool`), read from its public API, The Vault (`vault`), read from the public folder of its stake bot, the Shinobi Frontier Pool (`shinobi`), read from the data behind its own page, BlazeStake (`blaze`), read from the page of its Verified Validators program and its public API, and JagPool (`jag`), read from the page of its pool. Eight more publish their rules and not what they decided, they are marked with `basis` = `rules`: see [Programs that publish their rules only](#programs-that-publish-their-rules-only).
 
 | Path | Contents |
 | --- | --- |
@@ -274,6 +276,17 @@ BlazeStake publishes a target for each validator of its Verified Validators prog
 JagPool stakes with validators in Latin America and Asia-Pacific and publishes the target of each one by reason: `performance`, `goods` (public goods, what a validator has contributed to the community), `partners` and `directed` (directed stake and snapshot providers). `goods` next to `parts` is the weight of the contributions, 1 to 4. These records begin with epoch 1126 as well.
 
 `programs/jito/rules.json` holds the settings of Jito's pool that decide who gets stake (`now`) and every change of them since July 2026 (`changes`, newest first), each with `epoch`, `time`, `tx` and, per setting, `from` and `to`. All of it is read from the chain. The newest file of the pool names it in `rules_url`.
+
+### Programs that publish their rules only
+
+DynoSOL (`dyno`), Marinade Select (`select`), Phase Delegation (`phase`), the Firedancer Delegation Program (`firedancer`), SOL Strategies (`stke`), Definity (`definity`), StarPool (`star`) and Layer33 (`layer33`) say what they look for, but not what they decided about a validator. So their files say two things that anybody can check, and nothing more:
+
+- **Who is in**, from the chain: `label` is `In the pool`, `Joining`, `Leaving` or `Left the pool`, `actual` the stake of the epoch, `next` what it will be with the orders of this epoch, `since` the first epoch of the present stay. `target` is `null`, since nobody publishes it. What a pool leaves behind with a validator it does not fund, often about 1 SOL, does not count.
+- **How every validator of the network stands against the rules that can be measured**: `checks`, each with `value`, `limit` and `ok`, and `issues` for the ones it misses. A limit that the program only recommends has `soft` = `true` and is no issue. A validator outside has the label `Meets the rules that can be measured`, `Misses 1 of 4 rules that can be measured`, or `By invitation` where nobody can apply. `apply` is the address to ask at.
+
+`latest.json` names all validators with stake, the file of an epoch only those that had stake of the program in it or lost it. `asks_too` lists what no data can show and the team of the program judges: contributions, a region, an application. A validator that meets everything here may ask for stake, it has no right to it. The rules are the ones that stood on the sites of the programs in October 2026 and are held against epochs since then; when stake left after a rule was broken, `why` says `breaks a published rule: ...`, and otherwise it stays `null`. The Wiz Score comes from [Stakewiz](https://stakewiz.com), once per epoch, and its limit is the score that nine of ten validators in the pool reach.
+
+In `programs/offers.json` each of them has one entry, `stake`, with what its validators hold (`low`, `middle`, `high`), `asks_too`, and `could_ask`, the number of validators outside that meet the rules that can be measured.
 
 ## Yields
 
@@ -436,6 +449,8 @@ For the week `before` is the stake in its first epoch, and `after` holds the ord
 
 `how` says the same in one or two sentences with the numbers of the epoch. At epoch 1125, for example, every SOL of direct stake in JPool brought 1.9 SOL more from the pool, and the 100 validators with the most directed stake at The Vault got 4,315 SOL each, the smallest of them with 116 SOL directed to it. Amounts are in lamports.
 
+`income`, next to `programs`, is the other side of it: what `per` (1,000) SOL of stake bring in an epoch on average over the network, in SOL. `inflation` and `mev` go to the stakers, less the commission of the validator; `block` is what the blocks bring, and that is the validator's own. So the stake of any program can be turned into what it is worth to a validator with a commission of its own.
+
 `programs/<key>/parts.json` tells the other half of it, how the shares of a program changed. At The Vault, for example, elite performance went from 48 validators in epoch 1109 to 7 in epoch 1110, when the pool began to give it only to validators that build their own blocks, and the same 540,000 SOL are now shared by 6.
 
 ### Stake within reach
@@ -451,7 +466,7 @@ For the week `before` is the stake in its first epoch, and `after` holds the ord
 | `vault` | For an approved validator: as much directed stake as the smallest of the hundred leaders has. |
 | `shinobi` | A commission inside the limit, where the score is good for a seat. |
 
-One entry: `program`, `name`, `group`, `epoch` (of the numbers), `lamports` (what the program would stake), `needs` (every change with `key`, `label`, the `value` of now, `limit`, `rule`, `unit`; an empty list means that it comes by itself), `text` (the same in sentences), `matched` where the Foundation would match it with stake of its own, since it matches a part of what others give, and `keeps` where a validator holds a part of it today and is about to lose it: that part would stay, only the rest is new. What a validator cannot change, an exclusion list or a score, is not in the file. The amounts of two programs add up for one validator, the amounts of many validators do not: they share the same seats and the same auction.
+One entry: `program`, `name`, `group`, `epoch` (of the numbers), `lamports` (what the program would stake), `needs` (every change with `key`, `label`, the `value` of now, `limit`, `rule`, `unit`; an empty list means that it comes by itself), `text` (the same in sentences), `matched` where the Foundation would match it with stake of its own, since it matches a part of what others give, and `keeps` where a validator holds a part of it today and is about to lose it: that part would stay, only the rest is new. `brings` is what this stake would be worth to the validator itself in an epoch, in SOL, with what the Foundation adds: `blocks` on average and `commission`, its own part of inflation and MEV. Where the stake costs something (`cost`, the auction of Marinade), `net` is what is left, and it can be below zero: at the prices of epoch 1126 the auction left something over for 152 of 473 validators, for the others the stake would have cost more than it brought. What a validator cannot change, an exclusion list or a score, is not in the file. The amounts of two programs add up for one validator, the amounts of many validators do not: they share the same seats and the same auction.
 
 At epoch 1125 there was something within reach for 550 validators. 84 of them needed nothing but BAM for a seat in Jito's pool, worth about 26,954 SOL. The part about Jito can be measured on the past: for the selection of epoch 1120, counted ten epochs before it, BAM was all that 96 validators were missing. Four of them connected in time, and all four got their seat, not more than one place away from the place counted for them.
 

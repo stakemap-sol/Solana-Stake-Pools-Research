@@ -42,6 +42,8 @@ The stake pools with their epochs: 820-825: `DOUBLEZERO`; 820-827: `BINANCE_POOL
 }
 ```
 
+A file can hold more than one row: the others stand in `more`, a list of `{"row", "epochs"}`, with `from` and `after` where they differ. One stake account per validator over many epochs is shorter as `"series": {"<vote account>": [first epoch, [active, active, ...]]}`, in place of `epochs` or next to it.
+
 Amounts are lamports at the time of the final snapshot of the epoch. `orders`, where they were read, are the transactions in which the owner told the stake to come or to go.
 
 ## How they are made
