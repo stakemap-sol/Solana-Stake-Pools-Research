@@ -31,25 +31,25 @@ These are the primary tools developed from this research, now available for publ
 - [What Changed Since August 2026](#-what-changed-since-august-2026)
 - [Data & Resources](#️-data--resources)
 - [Notes on Stake Pools](#-notes-on-stake-pools)
-  - [1. Jito Stake Pool](#-jito-stake-pool)
-  - [2. Shinobi Frontier Pool (ex-Performance Pool)](#-shinobi-frontier-pool-ex-performance-pool)
-  - [3. JPool Delegation Program](#-jpool-delegation-program)
-  - [4. Vault Stake Pool](#-vault-stake-pool)
-  - [5. Blazestake](#-blazestake)
-  - [6. Phase Delegation (ex-AeroPool)](#-phase-delegation-ex-aeropool)
-  - [7. DynoSOL](#-dynosol)
-  - [8. Jagpool](#-jagpool)
-  - [9. Definity Staked SOL](#-definity-staked-sol)
-  - [10. Marinade (PSR)](#-marinade-psr-program)
-  - [11. Marinade Select](#-marinade-select)
-  - [12. SOL Strategies (STKESOL)](#-sol-strategies-stkesol)
-  - [13. StarPool](#-starpool)
-  - [14. Layer33 (IndieSOL)](#-layer33-indiesol)
-  - [15. Firedancer Delegation Program](#-firedancer-delegation-program)
+  - <picture><img src="imgs/guide/jito.png" height="20" align="absmiddle" alt=""></picture> [1. Jito Stake Pool](#-jito-stake-pool)
+  - <picture><img src="imgs/guide/shinobi.png" height="20" align="absmiddle" alt=""></picture> [2. Shinobi Frontier Pool (ex-Performance Pool)](#-shinobi-frontier-pool-ex-performance-pool)
+  - <picture><img src="imgs/guide/jpool.png" height="20" align="absmiddle" alt=""></picture> [3. JPool Delegation Program](#-jpool-delegation-program)
+  - <picture><img src="imgs/guide/vault.png" height="20" align="absmiddle" alt=""></picture> [4. Vault Stake Pool](#-vault-stake-pool)
+  - <picture><img src="imgs/guide/blazestake.png" height="20" align="absmiddle" alt=""></picture> [5. Blazestake](#-blazestake)
+  - <picture><img src="imgs/guide/phase.png" height="20" align="absmiddle" alt=""></picture> [6. Phase Delegation (ex-AeroPool)](#-phase-delegation-ex-aeropool)
+  - <picture><img src="imgs/guide/dynosol.png" height="20" align="absmiddle" alt=""></picture> [7. DynoSOL](#-dynosol)
+  - <picture><img src="imgs/guide/jagpool.png" height="20" align="absmiddle" alt=""></picture> [8. Jagpool](#-jagpool)
+  - <picture><img src="imgs/guide/definity.png" height="20" align="absmiddle" alt=""></picture> [9. Definity Staked SOL](#-definity-staked-sol)
+  - <picture><img src="imgs/guide/marinade.png" height="20" align="absmiddle" alt=""></picture> [10. Marinade (PSR)](#-marinade-psr-program)
+  - <picture><img src="imgs/guide/marinade-select.png" height="20" align="absmiddle" alt=""></picture> [11. Marinade Select](#-marinade-select)
+  - <picture><img src="imgs/guide/sol-strategies.png" height="20" align="absmiddle" alt=""></picture> [12. SOL Strategies (STKESOL)](#-sol-strategies-stkesol)
+  - <picture><img src="imgs/guide/starpool.png" height="20" align="absmiddle" alt=""></picture> [13. StarPool](#-starpool)
+  - <picture><source media="(prefers-color-scheme: dark)" srcset="imgs/guide/layer33-dark.png"><img src="imgs/guide/layer33.png" height="20" align="absmiddle" alt=""></picture> [14. Layer33 (IndieSOL)](#-layer33-indiesol)
+  - <picture><img src="imgs/guide/firedancer.png" height="20" align="absmiddle" alt=""></picture> [15. Firedancer Delegation Program](#-firedancer-delegation-program)
 - [Dormant and Wound-Down Programs](#-dormant-and-wound-down-programs)
-  - [DoubleZero Delegation Program](#-doublezero-delegation-program)
-  - [Edgevana Liquid Staking](#-edgevana-liquid-staking)
-  - [SharkPool](#-sharkpool)
+  - <picture><source media="(prefers-color-scheme: dark)" srcset="imgs/guide/doublezero-dark.png"><img src="imgs/guide/doublezero.png" height="20" align="absmiddle" alt=""></picture> [DoubleZero Delegation Program](#-doublezero-delegation-program)
+  - <picture><img src="imgs/guide/edgevana.png" height="20" align="absmiddle" alt=""></picture> [Edgevana Liquid Staking](#-edgevana-liquid-staking)
+  - <picture><img src="imgs/guide/sharkpool.png" height="20" align="absmiddle" alt=""></picture> [SharkPool](#-sharkpool)
 - [My Other Validator Scripts](#️-my-other-validator-scripts)
 - [Further Reading & Resources](#-further-reading--resources)
 - [Disclaimer](#️-disclaimer)
@@ -61,26 +61,26 @@ These are the primary tools developed from this research, now available for publ
 
 Statuses reflect what is actually observable on-chain (see the StakeMap links) as of December 27, 2026 (epoch 1126), not just what the docs promise.
 
-| Pool | Type | Status | Entry gate | Live data |
-|---|---|---|---|---|
-| [Jito](#-jito-stake-pool) | Performance | Active | Mandatory BAM, 4-tier ranking | [StakeMap](https://stakemap.info/?pool=JITO_POOL) |
-| [Shinobi](#-shinobi-frontier-pool-ex-performance-pool) | Decentralization | Active, new strategy | Measured distance from other stake | [StakeMap](https://stakemap.info/?pool=SHINOBI_POOL) |
-| [JPool](#-jpool-delegation-program) | Community | Active | Bond + 3 cohorts (DS / CG / PF) | [StakeMap](https://stakemap.info/?pool=JPOOL_POOL) |
-| [The Vault](#-vault-stake-pool) | Community | Active | Validator Board approval | [StakeMap](https://stakemap.info/?pool=VAULT_POOL) |
-| [Blazestake](#-blazestake) | Community | Active | Verified Validators program | [StakeMap](https://stakemap.info/?pool=BLAZESTAKE) |
-| [Phase](#-phase-delegation-ex-aeropool) | Community | Active | IPS score, quarterly updates | [StakeMap](https://stakemap.info/?pool=PHASE_POOL) |
-| [DynoSOL](#-dynosol) | Community | Active | Application + track record | [StakeMap](https://stakemap.info/?pool=DYNO_POOL) |
-| [Jagpool](#-jagpool) | Community | Active | LATAM and APAC regions | [StakeMap](https://stakemap.info/?pool=JAG_POOL) |
-| [Definity](#-definity-staked-sol) | Community | Active | Operator in focus regions, SFDP stake | [StakeMap](https://stakemap.info/?pool=DEFIN_POOL) |
-| [Marinade (PSR)](#-marinade-psr-program) | Paid (bonds + bids) | Active | Bond + SAM bid | [StakeMap](https://stakemap.info/?pool=MARINADE) |
-| [Marinade Select](#-marinade-select) | Institutional | Active, closed for new stake | KYB + bond + vetting | [StakeMap](https://stakemap.info/?pool=MAR_SELECT) |
-| [SOL Strategies](#-sol-strategies-stkesol) | Performance | Active | Algorithmic (Wiz Score) | [StakeMap](https://stakemap.info/?pool=STKE_POOL) |
-| [StarPool](#-starpool) | Community | Active (very small) | Region + size + Jito MEV | [StakeMap](https://stakemap.info/?pool=STAR_POOL) |
-| [Layer33](#-layer33-indiesol) | Community | Active (very small pool) | Indie coalition membership | [StakeMap](https://stakemap.info/?pool=LAYER33_POOL) |
-| [Firedancer](#-firedancer-delegation-program) | Delegation program | Active again since October 2026 | SFDP membership, 50,000+ SOL, Firedancer client | [StakeMap](https://stakemap.info/?pool=FIREDANCER) |
-| [DoubleZero](#-doublezero-delegation-program) | Delegation program | Wound down (Edge rewards continue) | - | [StakeMap](https://stakemap.info/?pool=DOUBLEZERO) |
-| [Edgevana](#-edgevana-liquid-staking) | Performance | Dormant | Edgevana hosting | [StakeMap](https://stakemap.info/?pool=EDGEVANA) |
-| [SharkPool](#-sharkpool) | Community | Dormant | U.S. universities | [StakeMap](https://stakemap.info/?pool=SHARK_POOL) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Pool | Type | Status | Entry gate | Live data |
+|---|---|---|---|---|---|
+| <picture><img src="imgs/guide/jito.png" height="20" align="absmiddle" alt=""></picture> | [Jito](#-jito-stake-pool) | Performance | Active | Mandatory BAM, 4-tier ranking | [StakeMap](https://stakemap.info/?pool=JITO_POOL) |
+| <picture><img src="imgs/guide/shinobi.png" height="20" align="absmiddle" alt=""></picture> | [Shinobi](#-shinobi-frontier-pool-ex-performance-pool) | Decentralization | Active, new strategy | Measured distance from other stake | [StakeMap](https://stakemap.info/?pool=SHINOBI_POOL) |
+| <picture><img src="imgs/guide/jpool.png" height="20" align="absmiddle" alt=""></picture> | [JPool](#-jpool-delegation-program) | Community | Active | Bond + 3 cohorts (DS / CG / PF) | [StakeMap](https://stakemap.info/?pool=JPOOL_POOL) |
+| <picture><img src="imgs/guide/vault.png" height="20" align="absmiddle" alt=""></picture> | [The Vault](#-vault-stake-pool) | Community | Active | Validator Board approval | [StakeMap](https://stakemap.info/?pool=VAULT_POOL) |
+| <picture><img src="imgs/guide/blazestake.png" height="20" align="absmiddle" alt=""></picture> | [Blazestake](#-blazestake) | Community | Active | Verified Validators program | [StakeMap](https://stakemap.info/?pool=BLAZESTAKE) |
+| <picture><img src="imgs/guide/phase.png" height="20" align="absmiddle" alt=""></picture> | [Phase](#-phase-delegation-ex-aeropool) | Community | Active | IPS score, quarterly updates | [StakeMap](https://stakemap.info/?pool=PHASE_POOL) |
+| <picture><img src="imgs/guide/dynosol.png" height="20" align="absmiddle" alt=""></picture> | [DynoSOL](#-dynosol) | Community | Active | Application + track record | [StakeMap](https://stakemap.info/?pool=DYNO_POOL) |
+| <picture><img src="imgs/guide/jagpool.png" height="20" align="absmiddle" alt=""></picture> | [Jagpool](#-jagpool) | Community | Active | LATAM and APAC regions | [StakeMap](https://stakemap.info/?pool=JAG_POOL) |
+| <picture><img src="imgs/guide/definity.png" height="20" align="absmiddle" alt=""></picture> | [Definity](#-definity-staked-sol) | Community | Active | Operator in focus regions, SFDP stake | [StakeMap](https://stakemap.info/?pool=DEFIN_POOL) |
+| <picture><img src="imgs/guide/marinade.png" height="20" align="absmiddle" alt=""></picture> | [Marinade (PSR)](#-marinade-psr-program) | Paid (bonds + bids) | Active | Bond + SAM bid | [StakeMap](https://stakemap.info/?pool=MARINADE) |
+| <picture><img src="imgs/guide/marinade-select.png" height="20" align="absmiddle" alt=""></picture> | [Marinade Select](#-marinade-select) | Institutional | Active, closed for new stake | KYB + bond + vetting | [StakeMap](https://stakemap.info/?pool=MAR_SELECT) |
+| <picture><img src="imgs/guide/sol-strategies.png" height="20" align="absmiddle" alt=""></picture> | [SOL Strategies](#-sol-strategies-stkesol) | Performance | Active | Algorithmic (Wiz Score) | [StakeMap](https://stakemap.info/?pool=STKE_POOL) |
+| <picture><img src="imgs/guide/starpool.png" height="20" align="absmiddle" alt=""></picture> | [StarPool](#-starpool) | Community | Active (very small) | Region + size + Jito MEV | [StakeMap](https://stakemap.info/?pool=STAR_POOL) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="imgs/guide/layer33-dark.png"><img src="imgs/guide/layer33.png" height="20" align="absmiddle" alt=""></picture> | [Layer33](#-layer33-indiesol) | Community | Active (very small pool) | Indie coalition membership | [StakeMap](https://stakemap.info/?pool=LAYER33_POOL) |
+| <picture><img src="imgs/guide/firedancer.png" height="20" align="absmiddle" alt=""></picture> | [Firedancer](#-firedancer-delegation-program) | Delegation program | Active again since October 2026 | SFDP membership, 50,000+ SOL, Firedancer client | [StakeMap](https://stakemap.info/?pool=FIREDANCER) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="imgs/guide/doublezero-dark.png"><img src="imgs/guide/doublezero.png" height="20" align="absmiddle" alt=""></picture> | [DoubleZero](#-doublezero-delegation-program) | Delegation program | Wound down (Edge rewards continue) | - | [StakeMap](https://stakemap.info/?pool=DOUBLEZERO) |
+| <picture><img src="imgs/guide/edgevana.png" height="20" align="absmiddle" alt=""></picture> | [Edgevana](#-edgevana-liquid-staking) | Performance | Dormant | Edgevana hosting | [StakeMap](https://stakemap.info/?pool=EDGEVANA) |
+| <picture><img src="imgs/guide/sharkpool.png" height="20" align="absmiddle" alt=""></picture> | [SharkPool](#-sharkpool) | Community | Dormant | U.S. universities | [StakeMap](https://stakemap.info/?pool=SHARK_POOL) |
 
 ---
 
@@ -89,17 +89,17 @@ Statuses reflect what is actually observable on-chain (see the StakeMap links) a
 The short version of this update. Details and links are in the sections below.
 
 - **All pools**: Alpenglow went live on October 21, 2026, and pools that scored validators by votes had to change their formulas.
-- **Shinobi** no longer ranks validators by voting performance. It measures how far a validator is from the rest of the stake, and pays for distance. The old set of validators was replaced between epochs 1061 and 1068 (October 19-26).
-- **Jito** moved a quarter of its pool to its own validator (JIP-39). The equal share of everyone else fell from about 30,000 SOL at epoch 1070 to about 22,000 SOL at epoch 1126. From epoch 1130 (New Year's Eve) the pool takes 250 validators instead of up to 400 (JIP-43), so the place in the ranking decides again.
-- **The Vault**: since December 10 its largest bucket goes only to 0% commission validators that build their own blocks. BAM and Harmonic are not eligible.
-- **JPool** published new Community Good criteria in November: impact proven by evidence, no bonus points. The first round of applications closed on December 15.
-- **SFDP**: since November 6 a membership lasts 12 months and has to be renewed by application. Two more rules start on January 4, 2027: metrics have to be reported through the whole epoch, and validators with 25,000 SOL or more need at least 95% voting performance.
-- **Solana Foundation** also delegates outside SFDP: in December it gave 1.2M SOL to 45 validators under a separate stake authority.
-- **Firedancer**: the delegation program is active again. Since October 14 it delegates from a new wallet, and at epoch 1126 it has 883,000 SOL on 22 validators.
-- **DoubleZero** wound down its delegation pool at the end of October. Rewards for publishing shreds continue.
-- **Jagpool** works with two regions, LATAM and APAC. Contributions are declared on its site and signed with the validator identity key.
-- **Marinade Select** does not take new stake for now.
-- **Edgevana** moved to the dormant programs: the pool has been almost empty since July.
+- <picture><img src="imgs/guide/shinobi.png" height="20" align="absmiddle" alt=""></picture> **Shinobi** no longer ranks validators by voting performance. It measures how far a validator is from the rest of the stake, and pays for distance. The old set of validators was replaced between epochs 1061 and 1068 (October 19-26).
+- <picture><img src="imgs/guide/jito.png" height="20" align="absmiddle" alt=""></picture> **Jito** moved a quarter of its pool to its own validator (JIP-39). The equal share of everyone else fell from about 30,000 SOL at epoch 1070 to about 22,000 SOL at epoch 1126. From epoch 1130 (New Year's Eve) the pool takes 250 validators instead of up to 400 (JIP-43), so the place in the ranking decides again.
+- <picture><img src="imgs/guide/vault.png" height="20" align="absmiddle" alt=""></picture> **The Vault**: since December 10 its largest bucket goes only to 0% commission validators that build their own blocks. BAM and Harmonic are not eligible.
+- <picture><img src="imgs/guide/jpool.png" height="20" align="absmiddle" alt=""></picture> **JPool** published new Community Good criteria in November: impact proven by evidence, no bonus points. The first round of applications closed on December 15.
+- <picture><img src="imgs/guide/solana.png" height="20" align="absmiddle" alt=""></picture> **SFDP**: since November 6 a membership lasts 12 months and has to be renewed by application. Two more rules start on January 4, 2027: metrics have to be reported through the whole epoch, and validators with 25,000 SOL or more need at least 95% voting performance.
+- <picture><img src="imgs/guide/solana.png" height="20" align="absmiddle" alt=""></picture> **Solana Foundation** also delegates outside SFDP: in December it gave 1.2M SOL to 45 validators under a separate stake authority.
+- <picture><img src="imgs/guide/firedancer.png" height="20" align="absmiddle" alt=""></picture> **Firedancer**: the delegation program is active again. Since October 14 it delegates from a new wallet, and at epoch 1126 it has 883,000 SOL on 22 validators.
+- <picture><source media="(prefers-color-scheme: dark)" srcset="imgs/guide/doublezero-dark.png"><img src="imgs/guide/doublezero.png" height="20" align="absmiddle" alt=""></picture> **DoubleZero** wound down its delegation pool at the end of October. Rewards for publishing shreds continue.
+- <picture><img src="imgs/guide/jagpool.png" height="20" align="absmiddle" alt=""></picture> **Jagpool** works with two regions, LATAM and APAC. Contributions are declared on its site and signed with the validator identity key.
+- <picture><img src="imgs/guide/marinade-select.png" height="20" align="absmiddle" alt=""></picture> **Marinade Select** does not take new stake for now.
+- <picture><img src="imgs/guide/edgevana.png" height="20" align="absmiddle" alt=""></picture> **Edgevana** moved to the dormant programs: the pool has been almost empty since July.
 
 ---
 
@@ -127,8 +127,8 @@ What else is in the open data, free and without a key:
 
 ## 📘 Notes on Stake Pools
 
--   **Scope**: this document describes pools and programs with formal, published rules that a validator can act on to join. Discretionary stakes have no such rules and are tracked only on StakeMap. The Solana Foundation has two of them: the older [Incentive Stake](https://stakemap.info/?pool=SF_INCENTIVE) and the [Discretionary Stake](https://stakemap.info/?pool=SF_DISCRETIONARY) of December 2026 - 250,000 SOL each to three new validators and 10,714 SOL each to 42 others. Disclosure: the validator of the author is one of the 42.
--   **SFDP** (Solana Foundation Delegation Program) is intentionally not detailed here - it is documented exhaustively at [solana.org/delegation-program](https://solana.org/delegation-program). One change there matters for other programs too: since November 6, 2026 a membership lasts 12 months and can be renewed by application, and it also ends when stake from other sources passes 300,000 SOL ([FAQ](https://solana.org/faq)). The announcement also named a limit of 100 validators in the program at a time (quoted by [SFDP Watch](https://sfdp-watch.vercel.app/transition)). On December 24 the Foundation announced two more rules for January 4, 2027: metrics reported through the whole epoch, with at most 5 missed hours, and at least 95% voting performance for validators with 25,000 SOL or more ([criteria](https://solana.org/delegation-criteria)). Phase, Jagpool and Definity look at SFDP membership when they pick validators.
+-   **Scope**: this document describes pools and programs with formal, published rules that a validator can act on to join. Discretionary stakes have no such rules and are tracked only on StakeMap. The <picture><img src="imgs/guide/solana.png" height="20" align="absmiddle" alt=""></picture> Solana Foundation has two of them: the older [Incentive Stake](https://stakemap.info/?pool=SF_INCENTIVE) and the [Discretionary Stake](https://stakemap.info/?pool=SF_DISCRETIONARY) of December 2026 - 250,000 SOL each to three new validators and 10,714 SOL each to 42 others. Disclosure: the validator of the author is one of the 42.
+-   <picture><img src="imgs/guide/solana.png" height="20" align="absmiddle" alt=""></picture> **SFDP** (Solana Foundation Delegation Program) is intentionally not detailed here - it is documented exhaustively at [solana.org/delegation-program](https://solana.org/delegation-program). One change there matters for other programs too: since November 6, 2026 a membership lasts 12 months and can be renewed by application, and it also ends when stake from other sources passes 300,000 SOL ([FAQ](https://solana.org/faq)). The announcement also named a limit of 100 validators in the program at a time (quoted by [SFDP Watch](https://sfdp-watch.vercel.app/transition)). On December 24 the Foundation announced two more rules for January 4, 2027: metrics reported through the whole epoch, with at most 5 missed hours, and at least 95% voting performance for validators with 25,000 SOL or more ([criteria](https://solana.org/delegation-criteria)). Phase, Jagpool and Definity look at SFDP membership when they pick validators.
 -   **Client updates in SFDP**: the program sets a minimum client version for every epoch, and a validator below it loses the whole delegation until it updates. Between December 1 and 27, 2026 this happened 55 times, to 3.8M SOL in total, and it was the reason for three of every four full losses of SFDP stake. Most of these validators had the stake back one or two epochs later. The versions for the next epochs are listed in the [delegation criteria](https://solana.org/delegation-criteria), for example Agave 4.5.2 from epoch 1129 (around December 30).
 -   **Alpenglow** went live on mainnet on October 21, 2026 (epoch 1064). To vote, a validator now needs a registered BLS key and a vote account that can pay the Validator Admission Ticket, about 0.8 SOL per epoch. A validator that cannot pay is left out of the next epoch, and its stakers lose rewards. Votes are no longer transactions, so vote latency is gone and vote credits no longer mean what they did before.
 -   **Recommended Commission** refers to the typical commission level expected by the pool to qualify for delegation. It is not always a hard requirement but reflects what is practically needed to receive stake.
@@ -139,7 +139,7 @@ What else is in the open data, free and without a key:
 ---
 
 <!-- pool:JITO_POOL:start -->
-## 🧠 Jito Stake Pool
+## <picture><img src="imgs/guide/jito.png" height="28" align="absmiddle" alt=""></picture> Jito Stake Pool
 
 **Status**: Active. Running BAM is mandatory since 2026. Under [JIP-39](https://forum.jito.network/t/jip-39-maximising-jitosol-performance-the-next-phase-of-jitosol-economics/988) a quarter of the pool now sits on Jito's own validator, and all other validators share the rest.  
 **Website**: [jito.network](https://www.jito.network/stakenet/steward/)  
@@ -171,7 +171,7 @@ https://kobe.mainnet.jito.network/api/v1/steward_events?limit=10000&event_type=S
 ---
 
 <!-- pool:SHINOBI_POOL:start -->
-## 🥷 Shinobi Frontier Pool (ex-Performance Pool)
+## <picture><img src="imgs/guide/shinobi.png" height="28" align="absmiddle" alt=""></picture> Shinobi Frontier Pool (ex-Performance Pool)
 
 **Status**: Active, with a new strategy since October 2026. The Shinobi Performance Pool merged with the Frontier Pool. Voting metrics no longer decide: stake goes to validators that run well and sit far from the rest of the stake.  
 **Website**: [xshin.fi](https://xshin.fi/)  
@@ -201,7 +201,7 @@ https://xshin.fi/frontier/data/history/index.json
 ---
 
 <!-- pool:JPOOL_POOL:start -->
-## 📊 JPool Delegation Program
+## <picture><img src="imgs/guide/jpool.png" height="28" align="absmiddle" alt=""></picture> JPool Delegation Program
 
 **Status**: Active. The delegation strategy was overhauled in 2026: mandatory validator bonds, stake buckets, and a community Validator Council. The Community Good criteria were replaced in November 2026.  
 **Website**: [jpool.one](https://jpool.one/), [app.jpool.one/validators](https://app.jpool.one/validators)  
@@ -247,7 +247,7 @@ The two documented APIs expose more than these legacy routes - check the Swagger
 ---
 
 <!-- pool:VAULT_POOL:start -->
-## 🔒 Vault Stake Pool
+## <picture><img src="imgs/guide/vault.png" height="28" align="absmiddle" alt=""></picture> Vault Stake Pool
 
 **Status**: Active. Since December 10, 2026 its largest bucket is closed for validators that run BAM or Harmonic.  
 **Website**: [thevault.finance](https://thevault.finance/) | [Validators page with live ratings](https://thevault.finance/validators)  
@@ -281,7 +281,7 @@ https://raw.githubusercontent.com/SolanaVault/stake-as-a-service-data/refs/heads
 ---
 
 <!-- pool:BLAZESTAKE:start -->
-## 🔥 Blazestake
+## <picture><img src="imgs/guide/blazestake.png" height="28" align="absmiddle" alt=""></picture> Blazestake
 
 **Status**: Active. The old APY-based algorithmic strategy and email applications are gone - delegation now runs through the Verified Validators program, gauges, and targeted bonuses.  
 **Website**: [stake.solblaze.org](https://stake.solblaze.org/validators)  
@@ -312,7 +312,7 @@ https://stake.solblaze.org/api/v1/cls_boost?validator=<VOTE_ACCOUNT>
 ---
 
 <!-- pool:PHASE_POOL:start -->
-## 🔩 Phase Delegation (ex-AeroPool)
+## <picture><img src="imgs/guide/phase.png" height="28" align="absmiddle" alt=""></picture> Phase Delegation (ex-AeroPool)
 
 **Status**: Active. AeroPool was rebranded into **Phase Delegation** - the delegation program of the long-running Phase validator - and its old criteria were replaced with the Index Power Score. In December 2026 about 90 validators share 1.1M SOL, most of them 9,000 to 15,000 SOL each.  
 **Website**: [phase.cc/delegation](https://phase.cc/delegation) | [Participants](https://phase.cc/delegation/validators)  
@@ -335,7 +335,7 @@ The public endpoints listed here before no longer answer (December 2026). The me
 ---
 
 <!-- pool:DYNO_POOL:start -->
-## 🦕 DynoSOL
+## <picture><img src="imgs/guide/dynosol.png" height="28" align="absmiddle" alt=""></picture> DynoSOL
 
 **Status**: Active.  
 **Website**: [dynosol.io](https://www.dynosol.io)  
@@ -364,7 +364,7 @@ Not available. Participant list not available on site.
 ---
 
 <!-- pool:JAG_POOL:start -->
-## 🐆 Jagpool
+## <picture><img src="imgs/guide/jagpool.png" height="28" align="absmiddle" alt=""></picture> Jagpool
 
 **Status**: Active.  
 **Website**: [jagpool.xyz](https://www.jagpool.xyz/pool)  
@@ -407,7 +407,7 @@ The validator list is at [jagpool.xyz/pool](https://www.jagpool.xyz/pool).
 ---
 
 <!-- pool:DEFIN_POOL:start -->
-## 🐉 Definity Staked SOL
+## <picture><img src="imgs/guide/definity.png" height="28" align="absmiddle" alt=""></picture> Definity Staked SOL
 
 **Status**: Active.  
 **Website**: [definity.finance/validators](https://www.definity.finance/validators)  
@@ -434,7 +434,7 @@ Not available.
 ---
 
 <!-- pool:MARINADE:start -->
-## 🥩 Marinade (PSR Program)
+## <picture><img src="imgs/guide/marinade.png" height="28" align="absmiddle" alt=""></picture> Marinade (PSR Program)
 
 **Status**: Active.  
 **Website**: [psr.marinade.finance](https://psr.marinade.finance)  
@@ -466,7 +466,7 @@ https://validators-api.marinade.finance/reports/staking
 ---
 
 <!-- pool:MAR_SELECT:start -->
-## 💼 Marinade Select
+## <picture><img src="imgs/guide/marinade-select.png" height="28" align="absmiddle" alt=""></picture> Marinade Select
 
 **Status**: Active, but closed for new stake: staking to Select is temporarily unavailable in the app (December 2026). Existing positions stay and keep earning.  
 **Website**: [marinade.finance/native-staking/marinade-select](https://marinade.finance/native-staking/marinade-select)  
@@ -490,7 +490,7 @@ Not available. Stake distribution is monitored at [select.marinade.finance](http
 ---
 
 <!-- pool:STKE_POOL:start -->
-## 🟣 SOL Strategies (STKESOL)
+## <picture><img src="imgs/guide/sol-strategies.png" height="28" align="absmiddle" alt=""></picture> SOL Strategies (STKESOL)
 
 **Status**: Active.  
 **Website:** [solstrategies.io](https://solstrategies.io)  
@@ -520,7 +520,7 @@ https://api.stakewiz.com/wiz_score
 ---
 
 <!-- pool:STAR_POOL:start -->
-## ✨ StarPool
+## <picture><img src="imgs/guide/starpool.png" height="28" align="absmiddle" alt=""></picture> StarPool
 
 **Status**: Active. Early-stage and very small: about 280 SOL on 27 validators at epoch 1126.  
 **Website**: [starpool.global](https://starpool.global) | [App](https://starpool.global/app) | [Docs](https://starpool.global/docs/) | [Strategy](https://starpool.global/docs/strategy.html)  
@@ -539,7 +539,7 @@ https://api.stakewiz.com/wiz_score
 ---
 
 <!-- pool:LAYER33_POOL:start -->
-## 🎸 Layer33 (IndieSOL)
+## <picture><source media="(prefers-color-scheme: dark)" srcset="imgs/guide/layer33-dark.png"><img src="imgs/guide/layer33.png" height="28" align="absmiddle" alt=""></picture> Layer33 (IndieSOL)
 
 **Status**: The coalition is active (22 validators). Its IndieSOL pool is tiny: about 70 SOL at epoch 1126.  
 **Website**: [layer33.com](https://www.layer33.com/) | [Validators](https://www.layer33.com/#validators) | [Leaderboard](https://www.layer33.com/#leaderboard)  
@@ -557,7 +557,7 @@ Not available. Member validators and stake distribution at [layer33.com/#validat
 ---
 
 <!-- pool:FIREDANCER:start -->
-## 🔥 Firedancer Delegation Program
+## <picture><img src="imgs/guide/firedancer.png" height="28" align="absmiddle" alt=""></picture> Firedancer Delegation Program
 
 **Status**: Active again. Since October 14, 2026 the program delegates from a new wallet: 883,000 SOL on 22 validators at epoch 1126. Its site has not announced this phase yet (December 2026), so the numbers here are read from the chain.  
 **Website**: [delegation.firedancer.io](https://delegation.firedancer.io/delegation-program)  
@@ -577,7 +577,7 @@ Not available. Member validators and stake distribution at [layer33.com/#validat
 - Winding down announcement (Sep 20, 2025): https://delegation.firedancer.io/blog/winding-down-delegation-program
 - Introducing the program (Jun 9, 2025): https://delegation.firedancer.io/blog/introducing-the-firedancer-delegation-program
 
-Note: the first Firedancer operators got their initial stake from a separate wallet of the Solana Foundation, which has no formal rules. StakeMap tracks it as [Solana Foundation Incentive Stake](https://stakemap.info/?pool=SF_INCENTIVE).
+Note: the first Firedancer operators got their initial stake from a separate wallet of the <picture><img src="imgs/guide/solana.png" height="20" align="absmiddle" alt=""></picture> Solana Foundation, which has no formal rules. StakeMap tracks it as [Solana Foundation Incentive Stake](https://stakemap.info/?pool=SF_INCENTIVE).
 <!-- pool:FIREDANCER:end -->
 
 ---
@@ -587,7 +587,7 @@ Note: the first Firedancer operators got their initial stake from a separate wal
 These programs no longer delegate meaningful stake. They are kept here for reference and history - their stake curves are still visible on StakeMap.
 
 <!-- pool:DOUBLEZERO:start -->
-### 🌐 DoubleZero Delegation Program
+### <picture><source media="(prefers-color-scheme: dark)" srcset="imgs/guide/doublezero-dark.png"><img src="imgs/guide/doublezero.png" height="20" align="absmiddle" alt=""></picture> DoubleZero Delegation Program
 
 **Status**: Wound down. The dzSOL pool grew to **13M SOL** after the mainnet launch (October 2025), was cut to about 700,000 SOL on August 19, 2026 (epoch 1018), and left its validators at the end of October (epochs 1071-1072). About 9,000 SOL on one validator is left.  
 **Website:** [doublezero.xyz](https://doublezero.xyz) | [For validators](https://doublezero.xyz/validator)  
@@ -607,7 +607,7 @@ These programs no longer delegate meaningful stake. They are kept here for refer
 ---
 
 <!-- pool:EDGEVANA:start -->
-### 💻 Edgevana Liquid Staking
+### <picture><img src="imgs/guide/edgevana.png" height="20" align="absmiddle" alt=""></picture> Edgevana Liquid Staking
 
 **Status**: Dormant. The pool held about 820,000 SOL until mid-July 2026 (epoch 1000) and was almost fully unstaked one epoch later. About 540 SOL on one validator is left at epoch 1126. The rules below are still published.  
 **Website**: [stake.edgevana.com](https://stake.edgevana.com/validators)  
@@ -632,7 +632,7 @@ https://api.stake.edgevana.com/api/v2/scores
 ---
 
 <!-- pool:SHARK_POOL:start -->
-### 🦈 SharkPool
+### <picture><img src="imgs/guide/sharkpool.png" height="20" align="absmiddle" alt=""></picture> SharkPool
 
 **Status**: Dormant. The pool's stake was withdrawn in July 2026 and nothing is left on chain.  
 **Solana Compass Pool Page:** [View](https://solanacompass.com/stake-pools/HQLwnQJFH7t9nBTP4vbdW4eHy62aecfDnj8te8VzqkFL)  
