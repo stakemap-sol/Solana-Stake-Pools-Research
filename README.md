@@ -108,7 +108,7 @@ The short version of this update. Details and links are in the sections below.
 This repository also serves as a source for curated stake pool data.
 
 * **[Stake Pools Registry (CSV)](https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/stakepools_list.csv)**
-    The master registry powering StakeMap and the CLI tool. New stake pools enter it by themselves once per epoch ([how](DATA_API.md#all-stake-pools)). One row per on-chain authority: ```short_name```, ```type```, ```group```, ```category```, ```public_key```, ```long_name```, ```description```, ```url```, ```image```.
+    The master registry powering StakeMap and the CLI tool. New stake pools enter it by themselves once per epoch ([how](DATA_API.md#all-stake-pools)). One row per on-chain authority, and for stake that only its lockup tells, one per key that kept it: ```short_name```, ```type```, ```group```, ```category```, ```public_key```, ```long_name```, ```description```, ```url```, ```image```.
 
 * **[On-Chain Stake Data Archive](https://github.com/stakemap-sol/Solana-Stake-Pools-Research/tree/main/stakepool-data/mainnet-beta)**
     Historical on-chain data showing stake distribution across all validators in the ```mainnet-beta``` cluster. Live data refreshes continuously during the epoch; full snapshots are archived several times per epoch and at the epoch boundary, epoch by epoch since epoch 820.
