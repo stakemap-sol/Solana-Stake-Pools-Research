@@ -4,7 +4,7 @@
 
 This repository provides a structured and technical overview of major Solana stake pools and delegation programs as of December 2026. It is also the open dataset behind **[StakeMap](https://stakemap.info/)**, which shows whose stake is where on Solana, and it links to **live tools** that help validators check their eligibility and performance across these pools.
 
-The detailed notes below cover pools that have a formal, published path for validators to join. The underlying registry tracks 100+ entries in total - CEX pools, DEX and DeFi pools, locked stakes, Foundation wallets and more - and all of them are visible on StakeMap.
+The detailed notes below cover pools that have a formal, published path for validators to join. The underlying registry tracks 100+ entries in total - CEX pools, the SOL that exchanges such as Coinbase, Kraken and Upbit stake themselves, DEX and DeFi pools, locked stakes, Foundation wallets and more - and all of them are visible on StakeMap.
 
 The research is intended for validator operators, contributors, and tooling developers who want to understand delegation criteria, performance benchmarks, and integration points with each pool.
 
@@ -108,10 +108,18 @@ The short version of this update. Details and links are in the sections below.
 This repository also serves as a source for curated stake pool data.
 
 * **[Stake Pools Registry (CSV)](https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/stakepools_list.csv)**
-    The master registry powering StakeMap and the CLI tool. One row per on-chain authority: ```short_name```, ```type```, ```group```, ```category```, ```public_key```, ```long_name```, ```description```, ```url```, ```image```.
+    The master registry powering StakeMap and the CLI tool. New stake pools enter it by themselves once per epoch ([how](DATA_API.md#all-stake-pools)). One row per on-chain authority: ```short_name```, ```type```, ```group```, ```category```, ```public_key```, ```long_name```, ```description```, ```url```, ```image```.
 
 * **[On-Chain Stake Data Archive](https://github.com/stakemap-sol/Solana-Stake-Pools-Research/tree/main/stakepool-data/mainnet-beta)**
     Historical on-chain data showing stake distribution across all validators in the ```mainnet-beta``` cluster. Live data refreshes continuously during the epoch; full snapshots are archived several times per epoch and at the epoch boundary, epoch by epoch since epoch 820.
+
+What else is in the open data, free and without a key:
+
+* **What a staker really earned** with every validator and with the token of every pool, epoch by epoch since July 2025, measured on the chain: [Yields](DATA_API.md#yields). The prices of the pool tokens in past epochs are in [`pool-prices/`](pool-prices/), each with its transaction.
+* **Stake alerts:** a feed for every validator with what comes, what is about to leave and what puts stake at risk: [Alerts](DATA_API.md#alerts).
+* **The story of every epoch:** who added stake, who took it back and why, in plain sentences and as a feed: [Epoch by epoch](DATA_API.md#epoch-by-epoch).
+* **Why stake is given:** what the pools and programs of this guide say about each validator, how it stands against their rules, and what a place with them brings: [Why stake is given](DATA_API.md#why-stake-is-given), [How a validator gets stake](DATA_API.md#how-a-validator-gets-stake).
+* **Locked stake:** every date on which staked SOL opens: [Unlocks](DATA_API.md#unlocks).
 
 **Public JSON API:** the same data is served from `https://data.stakemap.info/v1/` with a live endpoint, a machine-readable status file and immutable epoch archives. See [DATA_API.md](DATA_API.md) for the endpoint reference and [ARCHITECTURE.md](ARCHITECTURE.md) for how the pipeline works.
 

@@ -9,6 +9,23 @@ A registry row that was added late has stood inside another row, or in `OTHER`, 
 | `SF_INCENTIVE_3.json` | Solana Foundation Incentive Stake, the stake behind the development of Firedancer | 820-1125 | `FOUNDATION` |
 | `FIREDANCER_2.json` | Firedancer Delegation Program, the wallet of October 2026 | 1057-1125 | `OTHER` |
 | `JAPAN_SOL.json` | japanSOL, from the first epoch of the pool | 1021-1125 | `OTHER` |
+| `COINBASE.json` | Coinbase, its six validators without a name | 820-1126 | `OTHER` |
+| `KRAKEN_SELF.json` | Kraken, the stake of its first validator under the key of the validator itself | 820-845 | `SELF_STAKE` |
+| `KRAKEN.json` | Kraken, its first validator | 846-1126 | `OTHER` |
+| `KRAKEN_2.json` | Kraken, its second validator, all keys together | 820-1126 | `OTHER` |
+| `UPBIT.json` | Upbit, its validator Upbit Staking | 820-1126 | `OTHER` |
+| `OKX.json` | OKX, its validator OKX Earn and one without a name, both keys together | 820-1126 | `OTHER` |
+| `BINANCE_STAKING.json` | Binance, its validators binance staking and AP Node, without BNSOL | 820-1126 | `OTHER` |
+| `ROBINHOOD.json` | Robinhood, with the validator of Figment | 820-1126 | `OTHER` |
+| `BITHUMB.json` | Bithumb, its own validator, both keys together | 970-1126 | `OTHER` |
+| `COINSPOT.json` | CoinSpot, with the validators of Helius and Lion3d, before June 2026 also with others | 820-1126 | `OTHER` |
+| `GEMINI.json` | Gemini, its own validator, both keys together | 886-1126 | `OTHER` |
+| `JUPITER_PERPS.json` | Jupiter Perps, the SOL of the JLP pool with the validator of Jupiter | 848-1126 | `OTHER` |
+| `FOUNDERS_1.json` | Solana founders (genesis), nine stake positions on 17 validators, all nine keys together | 820-1126 | `OTHER` |
+| `FOUNDERS_10.json` | Solana founders (genesis), three more positions on five validators, all eight keys together | 820-1126 | `OTHER` |
+| `GALAXY_LOCKED_1.json` | The large locked stakes, all 32 keys of the group together | 820-831 | `OTHER` |
+| `LOCKED_2026_1.json` to `LOCKED_2026_6.json` | Six more accounts with a running lockup, one per row | from their first epoch, 857 to 1043, to 1126 | `OTHER` |
+| `MAR_SELECT.json` | Marinade Select, its 26 validators | 820-887 | `OTHER` |
 | 35 files, one per row | Stake pools that began before the registry knew them, see the list below | from epoch 820 or the first epoch of the pool to the last one before its row | `OTHER` |
 
 The stake pools with their epochs: 820-825: `DOUBLEZERO`; 820-827: `BINANCE_POOL`; 820-829: `BITGET_POOL`, `BONK_POOL`, `BYBIT_POOL`, `DRIFT_POOL`, `HELIUS_POOL`, `JUPITER_POOL`, `MEXC_POOL`, `PHANTOM_POOL`, `PICO_POOL`, `SANCTUM_POOL`, `SOLAYER_POOL`, `STRONGHOLD_POOL`; 820-830: `SHARK_POOL`; 820-831: `ADRA_POOL`, `BACKPACK_POOL`, `CRYPTO_COM_POOL`, `DFDVSOL_POOL`, `HANABI_POOL`, `LANTERN_POOL`, `MANGO_SOL`, `STARKE_POOL`; 820-1017: `RAKURAI_SOL`, `SAVE_SOL`, `SFSOL_LST`, `THETA_SOL`; 831-1017: `HYLO_SOL`; 837-1017: `GATE_SOL`; 871-1017: `BULK_SOL`; 878-1017: `FORWARD_SOL`; 883-970: `LAYER33_POOL`; 889-1017: `AXIOM_SOL`; 906-1017: `CORVUS_SOL`; 971-982: `RAIKU_SOL`.
@@ -26,6 +43,8 @@ The stake pools with their epochs: 820-825: `DOUBLEZERO`; 820-827: `BINANCE_POOL
 }
 ```
 
+A file can hold more than one row: the others stand in `more`, a list of `{"row", "epochs"}`, with `from` and `after` where they differ. One stake account per validator over many epochs is shorter as `"series": {"<vote account>": [first epoch, [active, active, ...]]}`, in place of `epochs` or next to it.
+
 Amounts are lamports at the time of the final snapshot of the epoch. `orders`, where they were read, are the transactions in which the owner told the stake to come or to go.
 
 ## How they are made
@@ -37,3 +56,10 @@ Stake accounts earn a reward in every epoch and the chain keeps those rewards, s
 - `FIREDANCER_2.json`: all transactions of the program's stake authority were replayed from 14 October 2026. The replay ends at exactly the stake that its 23 accounts hold on the chain on 26 December 2026.
 - `JAPAN_SOL.json`: a stake pool keeps one stake account per validator, so its past can be read from the balance of those accounts after every reward. Exact to 0.002 SOL; stake on its way into or out of the pool is not included.
 - The 35 stake pools: like `JAPAN_SOL.json`. The addresses of the stake accounts follow from the pool and the vote account, their balance after the reward of an epoch comes from `getInflationReward`. In the first four epochs that the checker counted itself the two agree: 28 of the 35 to 0.01 percent, the others to 0.2 percent as long as nothing was on its way out. Stake that was warming up is included, where the snapshot shows the whole amount in `OTHER` on the same validator. Stake that was cooling down is included for `DOUBLEZERO` and `SHARK_POOL`, which move stake between their validators; what leaves the other pools goes to their users. A validator that a pool had left before its row was added is not covered.
+- `COINBASE.json`, `KRAKEN*.json`, `UPBIT.json`, `OKX.json`, `BITHUMB.json`, `GEMINI.json`: the owner stakes with validators of its own and holds nearly all stake without a name there. The amount is the stake without a name on these validators in the final snapshot of every epoch, less the little that others hold there, which is known from the accounts on the chain.
+- `BINANCE_STAKING.json`: since epoch 847 the balance of the accounts of the exchange after every reward, before that worked out as above. What BNSOL hands over to be paid out leaves with the same epoch: its own snapshots show what the pool gave, and that stays apart, on the validator `binance staking` up to 1.1M SOL in one epoch. The orders are those that the stake of the next epoch confirms.
+- `ROBINHOOD.json`, `COINSPOT.json`, `JUPITER_PERPS.json`: these owners stake with validators that serve many others, so the stake of their accounts is followed back from December 2026 by the reward of every epoch (`getInflationReward`). Robinhood joins and splits its accounts in almost every epoch; new stake is counted from the epoch in which it joins the main account.
+- `GALAXY_LOCKED_1.json`: the amounts start from the snapshot of epoch 832 and go back by the reward of every epoch. Every order of the 32 keys between July and August 2025 was read from the chain: around 7 and 11 August 2025 the lockups of 19 accounts ended and their stake left, two of them went on to another validator, and one new account of 500,000 SOL had come in epoch 824. What stays in `OTHER` on the 11 validators changes only by the stake that the snapshots show on its way in or out, in most epochs to 0.5 SOL.
+- `LOCKED_2026_*.json`: one account each. The snapshots show the epoch in which it came. Five of them stand with a validator that keeps all rewards, so their amounts have never changed. The sixth is followed back by the reward of every epoch and comes to exactly the 160,000 SOL with which it began.
+- `MAR_SELECT.json`: Marinade Select gives each of its 26 validators the same stake, in epoch 888 equal to 0.02 percent, and a deposit reaches all 26 in the same epoch. So its past is what the stake without a name on these 26 validators has in common, followed back by the step that most of them share. Where almost nothing else stands on a validator, what is left stays the same to 50 SOL for dozens of epochs, so the amounts are right to about 0.2 percent. The number of accounts is an estimate.
+- `FOUNDERS_1.json`, `FOUNDERS_10.json`: these 229 and 12 accounts earn no rewards, because their validators keep all of them, so every epoch has the amounts of today, and the final snapshot of every epoch since 820 holds them on all 22 validators. The only move in that time: two accounts, 1.45M SOL, went from one validator to another in epochs 867 and 868. The addresses come from the launch code of Solana (`genesis/src/genesis_accounts.rs`, v1.0.6, group `CREATOR`): SHA-256 of the staker key, a number from 0 to 24 and the stake program. 236 of the 241 accounts stand there with 99.5 percent of the stake; four were split off from such accounts in November 2025, one of 1 SOL was made later.

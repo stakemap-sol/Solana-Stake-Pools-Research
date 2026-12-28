@@ -25,6 +25,80 @@
         {"group": "MARINADE", "label": "Marinade"},
         {"group": "MAR_SELECT", "label": "Select"}
       ]
+    },
+    {
+      "key": "BINANCE",
+      "name": "Binance",
+      "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/binance.png",
+      "url": "https://www.binance.com",
+      "category": "CEX_POOL",
+      "description": "The exchange stakes SOL in two ways: through BNSOL, its liquid staking token, and directly with its own validators",
+      "groups": [
+        {"group": "BINANCE_POOL", "label": "BNSOL"},
+        {"group": "BINANCE_STAKING", "label": "Direct staking"}
+      ]
+    },
+    {
+      "key": "SOLANA_FOUNDERS",
+      "name": "Solana founders (genesis)",
+      "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/solana_founders.png",
+      "url": "",
+      "category": "OWN_STAKES",
+      "description": "Twelve of the fifteen stake positions that the genesis of Solana gave to its founders, 48.8 million SOL. How we know: the stake lies at addresses that Solana's own launch code computes for that group, with the lock of that group, half until 7 January 2021 and the rest monthly until January 2023. The code gives no names of people",
+      "groups": [
+        {"group": "FOUNDERS_NINE", "label": "Nine positions"},
+        {"group": "FOUNDERS_THREE", "label": "Three more positions"}
+      ]
     }
-  ]
+  ],
+  "proofs": {
+    "COINBASE": [
+      {"label": "Coinbase 5 at Solscan", "url": "https://solscan.io/account/59L2oxymiQQ9Hvhh92nt8Y7nDYjsauFkdb3SybdnsG6h"},
+      {"label": "Coinbase Staking at Orb", "url": "https://orbmarkets.io/address/59L2oxymiQQ9Hvhh92nt8Y7nDYjsauFkdb3SybdnsG6h/history"}
+    ],
+    "KRAKEN": [
+      {"label": "Kraken Exchange at Solscan", "url": "https://solscan.io/account/36kaqVpcbSSJ55rP48uGQWtQs3eNaa6SbX8qbhPxHGJf"},
+      {"label": "Kraken Staking at Orb", "url": "https://orbmarkets.io/address/AeR3Jpkf9AroKyzFEuvxmxq2AJdoQ59qiFFVkzUTcfxX/history"},
+      {"label": "Kraken Staking at Orb, the second key", "url": "https://orbmarkets.io/address/CGYY3tmbX671yGmJqSSkLpyDcMTt6RCrve6KH28fiay1/history"}
+    ],
+    "UPBIT": [
+      {"label": "Upbit Staking #2 at Solscan", "url": "https://solscan.io/account/6xJDhgA7UE6cLPDhFnyT1AVndaD6Be54phdxB1ofjYJF"}
+    ],
+    "OKX": [
+      {"label": "OKX Cold Wallet at Solscan", "url": "https://solscan.io/account/3WjxkXbu9JBosUWUnJpjzec7Wa4rSkWo9khUbbLDCssk"},
+      {"label": "OKX at Solscan", "url": "https://solscan.io/account/GD3tr9DR8ZnSy2pQ22RwzSR4vKY48SxHLdgCymXQ6W5i"}
+    ],
+    "BINANCE_STAKING": [
+      {"label": "Binance Cold Wallet at Solscan", "url": "https://solscan.io/account/c5f9zfpkKMD9N8uLqJcFeJAAz7v12vDMnup9Y6EeQkk"},
+      {"label": "Binance Cold Wallet 4 at Orb", "url": "https://orbmarkets.io/address/c5f9zfpkKMD9N8uLqJcFeJAAz7v12vDMnup9Y6EeQkk/history"}
+    ],
+    "ROBINHOOD": [
+      {"label": "Robinhood Staking at Solscan", "url": "https://solscan.io/account/9vL28oEG95zcqAe2DRdA5nmv6jLiRbh8jj9Qbd9gxrH"},
+      {"label": "Robinhood Staking at Orb", "url": "https://orbmarkets.io/address/9vL28oEG95zcqAe2DRdA5nmv6jLiRbh8jj9Qbd9gxrH/history"}
+    ],
+    "BITHUMB": [
+      {"label": "The first key at Solscan", "url": "https://solscan.io/account/GHrkzihgAR7j9cSkz7EPFwo695XAFqdd4UMpxg6XC99Z"},
+      {"label": "The second key at Solscan", "url": "https://solscan.io/account/6UoC66FkwNdXBzD6hDDgcBfcRR3bGJHnBtN1ge3DY28Q"}
+    ],
+    "COINSPOT": [
+      {"label": "CoinSpot Hot Wallet at Solscan", "url": "https://solscan.io/account/4GC3a1RkRXx5shwGP8pTY6cxXgSWkbfc66vM53a6qSKj"},
+      {"label": "CoinSpot Hot Wallet at Orb", "url": "https://orbmarkets.io/address/4GC3a1RkRXx5shwGP8pTY6cxXgSWkbfc66vM53a6qSKj/history"}
+    ],
+    "GEMINI": [
+      {"label": "The second key at Solscan", "url": "https://solscan.io/account/4621HKcUVmkTbLhCDM2nV9dE1qCmnehS6dTLQynvMe1R"},
+      {"label": "Gemini about its own validator", "url": "https://www.gemini.com/blog/gemini-launches-solana-staking-from-gemini-custody"}
+    ],
+    "JUPITER_PERPS": [
+      {"label": "The key at Solscan", "url": "https://solscan.io/account/AVzP2GeRmqGphJsMxWoqjpUifPpCret7LqWhD8NWQK49"},
+      {"label": "The program Jupiter Perpetuals at Solscan", "url": "https://solscan.io/account/PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu"}
+    ],
+    "FOUNDERS_NINE": [
+      {"label": "The launch code of Solana, the group CREATOR", "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"},
+      {"label": "The Solana Foundation on the tokens of the founders, 2020", "url": "https://solana.com/news/solana-foundation-transparency-reports"}
+    ],
+    "FOUNDERS_THREE": [
+      {"label": "The launch code of Solana, the group CREATOR", "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"},
+      {"label": "The Solana Foundation on the tokens of the founders, 2020", "url": "https://solana.com/news/solana-foundation-transparency-reports"}
+    ]
+  }
 }
