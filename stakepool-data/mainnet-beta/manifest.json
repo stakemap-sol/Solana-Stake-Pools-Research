@@ -317,5 +317,10 @@
   "live_app_url": "https://data.stakemap.info/v1/mainnet-beta/app/live.json",
   "events_url": "https://data.stakemap.info/v1/mainnet-beta/events/",
   "programs_url": "https://data.stakemap.info/v1/mainnet-beta/programs/",
-  "offers_url": "https://data.stakemap.info/v1/mainnet-beta/programs/offers.json"
+  "offers_url": "https://data.stakemap.info/v1/mainnet-beta/programs/offers.json",
+  "alerts_url": "https://data.stakemap.info/v1/mainnet-beta/alerts/",
+  "yields_url": "https://data.stakemap.info/v1/mainnet-beta/yields/",
+  "digest_url": "https://data.stakemap.info/v1/mainnet-beta/digest/",
+  "wallets_url": "https://data.stakemap.info/v1/mainnet-beta/wallets/",
+  "year_url": "https://data.stakemap.info/v1/mainnet-beta/year/"
 }
