@@ -12,6 +12,8 @@ Small programs behind the [StakeMap](https://stakemap.info) data. Each one is a 
 | `pool_price.py` | Tells what the token of a stake pool was worth in SOL, now and in any past epoch |
 | `marinade_auction.py` | Holds Marinade's stake auction once more and tells what a larger bond or another bid would have brought a validator |
 
+Another node comes in with `--rpc URL` or `RPC_URL`. `find_pools.py`, `stake_history.py` and `staker_yield.py` need one that serves `getProgramAccounts`: validators stop answering it with Agave 5.0, planned for the end of January 2027, and hand it over to services such as [Cloudbreak](https://solana.com/upgrades/rpc-v2-0-and-agave-rpc-removal). Most providers keep it. `find_pools.py` takes several addresses with a space between them and asks the next one when a node does not serve a method.
+
 ## Find the pools
 
 ```

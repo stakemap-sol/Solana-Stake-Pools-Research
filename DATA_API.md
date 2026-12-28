@@ -286,7 +286,7 @@ What a staker really earned with a validator, measured epoch by epoch since epoc
 | `inflation10` ..., `mev10` ... | The two parts of it, `mev` with the shared fees. |
 | `earned10` ... | The same with the effect of stake that came or left, see below: what those who were there have earned. |
 | `epochs10` ... | How many epochs were counted. |
-| `thousand`, `place_all` | What 1,000 SOL staked at the beginning of epoch 820 are today, tips and fees included, and the place by it: for validators that were there in every epoch. Over so many epochs luck evens out. `ranked_all` says how many there are, `thousand_median` what the one in the middle has. |
+| `thousand`, `place_all` | What 1,000 SOL staked at the beginning of epoch 820 are today, tips and fees included, and the place by it: for validators that were there in every epoch. Over so many epochs luck evens out. `ranked_all` says how many there are, `thousand_median` what the median validator has. |
 | `commission_max`, `mev_commission_max`, `raises` | The highest commission (percent) and MEV commission (basis points) of the validator in all these epochs, and how many times the commission went up. |
 | `place` | By `year30`, for validators with 10,000 SOL or more, all 30 epochs and a commission below 100 percent; `ranked` says how many there are. |
 
@@ -304,7 +304,7 @@ Alpenglow counts the reward of an epoch by the stake of the epoch before, and sh
 
 ### Pool tokens
 
-`yields/pools.json` has the same for those who hold the token of a pool. The price of a token is the SOL of the pool divided by its tokens, and both stand in the pool's own account on the chain (Marinade's program keeps the price itself). It grows with every reward, after the fee of the pool.
+`yields/pools.json` has the same for those who hold the token of a pool. The price of a token is the SOL of the pool divided by its tokens, and both stand in the pool's own account on the chain (Marinade's program keeps the price itself). It grows with every reward, after the fee of the pool. `median30` and `thousand_median` at the top are the numbers of the median validator, to compare with.
 
 | Field | Meaning |
 | --- | --- |
@@ -395,7 +395,7 @@ For the week `before` is the stake in its first epoch, and `after` holds the ord
 | `vault` | For an approved validator: as much directed stake as the smallest of the hundred leaders has. |
 | `shinobi` | A commission inside the limit, where the score is good for a seat. |
 
-One entry: `program`, `name`, `group`, `epoch` (of the numbers), `lamports` (what would be added), `needs` (every change with `key`, `label`, the `value` of now, `limit`, `rule`, `unit`; an empty list means that it comes by itself), `text` (the same in sentences), and `matched` where the Foundation would add stake of its own, since it matches a part of what others give. What a validator cannot change, an exclusion list or a score, is not in the file. The amounts of two programs add up for one validator, the amounts of many validators do not: they share the same seats and the same auction.
+One entry: `program`, `name`, `group`, `epoch` (of the numbers), `lamports` (what the program would stake), `needs` (every change with `key`, `label`, the `value` of now, `limit`, `rule`, `unit`; an empty list means that it comes by itself), `text` (the same in sentences), `matched` where the Foundation would match it with stake of its own, since it matches a part of what others give, and `keeps` where a validator holds a part of it today and is about to lose it: that part would stay, only the rest is new. What a validator cannot change, an exclusion list or a score, is not in the file. The amounts of two programs add up for one validator, the amounts of many validators do not: they share the same seats and the same auction.
 
 At epoch 1125 there was something within reach for 550 validators. 84 of them needed nothing but BAM for a seat in Jito's pool, worth about 26,954 SOL. The part about Jito can be measured on the past: for the selection of epoch 1120, counted ten epochs before it, BAM was all that 96 validators were missing. Four of them connected in time, and all four got their seat, not more than one place away from the place counted for them.
 

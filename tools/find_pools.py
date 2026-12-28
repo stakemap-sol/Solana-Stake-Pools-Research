@@ -8,7 +8,8 @@ its authority key, never by its name: names change.
 
   find_pools.py --registry stakepools_list.csv --out pools.json [--min-sol 1] [--rpc URL]
 
-The RPC address may come from the environment (RPC_URL). Python standard library only.
+The RPC address may come from the environment (RPC_URL), also several with a space between them:
+the next one is asked when one does not serve a method. Python standard library only.
 """
 import argparse, base64, csv, hashlib, json, os, sys, time, urllib.error, urllib.request
 
@@ -55,26 +56,52 @@ def derive(program, *seeds):
     raise ValueError("no address")
 
 
+GONE = (-32601, -32010)                  # this node does not know the method, or does not serve it for this program
+
+
 class Rpc:
+    """Asks a node of Solana. Several addresses may stand in the url, with a space between them: the
+    next one is asked when a node does not serve a method (then for the rest of the run) or stays
+    busy (then for this one request). From Agave 5.0 on a validator serves few reads, and what the
+    public nodes will do is not announced."""
+
     def __init__(self, url, pause=1.0, sleep=time.sleep):
-        self.url, self.pause, self.sleep = url, pause, sleep
+        self.urls, self.pause, self.sleep, self.refused = url.split(), pause, sleep, set()
+
+    def ask(self, url, body):
+        """(answer, problem, does this node not serve it at all)"""
+        try:
+            q = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "StakeMap"})
+            with urllib.request.urlopen(q, timeout=120) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            if "error" not in d:
+                return d, "", False
+            return None, str(d["error"])[:160], isinstance(d["error"], dict) and d["error"].get("code") in GONE
+        except urllib.error.HTTPError as e:
+            return None, "HTTP %d" % e.code, e.code in (403, 404, 405, 410, 501) and len(self.urls) > 1
+        except (OSError, ValueError) as e:
+            return None, type(e).__name__, False     # the address may hold a key: never print the message
 
     def __call__(self, method, params):
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+        what = "%s %s" % (method, params[0]) if method == "getProgramAccounts" else method
         problem = ""
-        for wait in (self.pause, 12, 25, 40, 60):
+        for turn, wait in enumerate((self.pause, 12, 25, 40, 60)):
             self.sleep(wait)
-            try:
-                q = urllib.request.Request(self.url, body, {"Content-Type": "application/json", "User-Agent": "StakeMap"})
-                with urllib.request.urlopen(q, timeout=120) as r:
-                    d = json.loads(r.read().decode("utf-8"))
-                if "error" not in d:
-                    return d["result"]
-                problem = str(d["error"])[:160]
-            except urllib.error.HTTPError as e:
-                problem = "HTTP %d" % e.code
-            except (OSError, ValueError) as e:
-                problem = type(e).__name__     # the address may hold a key: never print the message
+            for n, url in enumerate(self.urls, 1):
+                if (n, what) in self.refused:
+                    continue
+                answer, problem, gone = self.ask(url, body)
+                if answer:
+                    return answer["result"]
+                if gone:
+                    self.refused.add((n, what))
+                    if len(self.urls) > n:
+                        print("node %d does not serve %s (%s), the next one is asked" % (n, method, problem))
+                elif turn == 0:
+                    break                # busy: the same node once more before the next one is asked
+            if all((n, what) in self.refused for n in range(1, len(self.urls) + 1)):
+                break
         raise SystemExit("STOP: %s does not answer: %s" % (method, problem))
 
 
