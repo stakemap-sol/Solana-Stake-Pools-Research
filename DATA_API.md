@@ -192,7 +192,7 @@ For every validator with stake and for every staker with a page on StakeMap ther
 
 ## Why stake is given
 
-Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, JPool (`jpool`), read from its public API, The Vault (`vault`), read from the public folder of its stake bot, the Shinobi Frontier Pool (`shinobi`), read from the data behind its own page, BlazeStake (`blaze`), read from the page of its Verified Validators program and its public API, and JagPool (`jag`), read from the page of its pool.
+Some programs show why a validator gets their stake. `programs/index.json` lists the programs covered: the Solana Foundation Delegation Program (`sfdp`), read from the public API of the Foundation, the pool of Jito (`jito`), read from its accounts on the chain and its public API, Marinade (`marinade`), read from the open repository of its stake auction, JPool (`jpool`), read from its public API, The Vault (`vault`), read from the public folder of its stake bot, the Shinobi Frontier Pool (`shinobi`), read from the data behind its own page, BlazeStake (`blaze`), read from the page of its Verified Validators program and its public API, and JagPool (`jag`), read from the page of its pool.
 
 | Path | Contents |
 | --- | --- |
@@ -241,6 +241,26 @@ The pool of Jito selects its validators every ten epochs, ranks those that pass 
 | `ahead` | Newest epoch only: `epoch` of the next selection, `place` in it if nothing changes, `seats`, `ok` when the place is inside them, `share` (what one seat is worth then, in lamports), `made_after_epoch` (the newest epoch the forecast is made from). `issues` when the validator does not pass, with `value`, `limit` and `epoch`; for the rule about BAM `value` is the number of epochs it comes to until the selection. `later` holds its place in each of the three selections after that as `[epoch, place]`, when everybody stays as they are now; `null` where it still does not pass. |
 
 `rules` and `ahead` in `latest.json` hold the settings of the pool as they stand on the chain, the epoch of the next selection, its seats and what the last seat takes, and in `ahead.later` the same for the three selections after it. Reasons and forecast are made from the accounts the program of the pool reads itself (Jito's ValidatorHistory: both commissions, the connection to BAM and the rewards of every epoch), with the rules of its published code. `rebuilt` is the proof: the last selection made once more from these accounts, the number of its `scores` and how many of them came out `equal`. For the selection of epoch 1120 all 624 did. `ahead` stays a forecast, because validators change their settings: made ten epochs before the selection of epoch 1120, it put 297 of 307 validators on the right side of the last seat.
+
+Marinade gives its stake in an auction that is held in every epoch, before the stake moves, and publishes each one with all of its inputs. The records go back to epoch 820. Every amount of an offer is SOL per 1,000 SOL of stake and epoch:
+
+| Field | Meaning |
+| --- | --- |
+| `price`, `eligible` | Of the whole file: the offer of the last validator that still got stake, and how many could take part. |
+| `rewards`, `bond_for_thousand` | Of the whole file: the inflation, MEV and block rewards of the network, and how many SOL of bond 1,000 SOL of new stake need. |
+| `label` | `Won stake`, `Outbid`, `Bond too small`, `No room` (its hosting company or its country holds as much stake as the auction allows, then no bond helps), `Not admitted` (a rule of the auction, see `issues`), `No bond`. |
+| `offer`, `bid` | What the validator leaves to its stakers: inflation and MEV after its commissions, what it shares of its blocks, and its bid. |
+| `pays` | What a winner pays from its bond: only what its other rewards lack to reach the price. |
+| `place`, `of` | The place of the offer among all who could take part. |
+| `bond`, `wants` | Its bond in SOL and the most stake it asks for, in lamports. |
+| `limit` | What kept a winner from more: `bond` (its bond covers no more), `wish`, `share` (one validator gets at most a fixed part of the pool), `price` (it was the last one). |
+| `needs` | Newest auction only, for a validator without stake: the smallest `bond` and `bid` that would have been enough, the `stake` it would have won with them and the `cost` in SOL per epoch. |
+| `ladder` | Newest auction only: what a bond of 7, 10, 20, 50 and 100 SOL would have carried, as `[[bond, stake, cost], ...]`, for an offer that nobody beats and without a wish. A winner pays the price of the auction and not its own bid, so a higher bid costs no more. |
+| `queue` | Newest auction only, for a validator that is to get or to lose stake: how much SOL is `before` it in the order in which the pool moves stake, and in about how many `epochs` half of its own has moved at the usual pace. |
+| `pace` | Of the whole file, newest auction only: what the pool takes back from validators in one epoch, the middle one of the last thirty. |
+| `rebuilt` | Of the whole file: the auction held once more from its published inputs, by the published rules, and for how many of the `validators` the same stake came out (`equal`). Since epoch 1003 it has been all of them, in every auction. |
+
+`target` is what a validator won, `actual` the stake of Marinade with it when the auction was held. The pool goes from one to the other step by step, in its own order, and that can take many epochs: from epoch 1060 to 1125 seventy percent of the SOL that left came from the first fifth of this queue. The newest file names every validator of the network, an older one those that had a bond or stake of the pool. The stake of Marinade Select is not part of the auction.
 
 JPool gives slots, and its records cover every validator of the network, because `issues` also says what the ones without a slot are missing: a bond of at least 1 SOL, a published name and picture, a place inside the slots. `label` is the slot; `rank`, `of` and `rank_in` are the place, the number of slots and the kind of slot (Community Good, Direct Stake or Performance). The parts are `community_good`, `performance`, `matching` (direct stake matching) and `direct` (direct stake), and they add up to the target of the whole pool. The places are counted anew in every epoch, but a slot stays with its holder, and a free one goes to one of the best places: from epoch 1066 to 1125 the Performance slots changed hands in 21 of 60 epochs. `waits` tells a validator without a slot where it stands: `in` (the kind of slot), `place`, `seats`. The records go back to epoch 1015.
 
@@ -311,7 +331,7 @@ Every validator with stake has a feed. Put its address into Slack (`/feed subscr
 | Field | Meaning |
 | --- | --- |
 | `id` | Stays the same for the life of an alert. |
-| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, or a rule that is announced would not be met), `seat` (a seat in the pool of Jito, by the numbers of now), `begin` (the first entry of a feed). |
+| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, or a rule that is announced would not be met), `seat` (a seat in the pool of Jito, by the numbers of now), `auction` (the newest auction of Marinade gave the validator more or less than it has, and the stake follows step by step), `begin` (the first entry of a feed). |
 | `level` | `good`, `bad`, `warning`, `info`. |
 | `open` | `true` while it is on its way or still a risk. A warning that is over is closed under the same `id` and says so. |
 | `title`, `text` | Ready to show. |
@@ -336,6 +356,7 @@ What moved in the stake of Solana, told after every epoch. A story tells what wa
 | `groups` | The twelve groups of the registry that changed most: `before` = active in the epoch, `after` = with everything that was ordered in it, `change`, in lamports. `OTHER` is stake whose owner has no public name. |
 | `moves` | The 15 largest arrivals and the 15 largest departures: validator, group, `change`, `type` as in [Events](#events), and `why` when the program says it. |
 | `reasons` | The same reasons added up: how many validators, how much stake, `came` or `gone`. |
+| `auction` | Marinade's stake auction of the epoch: how many of the `eligible` validators won (`winners`), the `price`, the stake it was about (`pool`) and how much of it still has `to_move` from other validators to the winners. |
 | `announced` | Rules of the Foundation's program that begin on a coming day, and how many validators would not meet them by the numbers of this epoch, as in [Rules that are announced](#rules-that-are-announced). |
 
 For the week `before` is the stake in its first epoch, and `after` holds the orders of its last one. Names of validators come from the chain and are written by the validators themselves.
@@ -353,7 +374,7 @@ For the week `before` is the stake in its first epoch, and `after` holds the ord
 | `rate` | `rate` SOL for every SOL of `input`, at most `cap`. `basis` is the sum of the inputs that share the total, and `null` when a rule fixes the rate. |
 | `equal` | `each` for everybody inside. `entry` is the smallest `input` that is inside. |
 | `steps` | A multiple of `each`, up to `high`. |
-| `range` | From `low` to `high`. |
+| `range` | From `low` to `high`. For the auction of Marinade with its `price`, the `bids` that reached it with 0% and with 5% commission, and the `bond`: the smallest one, and SOL of it per 1,000 SOL of new stake. |
 
 `how` says the same in one or two sentences with the numbers of the epoch. At epoch 1125, for example, every SOL of direct stake in JPool brought 1.9 SOL more from the pool, and the 100 validators with the most directed stake at The Vault got 4,315 SOL each, the smallest of them with 116 SOL directed to it. Amounts are in lamports.
 
