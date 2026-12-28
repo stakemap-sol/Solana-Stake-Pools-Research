@@ -199,9 +199,10 @@ Some programs show why a validator gets their stake. `programs/index.json` lists
 | `programs/<key>/<epoch>.json`, `programs/<key>/latest.json` | Every validator of the program in one epoch, `rules` (the limits of that epoch), `parts_total` (the target of the whole program by reason). |
 | `programs/<key>/parts.json` | The same `parts_total` for all epochs side by side, in columns: `epochs`, `validators` (how many were in the program), `target`, `actual`, and for every part its `lamports` and `validators`, one number per epoch, 0 where the part did not exist. One small file shows how a pool changed what it gives stake for. |
 | `programs/offers.json` | What every program gives, for what, and what it asks for. See [How a validator gets stake](#how-a-validator-gets-stake). |
+| `programs/reach.json` | What a program would give a validator for one change or two, and which change that is. See [Stake within reach](#stake-within-reach). |
 | `programs/<key>/versions.json` | The client versions the program asks for, from the current epoch as far ahead as it has announced: `epoch`, `agave_min`, `firedancer_min` and, where set, the highest ones allowed. Read several times per day, so a validator can see a new minimum days before it counts. `testnet` holds the same for testnet, whose epochs have numbers and times of their own. |
 | `programs/sfdp/testnet.json` | The testnet node of every member of the Foundation's program: whose stake on mainnet is about to leave because of it, and when it can come back. New every hour. See [The testnet node](#the-testnet-node). |
-| `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. `why` holds the reasons of its moves by registry group, newest first, as `[epoch, until, type, reason]`. `testnet` is the record of the validator in `programs/sfdp/testnet.json`, for members of the Foundation's program. No file means that no program covered here has ever looked at the validator. |
+| `programs/by-validator/<vote_pubkey>.json` | The same turned around: for every program the last 60 epochs and `timeline`, the verdict of all epochs since the validator joined as `[from, to, word]`. `why` holds the reasons of its moves by registry group, newest first, as `[epoch, until, type, reason]`. `reach` is what is [within its reach](#stake-within-reach). `testnet` is the record of the validator in `programs/sfdp/testnet.json`, for members of the Foundation's program. No file means that no program covered here has ever looked at the validator. |
 
 One record: `state` (`in`, `out`, `applied`, `never`), `label` (the program's own word), `target` (what the program means to give), `actual` (what it counts today), `parts` (the target by reason, for SFDP matching and residual), `issues` (what the program objects to). The newest epoch also has `checks`: every rule with the value of the validator, the limit and `ok`. For every program but `jito`, `target` and `parts` are the numbers of the program, not facts of the chain. The words in `issues` are ours; what a pool writes about a validator in free text stays on its own page. The bot of The Vault moves only a part of the pool per epoch, so a target can stand for many epochs before the stake follows; its parts are `directed` (directed stake), `leaders` (direct stake leaders), `performance` (elite performance) and `gauges`. `approved` says whether the validator is on its list of approved validators, which opens the parts for the leaders and for elite performance.
 
@@ -379,6 +380,23 @@ For the week `before` is the stake in its first epoch, and `after` holds the ord
 `how` says the same in one or two sentences with the numbers of the epoch. At epoch 1125, for example, every SOL of direct stake in JPool brought 1.9 SOL more from the pool, and the 100 validators with the most directed stake at The Vault got 4,315 SOL each, the smallest of them with 116 SOL directed to it. Amounts are in lamports.
 
 `programs/<key>/parts.json` tells the other half of it, how the shares of a program changed. At The Vault, for example, elite performance went from 48 validators in epoch 1109 to 7 in epoch 1110, when the pool began to give it only to validators that build their own blocks, and the same 540,000 SOL are now shared by 6.
+
+### Stake within reach
+
+`programs/reach.json` answers the question that comes next: what could a validator do to get more stake, and how much would it be. Every program is asked on its own, with its own rules, the numbers of its last plan, auction or selection, and everybody else as they are. The same entries stand as `reach` in `programs/by-validator/<vote_pubkey>.json`, the largest amount first.
+
+| Program | What is looked for |
+| --- | --- |
+| `jito` | The smallest change that is enough for a seat, in this order: nothing at all, BAM, a lower MEV commission, a lower inflation commission. `from_epoch` is the first selection where it is enough, `place` the place it would have there. |
+| `marinade` | The bond and the bid that would have been enough in the last auction, the stake they would have won and their `cost` in SOL per epoch. |
+| `sfdp` | For a member of the program: its client version, its testnet node, its hosting company, its blocks, its commission. The amount follows from the formula of the program and the stake of others. |
+| `jpool` | The bond that covers everything the pool would stake with the validator, since the pool plans no more than the bond covers. |
+| `vault` | For an approved validator: as much directed stake as the smallest of the hundred leaders has. |
+| `shinobi` | A commission inside the limit, where the score is good for a seat. |
+
+One entry: `program`, `name`, `group`, `epoch` (of the numbers), `lamports` (what would be added), `needs` (every change with `key`, `label`, the `value` of now, `limit`, `rule`, `unit`; an empty list means that it comes by itself), `text` (the same in sentences), and `matched` where the Foundation would add stake of its own, since it matches a part of what others give. What a validator cannot change, an exclusion list or a score, is not in the file. The amounts of two programs add up for one validator, the amounts of many validators do not: they share the same seats and the same auction.
+
+At epoch 1125 there was something within reach for 550 validators. 84 of them needed nothing but BAM for a seat in Jito's pool, worth about 26,954 SOL. The part about Jito can be measured on the past: for the selection of epoch 1120, counted ten epochs before it, BAM was all that 96 validators were missing. Four of them connected in time, and all four got their seat, not more than one place away from the place counted for them.
 
 ## Data quality guarantees
 
