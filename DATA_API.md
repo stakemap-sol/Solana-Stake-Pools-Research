@@ -332,7 +332,7 @@ Every validator with stake has a feed. Put its address into Slack (`/feed subscr
 | Field | Meaning |
 | --- | --- |
 | `id` | Stays the same for the life of an alert. |
-| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, or a rule that is announced would not be met), `seat` (a seat in the pool of Jito, by the numbers of now), `auction` (the newest auction of Marinade gave the validator more or less than it has, and the stake follows step by step), `terms` (the validator takes another commission or MEV commission than before, for those who stake with it), `begin` (the first entry of a feed). |
+| `kind` | `move` (stake of a pool, program or known holder comes or goes), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, or a rule that is announced would not be met), `seat` (a seat in the pool of Jito, by the numbers of now, and what would be enough to keep it or to get it back), `auction` (the newest auction of Marinade gave the validator more or less than it has, and the stake follows step by step), `terms` (the validator takes another commission or MEV commission than before, for those who stake with it), `begin` (the first entry of a feed). |
 | `level` | `good`, `bad`, `warning`, `info`. |
 | `open` | `true` while it is on its way or still a risk. A warning that is over is closed under the same `id` and says so. |
 | `title`, `text` | Ready to show. |
@@ -359,6 +359,7 @@ What moved in the stake of Solana, told after every epoch. A story tells what wa
 | `reasons` | The same reasons added up: how many validators, how much stake, `came` or `gone`. |
 | `auction` | Marinade's stake auction of the epoch: how many of the `eligible` validators won (`winners`), the `price`, the stake it was about (`pool`) and how much of it still has `to_move` from other validators to the winners. |
 | `announced` | Rules of the Foundation's program that begin on a coming day, and how many validators would not meet them by the numbers of this epoch, as in [Rules that are announced](#rules-that-are-announced). |
+| `selection` | In the five epochs before a selection of Jito's pool: its `epoch`, the `seats`, what one is worth (`share`), how many validators are `seated`, and by the numbers of this epoch how many of them `lose` their seat and how many new ones `get` one. Otherwise `null`. |
 
 For the week `before` is the stake in its first epoch, and `after` holds the orders of its last one. Names of validators come from the chain and are written by the validators themselves.
 
