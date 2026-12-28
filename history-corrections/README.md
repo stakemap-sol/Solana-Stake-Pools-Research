@@ -9,21 +9,22 @@ A registry row that was added late has stood inside another row, or in `OTHER`, 
 | `SF_INCENTIVE_3.json` | Solana Foundation Incentive Stake, the stake behind the development of Firedancer | 820-1125 | `FOUNDATION` |
 | `FIREDANCER_2.json` | Firedancer Delegation Program, the wallet of October 2026 | 1057-1125 | `OTHER` |
 | `JAPAN_SOL.json` | japanSOL, from the first epoch of the pool | 1021-1125 | `OTHER` |
-| `COINBASE.json` | Coinbase, its six validators without a name | 820-1125 | `OTHER` |
+| `COINBASE.json` | Coinbase, its six validators without a name | 820-1126 | `OTHER` |
 | `KRAKEN_SELF.json` | Kraken, the stake of its first validator under the key of the validator itself | 820-845 | `SELF_STAKE` |
-| `KRAKEN.json` | Kraken, its first validator | 846-1125 | `OTHER` |
-| `KRAKEN_2.json` | Kraken, its second validator, all keys together | 820-1125 | `OTHER` |
-| `UPBIT.json` | Upbit, its validator Upbit Staking | 820-1125 | `OTHER` |
-| `OKX.json` | OKX, its validator OKX Earn and one without a name, both keys together | 820-1125 | `OTHER` |
-| `BINANCE_STAKING.json` | Binance, its validators binance staking and AP Node, without BNSOL | 820-1125 | `OTHER` |
-| `ROBINHOOD.json` | Robinhood, with the validator of Figment | 820-1125 | `OTHER` |
-| `BITHUMB.json` | Bithumb, its own validator, both keys together | 970-1125 | `OTHER` |
-| `COINSPOT.json` | CoinSpot, with the validators of Helius and Lion3d, before June 2026 also with others | 820-1125 | `OTHER` |
-| `GEMINI.json` | Gemini, its own validator, both keys together | 886-1125 | `OTHER` |
-| `JUPITER_PERPS.json` | Jupiter Perps, the SOL of the JLP pool with the validator of Jupiter | 848-1125 | `OTHER` |
-| `LARGEST_STAKER.json` | The largest staker, 17 private validators, all nine keys together | 820-1125 | `OTHER` |
+| `KRAKEN.json` | Kraken, its first validator | 846-1126 | `OTHER` |
+| `KRAKEN_2.json` | Kraken, its second validator, all keys together | 820-1126 | `OTHER` |
+| `UPBIT.json` | Upbit, its validator Upbit Staking | 820-1126 | `OTHER` |
+| `OKX.json` | OKX, its validator OKX Earn and one without a name, both keys together | 820-1126 | `OTHER` |
+| `BINANCE_STAKING.json` | Binance, its validators binance staking and AP Node, without BNSOL | 820-1126 | `OTHER` |
+| `ROBINHOOD.json` | Robinhood, with the validator of Figment | 820-1126 | `OTHER` |
+| `BITHUMB.json` | Bithumb, its own validator, both keys together | 970-1126 | `OTHER` |
+| `COINSPOT.json` | CoinSpot, with the validators of Helius and Lion3d, before June 2026 also with others | 820-1126 | `OTHER` |
+| `GEMINI.json` | Gemini, its own validator, both keys together | 886-1126 | `OTHER` |
+| `JUPITER_PERPS.json` | Jupiter Perps, the SOL of the JLP pool with the validator of Jupiter | 848-1126 | `OTHER` |
+| `FOUNDERS_1.json` | Solana founders (genesis), nine stake positions on 17 validators, all nine keys together | 820-1126 | `OTHER` |
+| `FOUNDERS_10.json` | Solana founders (genesis), three more positions on five validators, all eight keys together | 820-1126 | `OTHER` |
 | `GALAXY_LOCKED_1.json` | The large locked stakes, all 32 keys of the group together | 820-831 | `OTHER` |
-| `LOCKED_2026_1.json` to `LOCKED_2026_6.json` | Six more accounts with a running lockup, one per row | from their first epoch, 857 to 1043, to 1125 | `OTHER` |
+| `LOCKED_2026_1.json` to `LOCKED_2026_6.json` | Six more accounts with a running lockup, one per row | from their first epoch, 857 to 1043, to 1126 | `OTHER` |
 | `MAR_SELECT.json` | Marinade Select, its 26 validators | 820-887 | `OTHER` |
 | 35 files, one per row | Stake pools that began before the registry knew them, see the list below | from epoch 820 or the first epoch of the pool to the last one before its row | `OTHER` |
 
@@ -61,4 +62,4 @@ Stake accounts earn a reward in every epoch and the chain keeps those rewards, s
 - `GALAXY_LOCKED_1.json`: the amounts start from the snapshot of epoch 832 and go back by the reward of every epoch. Every order of the 32 keys between July and August 2025 was read from the chain: around 7 and 11 August 2025 the lockups of 19 accounts ended and their stake left, two of them went on to another validator, and one new account of 500,000 SOL had come in epoch 824. What stays in `OTHER` on the 11 validators changes only by the stake that the snapshots show on its way in or out, in most epochs to 0.5 SOL.
 - `LOCKED_2026_*.json`: one account each. The snapshots show the epoch in which it came. Five of them stand with a validator that keeps all rewards, so their amounts have never changed. The sixth is followed back by the reward of every epoch and comes to exactly the 160,000 SOL with which it began.
 - `MAR_SELECT.json`: Marinade Select gives each of its 26 validators the same stake, in epoch 888 equal to 0.02 percent, and a deposit reaches all 26 in the same epoch. So its past is what the stake without a name on these 26 validators has in common, followed back by the step that most of them share. Where almost nothing else stands on a validator, what is left stays the same to 50 SOL for dozens of epochs, so the amounts are right to about 0.2 percent. The number of accounts is an estimate.
-- `LARGEST_STAKER.json`: its 229 accounts earn no rewards, because its validators keep all of them, and nobody has touched them, so every epoch has the amounts of today. The final snapshot of every epoch since 820 holds the same on all 17 validators.
+- `FOUNDERS_1.json`, `FOUNDERS_10.json`: these 229 and 12 accounts earn no rewards, because their validators keep all of them, so every epoch has the amounts of today, and the final snapshot of every epoch since 820 holds them on all 22 validators. The only move in that time: two accounts, 1.45M SOL, went from one validator to another in epochs 867 and 868. The addresses come from the launch code of Solana (`genesis/src/genesis_accounts.rs`, v1.0.6, group `CREATOR`): SHA-256 of the staker key, a number from 0 to 24 and the stake program. 236 of the 241 accounts stand there with 99.5 percent of the stake; four were split off from such accounts in November 2025, one of 1 SOL was made later.

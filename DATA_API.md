@@ -155,7 +155,7 @@ A staker is a pool, a program or a large holder: one registry group. `stakers/in
 
 Some owners hold more than one row of the registry. `entities.json` in this repository names them (`key`, `name`, `image`, `url`, `description`) with their `groups`, each with a short `label`; `app/live.json` carries the same list as `entities`. `proofs` in both files says how the owner of a group is known: one to three links per group, each with a `label` and a `url`. The stake of an owner is the sum of its rows, but a validator can have stake from two of them, so `entities` in the history as columns holds the number of different `validators` for every owner and every epoch, with the `groups` it was counted for.
 
-A row whose owner is known from the chain and from block explorers says so in its `description` ("How we know: ..."), and `proofs` in `entities.json` leads to the public pages where it can be checked: registry group -> list of `label` and `url`. The largest staker of Solana, 40 million SOL in one hand, has no public name and stands apart as `LARGEST_STAKER`, one of the two parts of the owner `OTHER_STAKES`.
+A row whose owner is known from the chain and from block explorers says so in its `description` ("How we know: ..."), and `proofs` in `entities.json` leads to the public pages where it can be checked: registry group -> list of `label` and `url`. For the owner `SOLANA_FOUNDERS`, the stake that the genesis of Solana gave to its founders, the proof is the launch code itself: it names 15 stake positions, and the address of every account follows from it. Nine of them stand as `FOUNDERS_NINE`, three more as `FOUNDERS_THREE`, the other three no longer lie there.
 
 ## Events
 

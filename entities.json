@@ -39,15 +39,15 @@
       ]
     },
     {
-      "key": "OTHER_STAKES",
-      "name": "Other Stakes",
-      "image": "",
+      "key": "SOLANA_FOUNDERS",
+      "name": "Solana founders (genesis)",
+      "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/solana_founders.png",
       "url": "",
-      "category": "OTHER",
-      "description": "Stake whose owner is not known in public. The largest staker of Solana holds a tenth of all stake in one hand, so it stands apart",
+      "category": "OWN_STAKES",
+      "description": "Twelve of the fifteen stake positions that the genesis of Solana gave to its founders, 48.8 million SOL. How we know: the stake lies at addresses that Solana's own launch code computes for that group, with the lock of that group, half until 7 January 2021 and the rest monthly until January 2023. The code gives no names of people",
       "groups": [
-        {"group": "LARGEST_STAKER", "label": "The largest staker"},
-        {"group": "OTHER", "label": "Everyone else"}
+        {"group": "FOUNDERS_NINE", "label": "Nine positions"},
+        {"group": "FOUNDERS_THREE", "label": "Three more positions"}
       ]
     }
   ],
@@ -91,6 +91,14 @@
     "JUPITER_PERPS": [
       {"label": "The key at Solscan", "url": "https://solscan.io/account/AVzP2GeRmqGphJsMxWoqjpUifPpCret7LqWhD8NWQK49"},
       {"label": "The program Jupiter Perpetuals at Solscan", "url": "https://solscan.io/account/PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu"}
+    ],
+    "FOUNDERS_NINE": [
+      {"label": "The launch code of Solana, the group CREATOR", "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"},
+      {"label": "The Solana Foundation on the tokens of the founders, 2020", "url": "https://solana.com/news/solana-foundation-transparency-reports"}
+    ],
+    "FOUNDERS_THREE": [
+      {"label": "The launch code of Solana, the group CREATOR", "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"},
+      {"label": "The Solana Foundation on the tokens of the founders, 2020", "url": "https://solana.com/news/solana-foundation-transparency-reports"}
     ]
   }
 }
