@@ -322,5 +322,7 @@
   "yields_url": "https://data.stakemap.info/v1/mainnet-beta/yields/",
   "digest_url": "https://data.stakemap.info/v1/mainnet-beta/digest/",
   "wallets_url": "https://data.stakemap.info/v1/mainnet-beta/wallets/",
-  "year_url": "https://data.stakemap.info/v1/mainnet-beta/year/"
+  "year_url": "https://data.stakemap.info/v1/mainnet-beta/year/",
+  "imgs_url": "https://data.stakemap.info/v1/imgs/",
+  "cards_url": "https://data.stakemap.info/v1/mainnet-beta/cards/"
 }
