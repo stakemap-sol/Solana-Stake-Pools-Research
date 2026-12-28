@@ -36,7 +36,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | --- | --- | --- | --- |
 | `v1/mainnet-beta/live.json` | continuously during the epoch, after every published run | `max-age=60` | The latest full snapshot (same schema as archived snapshots). |
 | `v1/mainnet-beta/status.json` | after every pipeline run attempt | `max-age=30` | Pipeline health. Drive your own staleness checks from it. |
-| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry), `cards_url` (pictures for links), `alerts_url` (a feed of alerts per validator), `yields_url` (what a staker really earned) and `digest_url` (the story of every epoch). |
+| `v1/mainnet-beta/manifest.json` | after every archived snapshot | `max-age=60` | Index: latest snapshot URL, live/status URLs, one snapshot URL per past epoch, and the addresses of the files below: `live_app_url`, `history_app_url`, `events_url` and `programs_url` (these two are folders), `offers_url` (what every program gives, for what), and the folders `imgs_url` (logos of the registry), `cards_url` (pictures for links), `alerts_url` (a feed of alerts per validator), `yields_url` (what a staker really earned), `digest_url` (the story of every epoch), `year_url` (the year 2026 of every validator) and `wallets_url` (where a wallet stakes). |
 | `v1/mainnet-beta/aggregated-history.json` | once per epoch | `max-age=300` | Compact epoch-by-epoch history used by the StakeMap charts. |
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
@@ -52,6 +52,8 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/mainnet-beta/logos/index.json`, `v1/mainnet-beta/logos/<vote_pubkey>.webp` | when a logo changes | `max-age=300`, `max-age=86400` | The logos of the validators from one place, square, 128 pixels. See [Logos](#logos). |
 | `v1/imgs/index.json`, `v1/imgs/<name>`, `v1/imgs/192/<stem>.webp` | when a logo changes | `max-age=300`, `max-age=2592000` | The logos of the registry, as they lie in `imgs/` of this repository and small. See [Logos](#logos). |
 | `v1/mainnet-beta/yields/latest.json`, `v1/mainnet-beta/yields/network.json`, `v1/mainnet-beta/yields/by-validator/<vote_pubkey>.json`, `v1/mainnet-beta/yields/pools.json` | once per epoch | `max-age=300` | What a staker really earned with every validator, epoch by epoch since July 2025, and the rate of a year. See [Yields](#yields). |
+| `v1/mainnet-beta/year/2026.json`, `v1/mainnet-beta/year/2026/<vote_pubkey>.json`, `v1/mainnet-beta/cards/2026/<vote_pubkey>.jpg`, `v1/mainnet-beta/cards/2026/<GROUP>.jpg` | once per epoch until the year is over | `max-age=3600` | The year 2026 of the network, of every validator and of every pool with a token: what stakers and holders earned, who came, and a picture of it. See [The year](#the-year). |
+| `v1/mainnet-beta/wallets/<abc>.json`, `v1/mainnet-beta/wallets/votes-<epoch>.json`, `v1/mainnet-beta/wallets/validators.json`, `v1/mainnet-beta/wallets/index.json` | once per epoch | `max-age=3600` | With whom a wallet stakes, found by the hash of its address, and how many wallets stake with every validator. See [Wallets](#wallets). |
 | `v1/mainnet-beta/alerts/<vote_pubkey>.xml`, `v1/mainnet-beta/alerts/<vote_pubkey>.json`, `v1/mainnet-beta/alerts/index.json` | every hour, a file when its alerts change | `max-age=300` | Stake alerts of a validator: what comes, what is about to leave and what puts stake at risk, as an Atom feed and as JSON. See [Alerts](#alerts). |
 | `v1/mainnet-beta/digest/latest.json`, `v1/mainnet-beta/digest/<epoch>.json`, `v1/mainnet-beta/digest/week.json`, `v1/mainnet-beta/digest/epochs.xml` | once per epoch | `max-age=300` | The story of every epoch and of the last seven days, in numbers and in plain sentences. See [Epoch by epoch](#epoch-by-epoch). |
 | `v1/mainnet-beta/cards/index.json`, `v1/mainnet-beta/cards/validators/<vote_pubkey>.jpg`, `v1/mainnet-beta/cards/stakers/<slug>.jpg` | once per epoch | `max-age=300`, `max-age=3600` | A picture for a link, 1200 x 630: the validator or the staker with its stake over time. See [Pictures for links](#pictures-for-links). |
@@ -320,6 +322,60 @@ Alpenglow counts the reward of an epoch by the stake of the epoch before, and sh
 | `prices` | `[[epoch, price], ...]`, every epoch since 1125 and single epochs before, from 820 on. |
 
 The prices before that come from deposits and withdrawals of those epochs, SOL against tokens. [`pool-prices/past.csv`](pool-prices/past.csv) names the transaction of every single one. Between two known epochs a price is taken to have grown evenly. On an exchange a token can cost more or less than the pool gives for it.
+
+## The year
+
+`year/2026.json` is the year of the whole network, `year/2026/<vote_pubkey>.json` the year of one validator. It is a chain of whole epochs: it opens with the end of the epoch in which 1 January 2026 began (903) and closes with the end of the epoch that runs at the next New Year (1130). Until that one is over `whole` is false, and the numbers go on with every epoch whose rewards are known.
+
+| Field | Meaning |
+| --- | --- |
+| `earned`, `earned_mev` | SOL that the stakers of the validator earned in the year after its commission, and the MEV and shared fees in it. Measured as in [Yields](#yields). |
+| `thousand`, `place`, `of`, `median_thousand` | What 1,000 SOL of 1 January are now; the place by it among the validators that were there in every epoch with 1,000 SOL or more on average; the median of them. |
+| `stake_first`, `stake`, `stake_high`, `stake_average` | Active stake in lamports: when the year opened, now, the most (`[epoch, lamports]`), on average. |
+| `givers`, `joined` | The pools, programs and known holders that stake 100 SOL or more with it now, the largest first, and those of them that came in the year: `[[group, epoch], ...]`. The programs of one owner count as one. |
+| `commission_max`, `mev_commission_max` | The highest commission of the year in percent, the highest MEV commission in hundredths of a percent. |
+| `with_stake`, `measured`, `epochs`, `began` | Epochs with stake, epochs whose rewards are known, epochs of the year so far, and the first epoch of a validator that is new in the year (else `false`). |
+| `signs` | What the year was special for: `best` (place 1 to 3), `zero` (0% and 0% MEV commission in every epoch), `tenth` (among the best ten percent for stakers), `double` (twice the stake or more), `magnet` (three or more new pools and programs), `new`, `every` (rewards in every epoch). |
+
+`year/2026.json` adds it up: `earned` is what reached the stakers, `kept` what stayed with the validators as their commission on inflation, both together what stake brought in the year. `kept_full` is the part of `kept` with the `full_commission` validators that take 100%, mostly large holders and exchanges that stake their own SOL. Then `validators`, `active_validators`, how many have each of the `signs`, what every group of the registry staked when the year opened and now (`stakers`, columns in `stakers_fields`), and a line for every validator (`rows`, columns in `fields`).
+
+`pools` has a line for every pool with a token, columns in `pools_fields`:
+
+| Field | Meaning |
+| --- | --- |
+| `earned` | SOL that the holders of the token earned in the year: how the price grew in every epoch, times the stake. `null` when the known prices do not cover the year, or when most of the stake under this name has no token (Marinade's native stake). |
+| `thousand`, `place` | What 1,000 SOL of 1 January in this token are now, by the price in the account of the pool; the place by it among the `pools_ranked` pools with 10,000 SOL or more on 1 January and on average. `null` for a pool that is younger, and when the price made a step that is no reward of staking. |
+| `stake_first`, `stake`, `validators_first`, `validators` | Stake in lamports and the validators it funds with 100 SOL or more, when the year opened and now. |
+| `joined`, `ever` | Validators that it funds now and did not when the year opened; all that it funded at any time in the year. |
+| `began`, `signs` | The first epoch of a pool that is new in the year (else `false`); `best`, `tenth`, `double` and `new` as above, `wide` for a pool that funds 100 validators or more. |
+
+`cards/2026/<vote_pubkey>.jpg` is the year of a validator as a picture, 1200 x 630: its stake from January to December with a flag where a pool came. `cards/2026/<GROUP>.jpg` is the year of a pool, `cards/2026/network.jpg` that of all of Solana, and `cards/2026/index.json` names all that are there. They are free to use under the license of the data.
+
+## Wallets
+
+`wallets/` answers two questions: with which validators does this wallet stake, and how many wallets stake with this validator? Once per epoch it is made of all stake accounts of the network. A wallet is whoever can take the stake back (the withdraw authority): a person, a company, or the key of a pool or a program, which counts as one.
+
+**No file holds the address of a wallet.** A wallet is found by the SHA-256 of its address, written as hex: the first three characters name the file, the next sixteen are the key in it. The address can stay where it was typed. Whoever serves the file learns three characters of a hash, and about a hundred wallets share them.
+
+```js
+const text = new TextEncoder().encode(address);
+const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', text))].map((b) => b.toString(16).padStart(2, '0')).join('');
+const base = 'https://data.stakemap.info/v1/mainnet-beta/wallets/';
+const file = await (await fetch(`${base}${hash.slice(0, 3)}.json`)).json();
+const { votes } = await (await fetch(base + file.votes_file)).json();
+const stakes = (file.wallets[hash.slice(3, 19)] ?? []).map(([i, active, coming = 0, leaving = 0, locked = 0]) => ({ vote: votes[i], active, coming, leaving, locked }));
+```
+
+| Field | Meaning |
+| --- | --- |
+| `wallets` | Key of a wallet -> its rows, the largest first: the place of the validator in `votes`, then lamports: active, coming with the next epoch, leaving with the next epoch (still counted in active), locked until a date. Zeros at the end of a row are left out. |
+| `idle` | Key of a wallet -> `[lamports, accounts]`: SOL in its stake accounts that is with no validator and earns nothing. |
+| `votes_file` | The list of validators that belongs to this file, the same for all 4,096 of them. |
+| `epoch`, `ts` | The epoch and the time of the reading. |
+
+Less than 0.01 SOL is left out.
+
+`wallets/validators.json` has a line for every validator, named by `fields`: `wallets`, `wallets_from_1_sol`, `largest_lamports` (the stake of the largest wallet) and `wallets_epoch_before`. `wallets/index.json` has the whole network, `now` and epoch by epoch in `epochs`: `wallets`, `lamports`, `sizes` as `[[SOL, wallets with that much or more, their lamports], ...]`, and `idle`.
 
 ## Alerts
 
