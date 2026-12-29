@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "cite_as": "StakeMap by CryptoVik, https://stakemap.info, CC BY 4.0",
+  "about": "A stake account that was ever under a lockup keeps two things for good: the key that kept the lockup, its custodian, and the day on which it ends or has ended. A part that is split off takes both along. So it can be read from the chain which lockups belong together. StakeMap reads every stake account of Solana about every five minutes; an account with such a mark stands under \"Big locked stakes\" while the lockup runs and goes by itself to the part of the same name under \"Old big once locked stakes\" on the day it ends. The rules are read from the top, the first one that fits decides: keepers = the custodian, wallets = the withdraw authority, from and to = first and last date of the lockup, days = days of the month, most = the largest stake in SOL. What a rule does not name it does not ask. A rule for OTHER above a family names accounts that look like it and for which the proof is missing.",
+  "families": {
+    "FTX_2021": {
+      "name": "Sold to FTX and Alameda, 2021",
+      "what": "34,524,833 SOL that the Solana Foundation sold to Alameda Research and FTX Trading on 7 January 2021, one part of it unlocked every month from January 2022 to January 2028. It does not belong to them any more: the estate of FTX sold it on in 2024, and who holds which part today is not public.",
+      "how_we_know": "The Foundation listed its sales itself. Every account of this family was kept by one key and opens on the 7th of a month; the accounts were cut in July 2021 out of one that the Foundation had filled, into parts of 472,161.94 SOL, one for each month, and 73 such parts are the sum of the sale to 0.2 percent.",
+      "links": [
+        {
+          "label": "The Solana Foundation on its sales, November 2022",
+          "url": "https://solana.com/news/solana-facts-ftx-bankruptcy"
+        },
+        {
+          "label": "The Block on the sale of 2024",
+          "url": "https://www.theblock.co/post/286717"
+        }
+      ]
+    },
+    "FTX_2020": {
+      "name": "Sold to Alameda, 2020",
+      "what": "12,000,000 SOL that the Solana Foundation sold to Alameda Research on 11 September 2020, one part of it unlocked every month from September 2021 to September 2027. What is still locked lies with the estate of FTX.",
+      "how_we_know": "The Foundation listed its sales itself. Every account got one transfer of 164,383.56 SOL, a 73rd of 12 million, and opens on the 11th of a month. Since October 2023 all of them lie in one wallet, which Solscan names FTX/Alameda Staking Address.",
+      "links": [
+        {
+          "label": "The Solana Foundation on its sales, November 2022",
+          "url": "https://solana.com/news/solana-facts-ftx-bankruptcy"
+        },
+        {
+          "label": "FTX/Alameda Staking Address at Solscan",
+          "url": "https://solscan.io/account/H4yiPhdSsmSMJTznXzmZvdqWuhxDRzzkoQMEWXZ6agFZ"
+        }
+      ]
+    },
+    "FOUNDATION": {
+      "name": "Locked by the Solana Foundation",
+      "what": "SOL that the Solana Foundation handed to its new owners under a lockup of one or two years, since 2021. It belongs to those who got it, and they are not public.",
+      "how_we_know": "The lockup was kept by the two keys that also kept the rewards of the Foundation's program TdS22, and the accounts were made and paid for by keys of the Foundation.",
+      "links": []
+    },
+    "INVESTORS": {
+      "name": "First investors, 2020",
+      "what": "Stake of those who invested before Solana was launched in March 2020. Their SOL was locked until 7 January 2021, and this is the part that has never been taken out of its stake accounts since.",
+      "how_we_know": "The reports of the Solana Foundation of 2020 give this date for this group, 176,949,616 SOL in all, handed out as locked stake accounts. One position of the genesis paid the investors, 13LeFbG6m2EP1fqCj9k66fcXsoTHMMtgr7c78AivUrYD, and its transactions agree with the reports to the last SOL: 52,402,755 SOL in May 2020 and 8,187,555 SOL in June. The accounts of today lead back to that position and carry the key and the date.",
+      "links": [
+        {
+          "label": "Transparency reports of the Solana Foundation, 2020",
+          "url": "https://solana.com/news/solana-foundation-transparency-reports"
+        },
+        {
+          "label": "The launch code of Solana",
+          "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"
+        }
+      ]
+    },
+    "FROM_FOUNDERS": {
+      "name": "Split off from the founders, 2021",
+      "what": "Stake that was split off in February and March 2021 from positions that the genesis of Solana gave to its founders. Who got it and why is not public.",
+      "how_we_know": "The first transaction of every account names the account it was split off from, and the last one in that row stands at an address that Solana's own launch code computes for the founders.",
+      "links": [
+        {
+          "label": "The launch code of Solana",
+          "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"
+        }
+      ]
+    },
+    "TDS22": {
+      "name": "TdS22 rewards, 2022-2024",
+      "what": "Rewards of TdS22, the program of the Solana Foundation for validators on testnet from 2022 to 2024. Every monthly reward was locked for a year or longer. All of them have been unlocked since, and this is what has stayed staked.",
+      "how_we_know": "The rules of the program: monthly, locked for at least twelve months. The accounts were kept by the Foundation's two keys, opened on the first of a month from October 2023 to April 2025 and hold less than 4,500 SOL each. The same few keys paid for a whole batch every month, one of them for all fifteen from February 2024 on.",
+      "links": [
+        {
+          "label": "Questions and answers on TdS22",
+          "url": "https://solana.org/tds22/faq"
+        }
+      ]
+    },
+    "TEAM": {
+      "name": "Team and service providers, 2020-2024",
+      "what": "SOL that was paid to the people and firms who built Solana and worked on it, month by month from 2020 to 2024, most of it under a lockup of a year or longer. This is the part that has never been taken out of its stake accounts since.",
+      "how_we_know": "The reports of the Solana Foundation of 2020 name this group, 18,282,534 SOL by contract. The payments stand on the chain: from August 2020 on two positions of the genesis, most of all 8HVqyX9jebh31Q9Hp8t5sMVJs665979ZeEr3eCfzitUe, paid the same wallets month after month, and every part got a lockup of its own. In May 2021 what was left of that position went to the wallet behind the later payments. That wallet and the key that has kept their lockups stand in Solana's own list of supply that does not circulate. The rules of this family name keepers of lockups and dates only.",
+      "links": [
+        {
+          "label": "Transparency reports of the Solana Foundation, 2020",
+          "url": "https://solana.com/news/solana-foundation-transparency-reports"
+        },
+        {
+          "label": "The launch code of Solana",
+          "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"
+        },
+        {
+          "label": "Supply that does not circulate, in the code of Solana",
+          "url": "https://github.com/anza-xyz/agave/blob/v3.0.0/runtime/src/non_circulating_supply.rs"
+        }
+      ]
+    },
+    "SALE_2021": {
+      "name": "Private sale, 2021",
+      "what": "SOL that was sold in the private sale of early 2021, most of it under a lockup of two or four years. This is the part that has never been taken out of its stake accounts since.",
+      "how_we_know": "Every lockup of this family ends on the day of its contract, some years later, and every amount is a whole sum of dollars at one price for each day. Solana Labs told of the sale on 9 June 2021.",
+      "links": [
+        {
+          "label": "Solana Labs on the sale, June 2021",
+          "url": "https://solana.com/news/solana-labs-completes-a-314-15m-private-token-sale-led-by-andreessen-horowitz-and-polychain-capital"
+        }
+      ]
+    },
+    "VALIDATORS_2020": {
+      "name": "First validators, 2020",
+      "what": "What the first validators of Solana got for Tour de SOL, the soft launch and the first months of mainnet beta, locked until the first half of 2021. This is the part that has never been taken out of its stake accounts since.",
+      "how_we_know": "77 accounts were paid on 22 and 27 June 2020, 1,928,712 SOL together, and that is the sum that the Solana Foundation gave in its report of 1 July 2020, to the last SOL. The accounts of this family were cut out of the ones with these dates.",
+      "links": [
+        {
+          "label": "Transparency reports of the Solana Foundation, 2020",
+          "url": "https://solana.com/news/solana-foundation-transparency-reports"
+        }
+      ]
+    },
+    "OTHER": {
+      "name": "Other",
+      "what": "Stake with a lockup whose origin is not proven yet. Each group gets a name of its own when there is proof.",
+      "how_we_know": "The accounts carry the key that kept the lockup and its date.",
+      "links": []
+    }
+  },
+  "rules": [
+    {
+      "family": "OTHER",
+      "wallets": [
+        "HmWSLbFGFvQRfJv7miNT3FDsfxuUC41PEHhB2naN4Z4J"
+      ]
+    },
+    {
+      "family": "FTX_2021",
+      "keepers": [
+        "3XdBZcURF5nKg3oTZAcfQZg8XEc5eKsx6vK8r3BdGGxg"
+      ]
+    },
+    {
+      "family": "FTX_2020",
+      "keepers": [
+        "BfFYshufkbBxs7wB1AZBKCr5SELzDwyKu1nA3Mt14fzo"
+      ],
+      "wallets": [
+        "H4yiPhdSsmSMJTznXzmZvdqWuhxDRzzkoQMEWXZ6agFZ"
+      ]
+    },
+    {
+      "family": "FTX_2020",
+      "keepers": [
+        "BfFYshufkbBxs7wB1AZBKCr5SELzDwyKu1nA3Mt14fzo"
+      ],
+      "from": "2026-10-01",
+      "to": "2027-09-30",
+      "days": [
+        11
+      ]
+    },
+    {
+      "family": "FOUNDATION",
+      "keepers": [
+        "APfu848VkzSHR5XABWjfEP7bVWYcDUMpb5Q8yK7NP5Bh"
+      ],
+      "wallets": [
+        "BvAGwpXF9pUHVcmMCjhQPy6TCLVghdAGE9vBwFj2Qg4e"
+      ]
+    },
+    {
+      "family": "TDS22",
+      "keepers": [
+        "BfFYshufkbBxs7wB1AZBKCr5SELzDwyKu1nA3Mt14fzo"
+      ],
+      "from": "2023-10-01",
+      "to": "2024-04-30",
+      "days": [
+        1
+      ],
+      "most": 4500
+    },
+    {
+      "family": "TDS22",
+      "keepers": [
+        "APfu848VkzSHR5XABWjfEP7bVWYcDUMpb5Q8yK7NP5Bh"
+      ],
+      "from": "2024-05-01",
+      "to": "2025-04-30",
+      "days": [
+        1
+      ],
+      "most": 4500
+    },
+    {
+      "family": "FOUNDATION",
+      "keepers": [
+        "APfu848VkzSHR5XABWjfEP7bVWYcDUMpb5Q8yK7NP5Bh"
+      ]
+    },
+    {
+      "family": "FOUNDATION",
+      "keepers": [
+        "BfFYshufkbBxs7wB1AZBKCr5SELzDwyKu1nA3Mt14fzo"
+      ],
+      "from": "2022-09-01"
+    },
+    {
+      "family": "TEAM",
+      "keepers": [
+        "8DE8fqPfv1fp9DHyGyDFFaMjpopMgDeXspzoi9jpBJjC"
+      ]
+    },
+    {
+      "family": "FROM_FOUNDERS",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-01-07",
+      "to": "2021-01-07",
+      "wallets": [
+        "7Y8pDhvvfCRRqKpwrWD8Exgok6WGzY5WdGTRSUAMXMcP",
+        "8Ycr85iostKWcxfUoqWDV28Wx7B9aZSrJv6tEeuBdEh7",
+        "AJG5BSiBbyhCw4gYAr36ARJAjy5i8bspNi9HFbt8B3BN",
+        "S4nQX5CLDKSTJkdE2vXcLAUTgQbcuxtgqGeMVkmX3V6",
+        "BjU9XRx8GQczfGo5DiJr54ej8d6rPBLjkyBxHJZLpkVX",
+        "2gaG93gpBkwkn41pdfXETYkNYVdQVFxkuFNaPj5fUTRg",
+        "3zViUB98aYn4eFDLb1Bfg2gp3bX5VZ3iQUgYcc3QTmF3"
+      ]
+    },
+    {
+      "family": "OTHER",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-01-07",
+      "to": "2021-01-07",
+      "wallets": [
+        "9oaCkokBBhgBsgyg4sL7fMJyQseaJb1TbADZeoPdpWdc",
+        "HWzeqw1Yk5uiLgT2uGUim5ocFJNCwYUFbeCtDVpx9yUb",
+        "4AcoZa1P8fF5XK21RJsiuMRZPEScbbWNc75oakRFHiBz",
+        "AmuBEUFtVcJXrbF9VVxNmDhrhuAKPasn3rxhuwGD7ahE",
+        "7QBMR3f28vPbjAnD8j37xbWxmHCCELdBhw1M4HZpxaAt",
+        "HqbNpibyx4EMv6nQMdfg3EizB9gTGpgyYpyXFrByuN6c",
+        "4Gc6iDR4wokXxaGv1731zMm1amJ3JUTxPptFsL6z9kLa",
+        "5eKGXcYf1doW8dsCgqSrixVbTFPLQNBYYmuDSSBjm9vz",
+        "Ckb135nEH2WcxH5EJbeSUYheNGyvoKs6W8jXfz42AB9E",
+        "4H9jEDvuufL9GwT23M7po3nLY7cHFP9KFgXFjhQgMPnh"
+      ]
+    },
+    {
+      "family": "INVESTORS",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-01-07",
+      "to": "2021-01-07"
+    },
+    {
+      "family": "OTHER",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "wallets": [
+        "S4nQX5CLDKSTJkdE2vXcLAUTgQbcuxtgqGeMVkmX3V6",
+        "EcH12jxhrbhF6qHqRzWpZ8rZU3TjG3sX6F67zP61oDJG"
+      ]
+    },
+    {
+      "family": "OTHER",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-06-07",
+      "to": "2021-06-07"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-02-06",
+      "to": "2021-02-06"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-03-01",
+      "to": "2021-03-01"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-03-11",
+      "to": "2021-03-11"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-04-10",
+      "to": "2021-04-10"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-05-13",
+      "to": "2021-05-13"
+    },
+    {
+      "family": "SALE_2021",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2022-02-14",
+      "to": "2022-02-14"
+    },
+    {
+      "family": "SALE_2021",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2023-02-25",
+      "to": "2023-04-16"
+    },
+    {
+      "family": "SALE_2021",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2023-08-14",
+      "to": "2023-08-14"
+    },
+    {
+      "family": "SALE_2021",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2025-02-24",
+      "to": "2025-04-22"
+    },
+    {
+      "family": "TEAM",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-01-08"
+    },
+    {
+      "family": "OTHER"
+    }
+  ]
+}
