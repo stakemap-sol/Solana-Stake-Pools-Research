@@ -76,9 +76,50 @@
         }
       ]
     },
+    "TEAM": {
+      "name": "Team and service providers, 2020-2024",
+      "what": "SOL that was paid to the people and firms who built Solana and worked on it, month by month from 2020 to 2024, most of it under a lockup of a year or longer. This is the part that has never been taken out of its stake accounts since.",
+      "how_we_know": "The reports of the Solana Foundation of 2020 name this group, 18,282,534 SOL by contract. The payments stand on the chain: from August 2020 on two positions of the genesis, most of all 8HVqyX9jebh31Q9Hp8t5sMVJs665979ZeEr3eCfzitUe, paid the same wallets month after month, and every part got a lockup of its own. In May 2021 what was left of that position went to the wallet behind the later payments. That wallet and the key that has kept their lockups stand in Solana's own list of supply that does not circulate. The rules of this family name keepers of lockups and dates only.",
+      "links": [
+        {
+          "label": "Transparency reports of the Solana Foundation, 2020",
+          "url": "https://solana.com/news/solana-foundation-transparency-reports"
+        },
+        {
+          "label": "The launch code of Solana",
+          "url": "https://github.com/solana-labs/solana/blob/v1.0.6/genesis/src/genesis_accounts.rs"
+        },
+        {
+          "label": "Supply that does not circulate, in the code of Solana",
+          "url": "https://github.com/anza-xyz/agave/blob/v3.0.0/runtime/src/non_circulating_supply.rs"
+        }
+      ]
+    },
+    "SALE_2021": {
+      "name": "Private sale, 2021",
+      "what": "SOL that was sold in the private sale of early 2021, most of it under a lockup of two or four years. This is the part that has never been taken out of its stake accounts since.",
+      "how_we_know": "Every lockup of this family ends on the day of its contract, some years later, and every amount is a whole sum of dollars at one price for each day. Solana Labs told of the sale on 9 June 2021.",
+      "links": [
+        {
+          "label": "Solana Labs on the sale, June 2021",
+          "url": "https://solana.com/news/solana-labs-completes-a-314-15m-private-token-sale-led-by-andreessen-horowitz-and-polychain-capital"
+        }
+      ]
+    },
+    "VALIDATORS_2020": {
+      "name": "First validators, 2020",
+      "what": "What the first validators of Solana got for Tour de SOL, the soft launch and the first months of mainnet beta, locked until the first half of 2021. This is the part that has never been taken out of its stake accounts since.",
+      "how_we_know": "77 accounts were paid on 22 and 27 June 2020, 1,928,712 SOL together, and that is the sum that the Solana Foundation gave in its report of 1 July 2020, to the last SOL. The accounts of this family were cut out of the ones with these dates.",
+      "links": [
+        {
+          "label": "Transparency reports of the Solana Foundation, 2020",
+          "url": "https://solana.com/news/solana-foundation-transparency-reports"
+        }
+      ]
+    },
     "OTHER": {
       "name": "Other",
-      "what": "Stake with a lockup whose origin is not proven yet, probably grants, people who worked on the launch and the first validators. Each group gets a name of its own when there is proof.",
+      "what": "Stake with a lockup whose origin is not proven yet. Each group gets a name of its own when there is proof.",
       "how_we_know": "The accounts carry the key that kept the lockup and its date.",
       "links": []
     }
@@ -163,6 +204,12 @@
       "from": "2022-09-01"
     },
     {
+      "family": "TEAM",
+      "keepers": [
+        "8DE8fqPfv1fp9DHyGyDFFaMjpopMgDeXspzoi9jpBJjC"
+      ]
+    },
+    {
       "family": "FROM_FOUNDERS",
       "keepers": [
         "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
@@ -206,6 +253,103 @@
       ],
       "from": "2021-01-07",
       "to": "2021-01-07"
+    },
+    {
+      "family": "OTHER",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "wallets": [
+        "S4nQX5CLDKSTJkdE2vXcLAUTgQbcuxtgqGeMVkmX3V6",
+        "EcH12jxhrbhF6qHqRzWpZ8rZU3TjG3sX6F67zP61oDJG"
+      ]
+    },
+    {
+      "family": "OTHER",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-06-07",
+      "to": "2021-06-07"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-02-06",
+      "to": "2021-02-06"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-03-01",
+      "to": "2021-03-01"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-03-11",
+      "to": "2021-03-11"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-04-10",
+      "to": "2021-04-10"
+    },
+    {
+      "family": "VALIDATORS_2020",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-05-13",
+      "to": "2021-05-13"
+    },
+    {
+      "family": "SALE_2021",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2022-02-14",
+      "to": "2022-02-14"
+    },
+    {
+      "family": "SALE_2021",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2023-02-25",
+      "to": "2023-04-16"
+    },
+    {
+      "family": "SALE_2021",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2023-08-14",
+      "to": "2023-08-14"
+    },
+    {
+      "family": "SALE_2021",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2025-02-24",
+      "to": "2025-04-22"
+    },
+    {
+      "family": "TEAM",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-01-08"
     },
     {
       "family": "OTHER"
