@@ -569,7 +569,7 @@ Not available. Member validators and stake distribution at [layer33.com/#validat
 - SFDP membership in good standing. Leaving SFDP ends the delegation, except for operators that outgrew it with more than 1M SOL
 - At least 50,000 SOL delegated
 - The team's client on mainnet. The site still names Frankendancer, but its support ended when Alpenglow went live, so today this means Firedancer
-- The Firedancer team approves or declines every operator
+- Apply at [delegation.firedancer.io/apply](https://delegation.firedancer.io/apply): the form takes the identity of your node on mainnet and on testnet, each with a signature, and your validator at SFDP. The Firedancer team approves or declines every operator
 
 **History**: the first phase started in June 2025, had about 2M SOL on 100 validators in October 2025, and was wound down between October 2025 and April 2026.
 
