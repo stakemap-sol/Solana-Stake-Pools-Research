@@ -84,6 +84,19 @@
         {"group": "ONCE_FTX_2020", "label": "Sold to Alameda, 2020"},
         {"group": "ONCE_OTHER", "label": "Other"}
       ]
+    },
+    {
+      "key": "OWN_STAKE",
+      "name": "Own stake",
+      "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/self_stake.png",
+      "url": "",
+      "category": "OWN_STAKES",
+      "description": "SOL of the operators of validators, staked with their own validators. How we know: the key that can take the stake back is the withdraw key of the validator's vote account or the key of its node, or the stake lies as a bond that the operator has posted. It shows that an operator has SOL of their own with the validator",
+      "groups": [
+        {"group": "SELF_STAKE", "label": "Self-stake"},
+        {"group": "ID_STAKE", "label": "Node key"},
+        {"group": "BOND_STAKE", "label": "Marinade bonds"}
+      ]
     }
   ],
   "proofs": {
