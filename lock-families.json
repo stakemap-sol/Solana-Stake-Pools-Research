@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cite_as": "StakeMap by CryptoVik, https://stakemap.info, CC BY 4.0",
-  "about": "A stake account that was ever under a lockup keeps two things for good: the key that kept the lockup, its custodian, and the day on which it ends or has ended. A part that is split off takes both along. So it can be read from the chain which lockups belong together. StakeMap reads every stake account of Solana about every five minutes; an account with such a mark stands under \"Big locked stakes\" while the lockup runs and goes by itself to the part of the same name under \"Old big once locked stakes\" on the day it ends. The rules are read from the top, the first one that fits decides: keepers = the custodian, wallets = the withdraw authority, from and to = first and last date of the lockup, days = days of the month, most = the largest stake in SOL. What a rule does not name it does not ask. A rule for OTHER above a family names accounts that look like it and for which the proof is missing.",
+  "about": "A stake account that was ever under a lockup keeps two things for good: the key that kept the lockup, its custodian, and the day on which it ends or has ended. A part that is split off takes both along. So it can be read from the chain which lockups belong together. StakeMap reads every stake account of Solana about every five minutes; an account with such a mark stands under \"Big locked stakes\" while the lockup runs and goes by itself to the part of the same name under \"Old big once locked stakes\" on the day it ends. The rules are read from the top, the first one that fits decides: keepers = the custodian, wallets = the withdraw authority, accounts = the stake accounts themselves, from and to = first and last date of the lockup, days = days of the month, most = the largest stake in SOL. What a rule does not name it does not ask. An account that was looked at one by one stands there as the first 16 signs of the SHA-256 of its address, and so can a wallet: an account keeps its address when it goes to another wallet, and a part that is split off stays in the wallet at first. A rule for OTHER next to a family holds what looks like it and for which the proof is missing.",
   "families": {
     "FTX_2021": {
       "name": "Sold to FTX and Alameda, 2021",
@@ -42,7 +42,7 @@
     "INVESTORS": {
       "name": "First investors, 2020",
       "what": "Stake of those who invested before Solana was launched in March 2020. Their SOL was locked until 7 January 2021, and this is the part that has never been taken out of its stake accounts since.",
-      "how_we_know": "The reports of the Solana Foundation of 2020 give this date for this group, 176,949,616 SOL in all, handed out as locked stake accounts. One position of the genesis paid the investors, 13LeFbG6m2EP1fqCj9k66fcXsoTHMMtgr7c78AivUrYD, and its transactions agree with the reports to the last SOL: 52,402,755 SOL in May 2020 and 8,187,555 SOL in June. The accounts of today lead back to that position and carry the key and the date.",
+      "how_we_know": "The reports of the Solana Foundation of 2020 give this date for this group, 176,949,616 SOL in all, handed out as locked stake accounts. One position of the genesis paid the investors, 13LeFbG6m2EP1fqCj9k66fcXsoTHMMtgr7c78AivUrYD, and its transactions agree with the reports to the last SOL: 52,402,755 SOL in May 2020 and 8,187,555 SOL in June. The accounts of today were looked at one by one: each of them leads back to that position and carries the key and the date.",
       "links": [
         {
           "label": "Transparency reports of the Solana Foundation, 2020",
@@ -78,8 +78,8 @@
     },
     "TEAM": {
       "name": "Team and service providers, 2020-2024",
-      "what": "SOL that was paid to the people and firms who built Solana and worked on it, month by month from 2020 to 2024, most of it under a lockup of a year or longer. This is the part that has never been taken out of its stake accounts since.",
-      "how_we_know": "The reports of the Solana Foundation of 2020 name this group, 18,282,534 SOL by contract. The payments stand on the chain: from August 2020 on two positions of the genesis, most of all 8HVqyX9jebh31Q9Hp8t5sMVJs665979ZeEr3eCfzitUe, paid the same wallets month after month, and every part got a lockup of its own. In May 2021 what was left of that position went to the wallet behind the later payments. That wallet and the key that has kept their lockups stand in Solana's own list of supply that does not circulate. The rules of this family name keepers of lockups and dates only.",
+      "what": "SOL that was paid to the people and firms who built Solana, month by month from 2020 to 2024, most of it under a lockup of a year or longer. This is the part that has never been taken out of its stake accounts since.",
+      "how_we_know": "The reports of the Solana Foundation of 2020 name this group, 18,282,534 SOL by contract. The payments stand on the chain: from August 2020 on two positions of the genesis, most of all 8HVqyX9jebh31Q9Hp8t5sMVJs665979ZeEr3eCfzitUe, paid the same wallets month after month, and every part got a lockup of its own. In May 2021 what was left of that position went to the wallet that made the later payments. That wallet and the key that has kept their lockups stand in Solana's own list of supply that does not circulate. The rules of this family name keepers of lockups and dates only.",
       "links": [
         {
           "label": "Transparency reports of the Solana Foundation, 2020",
@@ -98,7 +98,7 @@
     "SALE_2021": {
       "name": "Private sale, 2021",
       "what": "SOL that was sold in the private sale of early 2021, most of it under a lockup of two or four years. This is the part that has never been taken out of its stake accounts since.",
-      "how_we_know": "Every lockup of this family ends on the day of its contract, some years later, and every amount is a whole sum of dollars at one price for each day. Solana Labs told of the sale on 9 June 2021.",
+      "how_we_know": "Every lockup of this family ends some years after the day of its contract, and every amount comes to a whole sum of dollars at the one price of that day. Solana Labs announced the sale on 9 June 2021.",
       "links": [
         {
           "label": "Solana Labs on the sale, June 2021",
@@ -108,7 +108,7 @@
     },
     "VALIDATORS_2020": {
       "name": "First validators, 2020",
-      "what": "What the first validators of Solana got for Tour de SOL, the soft launch and the first months of mainnet beta, locked until the first half of 2021. This is the part that has never been taken out of its stake accounts since.",
+      "what": "SOL that the first validators of Solana received for Tour de SOL, the soft launch and the first months of mainnet beta, locked until the first half of 2021. This is the part that has never been taken out of its stake accounts since.",
       "how_we_know": "77 accounts were paid on 22 and 27 June 2020, 1,928,712 SOL together, and that is the sum that the Solana Foundation gave in its report of 1 July 2020, to the last SOL. The accounts of this family were cut out of the ones with these dates.",
       "links": [
         {
@@ -132,6 +132,52 @@
       ]
     },
     {
+      "family": "OTHER",
+      "accounts": [
+        "011d908de0af88ed",
+        "029ae0c03229813d",
+        "0c6a336b6a6fbfaa",
+        "0d97f0d91e067076",
+        "1504e9e2cff8fbea",
+        "1ef321809ea2e377",
+        "25301b7a939783ee",
+        "2a80bfe53c0cb5aa",
+        "2bb9b1d1ba5c9db9",
+        "3187bdbe46c111d3",
+        "35e7d5adf275a6dc",
+        "390e1269f3bd8854",
+        "3947550752b83836",
+        "39f3ab9066b82fd6",
+        "3f11a01f62a3aa29",
+        "40e1cbcb4cc63a93",
+        "44494731b082bdb4",
+        "4996f428b6c9025c",
+        "4b409adacd4bbcfc",
+        "4f635c4aeb19e45e",
+        "4fec3e8861dddd48",
+        "607febc3b3a0e782",
+        "6b6b6c04dbec53d3",
+        "780c3233e420f3c8",
+        "792eb8c84d26ac36",
+        "7a53d7c0f9320d84",
+        "7bcda4ff0e4f036e",
+        "85d4005b429446e7",
+        "98c4aaa97600dceb",
+        "9fe0ab900f31ac4a",
+        "a6a02cf660d558a2",
+        "ac49ea184d1d8bb2",
+        "c91310dfb4774900",
+        "cd468310a36b61c0",
+        "cdd3d334dec64563",
+        "cf6a8ca8d3287887",
+        "d3fd0772a31a4640",
+        "e6c0601cd9150f7e",
+        "ecb57e2ae45f674c",
+        "f174eef6460afc7a",
+        "f63770f14bc9aa5a"
+      ]
+    },
+    {
       "family": "FTX_2021",
       "keepers": [
         "3XdBZcURF5nKg3oTZAcfQZg8XEc5eKsx6vK8r3BdGGxg"
@@ -144,6 +190,23 @@
       ],
       "wallets": [
         "H4yiPhdSsmSMJTznXzmZvdqWuhxDRzzkoQMEWXZ6agFZ"
+      ]
+    },
+    {
+      "family": "FTX_2020",
+      "keepers": [
+        "BfFYshufkbBxs7wB1AZBKCr5SELzDwyKu1nA3Mt14fzo"
+      ],
+      "accounts": [
+        "094b20a8e00d0196",
+        "0f1aa85d01e37956",
+        "33af327921d70382",
+        "52e785c8b94b8a83",
+        "607203920c9694d5",
+        "705a77ee43ff4356",
+        "a6828d3adf1a11cd",
+        "cd14f460163a95ae",
+        "e8126a705a4945a2"
       ]
     },
     {
@@ -164,6 +227,21 @@
       ],
       "wallets": [
         "BvAGwpXF9pUHVcmMCjhQPy6TCLVghdAGE9vBwFj2Qg4e"
+      ]
+    },
+    {
+      "family": "FOUNDATION",
+      "keepers": [
+        "APfu848VkzSHR5XABWjfEP7bVWYcDUMpb5Q8yK7NP5Bh"
+      ],
+      "accounts": [
+        "0b60351a3e0edc62",
+        "1cd09875f76f2386",
+        "2b99e6ca8e2777d5",
+        "47ee74cdd341bda6",
+        "56d93f75c5f0a09f",
+        "78fc52484e12f8fd",
+        "cdba5898325a631e"
       ]
     },
     {
@@ -227,27 +305,117 @@
       ]
     },
     {
-      "family": "OTHER",
+      "family": "FROM_FOUNDERS",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "accounts": [
+        "0b37b78220263133",
+        "0f3e7b3c67b5c3a6",
+        "18b91b176f629cad",
+        "431e6a12b3b1c118",
+        "58319e601a694d83",
+        "77d95228cf211b1e",
+        "806f85faa5d92087",
+        "93d65ae232db544b",
+        "ab3b00ae42ffead4",
+        "c02fbda78a07d6cb",
+        "cba49302975603fb"
+      ]
+    },
+    {
+      "family": "INVESTORS",
+      "keepers": [
+        "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
+      ],
+      "from": "2021-01-07",
+      "to": "2021-01-07",
+      "accounts": [
+        "16a1f55146e09860",
+        "16f3a8f7ec7981ed",
+        "1ce776dafd81332b",
+        "27166e31f4ea47e4",
+        "2ad246a5c9897928",
+        "31059a6b547c5e79",
+        "4a3e19a8cd30d74f",
+        "4acdc7628eecf39f",
+        "4adbb26f8183859f",
+        "4c3b0b3e47f8b322",
+        "50386e1903bdc0d3",
+        "518ad202fb89f4c9",
+        "584da65cd37cda14",
+        "5ba9485ee1c25b21",
+        "64c993e4003f8395",
+        "6570baa4bbaac4ce",
+        "73fd7b5c060d568a",
+        "7830576d10d41fac",
+        "7b42081d2f6cfc9d",
+        "88c6ff1b8cd5bc7d",
+        "925ac65568cd0342",
+        "972ef75ded262fbd",
+        "9782116005d52fea",
+        "b2fb431e7af5f3b8",
+        "bcba0f7b07b81080",
+        "c2a1172e5ccb814c",
+        "cbafa84d2d195828",
+        "cc53dbc327a9cfcb",
+        "cd0c379da9d616f4",
+        "ce23d08241db5a46",
+        "cec55836c9ce91f3",
+        "d1f6b06ea238cd6b",
+        "d61c3ccda2ad4805",
+        "d9487560dcf03452",
+        "e28773d6dd30c72b",
+        "f5ed38e2efbe5880",
+        "f647f462e246d973",
+        "f6c0b60b384a60b8"
+      ]
+    },
+    {
+      "family": "INVESTORS",
       "keepers": [
         "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
       ],
       "from": "2021-01-07",
       "to": "2021-01-07",
       "wallets": [
-        "9oaCkokBBhgBsgyg4sL7fMJyQseaJb1TbADZeoPdpWdc",
-        "HWzeqw1Yk5uiLgT2uGUim5ocFJNCwYUFbeCtDVpx9yUb",
-        "4AcoZa1P8fF5XK21RJsiuMRZPEScbbWNc75oakRFHiBz",
-        "AmuBEUFtVcJXrbF9VVxNmDhrhuAKPasn3rxhuwGD7ahE",
-        "7QBMR3f28vPbjAnD8j37xbWxmHCCELdBhw1M4HZpxaAt",
-        "HqbNpibyx4EMv6nQMdfg3EizB9gTGpgyYpyXFrByuN6c",
-        "4Gc6iDR4wokXxaGv1731zMm1amJ3JUTxPptFsL6z9kLa",
-        "5eKGXcYf1doW8dsCgqSrixVbTFPLQNBYYmuDSSBjm9vz",
-        "Ckb135nEH2WcxH5EJbeSUYheNGyvoKs6W8jXfz42AB9E",
-        "4H9jEDvuufL9GwT23M7po3nLY7cHFP9KFgXFjhQgMPnh"
+        "0e4d4ef8d3a2c932",
+        "11bef3929a9520d2",
+        "173fab2c59e01b0e",
+        "17a193410b89c658",
+        "215d8095af085309",
+        "2986465b57fff826",
+        "2ae89a0be1017c6d",
+        "3c3e3b2bcae4b4cb",
+        "40ad26c04d94b0b9",
+        "41f70e3f8725bdac",
+        "4e5245fff88fda6d",
+        "510b416d91becd51",
+        "5a0d9ce973d12cb5",
+        "6351e78bbccea9c9",
+        "7007447d16397931",
+        "73c4cb20bd065350",
+        "7adc065c4139f96a",
+        "8412e3fb3c7ace3e",
+        "85ff884525683f10",
+        "8c7eb5aae166e350",
+        "a63486bde4d35044",
+        "b0287cae3e3673ff",
+        "b53f95c6768a231c",
+        "c03b5d25f1a02ccd",
+        "c13f1e9f42b0d2bc",
+        "c251d48b1b9d4b66",
+        "d235adbbfd34805c",
+        "d81fbff95d66a4c8",
+        "e70b6af196ba15ce",
+        "eabeac63830e1b15",
+        "f3cd63182b0c2ec4",
+        "f95c38c599014d59",
+        "fb85ddbfe909ba88"
       ]
     },
     {
-      "family": "INVESTORS",
+      "family": "OTHER",
       "keepers": [
         "Mc5XB47H3DKJHym5RLa9mPzWv5snERsF3KNv5AauXK8"
       ],
