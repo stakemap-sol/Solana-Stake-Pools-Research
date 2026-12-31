@@ -256,7 +256,7 @@ The pool of Jito selects its validators every ten epochs, ranks those that pass 
 
 | Field | Meaning |
 | --- | --- |
-| `rank`, `of` | The place among the validators that passed the last selection (`chosen_in_epoch`), counted from the best. |
+| `rank`, `of`, `seats` | The place among the validators that passed the last selection (`chosen_in_epoch`), counted from the best, and how many places had a seat in it. |
 | `parts` | What the validator holds from the pool: `share` (equal share, for a validator with a seat), `directed` (stake that holders of the token directed to it) and `leaving` (stake of a validator without a seat that the pool has not taken back yet, `kind` = `chain`). |
 | `moves` | Every increase and decrease of the epoch with its reason and transaction: `up`, `scoring`, `instant`, `deposit`, `directed_up`, `directed_down`. |
 | `issues` | The rules that keep a validator out, for selections since epoch 1120 with its `value`, the `limit` and the `epoch` the value comes from. `new` = it entered the pool after the last selection. |
@@ -422,7 +422,7 @@ Every validator with stake has a feed. Put its address into Slack (`/feed subscr
 | Field | Meaning |
 | --- | --- |
 | `id` | Stays the same for the life of an alert. |
-| `kind` | `move` (stake of a pool, program or known holder comes or goes, or its lockup has ended and it can go from now on), `unlock` (the lockup of 1,000 SOL or more and of a hundredth of its stake ends within ten days: from that day on the owner can take it back, and the text says what became of such stake before), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, or a rule that is announced would not be met), `seat` (a seat in the pool of Jito, by the numbers of now, and what would be enough to keep it or to get it back; when the pool has selected, an entry of its own says who lost a seat or got one), `auction` (the newest auction of Marinade gave the validator more or less than it has, and the stake follows step by step), `terms` (the validator takes another commission or MEV commission than before, for those who stake with it), `begin` (the first entry of a feed). |
+| `kind` | `move` (stake of a pool, program or known holder comes or goes, or its lockup has ended and it can go from now on), `unlock` (the lockup of 1,000 SOL or more and of a hundredth of its stake ends within ten days: from that day on the owner can take it back, and the text says what became of such stake before), `version` (the Foundation asks for a newer client on mainnet, the testnet node puts the stake at risk, a rule that is announced would not be met, or one that counts now was not met in the last epoch), `seat` (a seat in the pool of Jito, by the numbers of now, and what would be enough to keep it or to get it back; when the pool has selected, an entry of its own says who lost a seat or got one), `auction` (the newest auction of Marinade gave the validator more or less than it has, and the stake follows step by step), `terms` (the validator takes another commission or MEV commission than before, for those who stake with it), `begin` (the first entry of a feed). |
 | `level` | `good`, `bad`, `warning`, `info`. |
 | `open` | `true` while it is on its way or still a risk. A warning that is over is closed under the same `id` and says so. |
 | `title`, `text` | Ready to show. |
