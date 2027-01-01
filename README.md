@@ -654,6 +654,8 @@ A collection of other custom tools created to support validator operations.
 
 -   🔍 **[CVK - See Your Stake v3.0](https://github.com/SOFZP/CVK-See-Your-Stake-v3.0)** Display all stake accounts for your validator with aggregation by authority, totals by status (active, activating, deactivating), and interactive sorting.
 
+-   👀 **[Solana Validator Glance](https://github.com/SOFZP/Solana-Validator-Glance)** Hourly table of the validators you choose: stake and stake moves, blocks, rewards, balances, versions, and how much of the possible Alpenglow rewards each one earned. One Python file, no dependencies.
+
 -   🚨 **[Solana Delinquency Alert Bot](https://github.com/SOFZP/Solana-Delinquency-Alert-Bot)** Lightweight Bash bot that tracks validator delinquency and sends instant Telegram alerts. Configurable for any number of validators.
 
 ### 🗃️ Archived Projects (Legacy)
