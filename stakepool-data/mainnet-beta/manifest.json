@@ -317,7 +317,7 @@
   "aggregated_history_url": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/main/stakepool-data/mainnet-beta/aggregated-history.json",
   "live_data_url": "https://data.stakemap.info/v1/mainnet-beta/live.json",
   "status_url": "https://data.stakemap.info/v1/mainnet-beta/status.json",
-  "history_app_url": "https://data.stakemap.info/v1/mainnet-beta/app/history-1129-22bf44c9.json",
+  "history_app_url": "https://data.stakemap.info/v1/mainnet-beta/app/history-1130-505c6966.json",
   "live_app_url": "https://data.stakemap.info/v1/mainnet-beta/app/live.json",
   "events_url": "https://data.stakemap.info/v1/mainnet-beta/events/",
   "programs_url": "https://data.stakemap.info/v1/mainnet-beta/programs/",
