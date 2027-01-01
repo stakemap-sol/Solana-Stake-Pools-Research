@@ -41,6 +41,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
 | `v1/mainnet-beta/validators/<vote_pubkey>.json` | once per epoch | `max-age=300` | One validator's history: an entry per finalized epoch with total stake, stake by registry group, stake rank and (since epoch 1042) commission, client version, delinquency and Jito fields. See [Per-validator history](#per-validator-history). |
+| `v1/mainnet-beta/validators/silent.json` | with every `live.json` | `max-age=60` | Who has stake and does not vote now, with the epoch and the day of the last vote. See [Who does not vote](#who-does-not-vote). |
 | `v1/mainnet-beta/app/live.json` | with every `live.json` | `max-age=60` | The live snapshot in a fifth of the size. See [Light files](#light-files). |
 | `v1/mainnet-beta/app/history-<epoch>-<hash>.json` | once per epoch, under a new name | `max-age=31536000, immutable` | The whole history as columns, about 0.25 MB on the wire. The address is `history_app_url` in the manifest. |
 | `v1/mainnet-beta/app/epochs/<epoch>-<hash>.json` | never (immutable) | `max-age=31536000, immutable` | One light snapshot per finalized epoch, corrections applied. The addresses are in the history file. |
@@ -125,6 +126,14 @@ How it is found: within an epoch the active stake of a validator is fixed, it ca
 | `epochs[]` | Ascending. Each entry: `epoch`, `ts` (snapshot time), `active`, `activating`, `deactivating` (lamports), `accounts` (stake accounts), `stake_rank` (1 = largest active stake in that epoch), `groups` (registry group -> `[active, activating, deactivating, accounts]`, lamports and the number of stake accounts; a fifth number, only where there is some, is the part of `active` that was [taken out of the pool](#stake-that-is-taken-out-of-a-pool) and is not gone yet, a sixth how much of that has no order to leave; `OTHER` = stake that matched no registry entry), `meta` (compact: `commission`, `commission_bps`, `client` (since epoch 1043), `credits` (vote credits earned in the epoch, since epoch 1044), `mev_bps`, `pf_bps`, `version`, `delinquent`, `jito`, `bam`; null before epoch 1042). |
 
 `validators/index.json` lists all validators with `vote`, `identity`, `name`, `icon_url`, `aliases` (former names), `former_identities`, `first_epoch`, `last_epoch`, `epochs`, `active_lamports`, `stake_rank`, `groups` (count), `validator_age`, `validator_age_epoch`, `validator_age_source` and `validator_age_is_min`; `active_lamports` and `stake_rank` are those of the running epoch (`epoch`, `ts`), and a validator without stake keeps the amount of its last epoch and has no rank (null); the rest is as of each validator's last epoch, sorted by last epoch then stake; `active_validators_count` counts the ones present in the latest epoch.
+
+### Who does not vote
+
+`validators/silent.json` is a small file with every validator that has active stake and does not vote at this moment: `validators` = `{"<vote_pubkey>": [last_vote_epoch, active_lamports, last_vote_day]}`, the largest stake first, `ts` = when it was looked at. Stake there earns nothing until the validator votes again.
+
+- The epoch is `0` and the day `null` for a validator that has never voted. The day is in UTC, worked out from the slot of the last vote and the ends of the epochs around it.
+- A node that is away for some minutes stands here too. From one whole epoch on, `last_vote_epoch` below the epoch before this one, its stakers have missed the rewards of an epoch.
+- When most of the network would stand in it, the node that we ask is behind and not the network: then the last good file stays, and `ts` says how old it is.
 
 ## Corrections of past epochs
 
