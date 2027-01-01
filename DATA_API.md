@@ -360,7 +360,7 @@ What a staker really earned with a validator, measured epoch by epoch since epoc
 | `inflation10` ..., `mev10` ... | The two parts of it, `mev` with the shared fees. |
 | `earned10` ... | The same with the effect of stake that came or left, see below: what those who were there have earned. |
 | `epochs10` ... | How many epochs were counted. |
-| `thousand`, `place_all` | What 1,000 SOL staked at the beginning of epoch 820 are today, tips and fees included, and the place by it: for validators that were there in every epoch. Over so many epochs luck evens out. `ranked_all` says how many there are, `thousand_median` what the median validator has. |
+| `thousand`, `place_all` | What 1,000 SOL staked at the beginning of epoch 820 are today beside a steady stake (see below), tips and fees included, and the place by it: for validators that were there in every epoch. Over so many epochs luck evens out. `ranked_all` says how many there are, `thousand_median` what the median validator has. |
 | `commission_max`, `mev_commission_max`, `raises` | The highest commission (percent) and MEV commission (basis points) of the validator in all these epochs, and how many times the commission went up. |
 | `place` | By `year30`, for validators with 10,000 SOL or more, all 30 epochs and a commission below 100 percent; `ranked` says how many there are. |
 
@@ -374,7 +374,7 @@ How it is measured, and what it was compared with:
 - MEV: the tips of the validator from Jito's public API. On 60 stake accounts the part that arrived is the one worked out here, to four digits.
 - Fees: what the validator handed over to its stakers, from the same accounts on the chain, compared in the same way.
 
-Alpenglow counts the reward of an epoch by the stake of the epoch before, and shares it among the stake of now. When half of the stake of a validator leaves, those who stay earn twice as much, once; when its stake doubles, everyone earns half. The files of the validators and `earned` have what really arrived. `year` and `place` take this effect out, because it says nothing about the validator.
+Alpenglow counts the reward of an epoch by the stake of the epoch before, and shares it among the stake of now. When half of the stake of a validator leaves, those who stay earn twice as much, once; when its stake doubles, everyone earns half. The files of the validators and `earned` have what really arrived. `year`, `thousand` and the places take this effect out, because it says nothing about the validator: each reward is divided by the stake it was counted by.
 
 ### Pool tokens
 
@@ -402,7 +402,7 @@ The prices before that come from deposits and withdrawals of those epochs, SOL a
 | Field | Meaning |
 | --- | --- |
 | `earned`, `earned_mev` | SOL that the stakers of the validator earned in the year after its commission, and the MEV and shared fees in it. Measured as in [Yields](#yields). |
-| `thousand`, `place`, `of`, `median_thousand` | What 1,000 SOL of 1 January are now; the place by it among the validators that were there in every epoch with 1,000 SOL or more on average; the median of them. |
+| `thousand`, `place`, `of`, `median_thousand` | What 1,000 SOL of 1 January are now beside a steady stake, as in [Yields](#yields); the place by it among the validators that were there in every epoch with 1,000 SOL or more on average; the median of them. |
 | `stake_first`, `stake`, `stake_high`, `stake_average` | Active stake in lamports: when the year opened, now, the most (`[epoch, lamports]`), on average. |
 | `givers`, `joined` | The pools, programs and known holders that stake 100 SOL or more with it now, the largest first, and those of them that came in the year: `[[group, epoch], ...]`. The programs of one owner count as one. |
 | `commission_max`, `mev_commission_max` | The highest commission of the year in percent, the highest MEV commission in hundredths of a percent. |
