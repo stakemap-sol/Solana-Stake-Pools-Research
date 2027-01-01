@@ -7,11 +7,12 @@
       "image": "https://raw.githubusercontent.com/stakemap-sol/Solana-Stake-Pools-Research/refs/heads/main/imgs/solana.svg",
       "url": "https://solana.org",
       "category": "DELEGATION_PROGRAMS",
-      "description": "The non-profit behind the Solana network. It gives its stake to validators in three ways: by the rules of its delegation program, through a second wallet with grants, and at its own discretion",
+      "description": "The non-profit behind the Solana network. It gives its stake to validators in three ways: by the rules of its delegation program, through a second wallet with grants, and at its own discretion. Next to that it stakes SOL from wallets of its own",
       "groups": [
         {"group": "SFDP_STAKE", "label": "Delegation Program"},
         {"group": "SF_INCENTIVE", "label": "Incentive Stake"},
-        {"group": "SF_DISCRETIONARY", "label": "Discretionary Stake"}
+        {"group": "SF_DISCRETIONARY", "label": "Discretionary Stake"},
+        {"group": "SF_WALLETS", "label": "Own wallets"}
       ]
     },
     {
@@ -209,6 +210,57 @@
     ],
     "ONCE_OTHER": [
       {"label": "The rules, family by family", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/lock-families.json"}
+    ],
+    "APP_LEDGER": [
+      {"label": "The website that both validators name", "url": "https://www.ledger.com/staking"},
+      {"label": "How we looked at the accounts", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-through-an-app"}
+    ],
+    "APP_EVERSTAKE": [
+      {"label": "The website that the validator names", "url": "https://everstake.com"},
+      {"label": "How we looked at the accounts", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-through-an-app"}
+    ],
+    "APP_TANGEM": [
+      {"label": "The website that the validator names", "url": "https://tangem.com"},
+      {"label": "How we looked at the accounts", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-through-an-app"}
+    ],
+    "APP_SOLFLARE": [
+      {"label": "The website that the validator names", "url": "https://www.solflare.com/stake/"},
+      {"label": "How we looked at the accounts", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-through-an-app"}
+    ],
+    "APP_SOLANA_MOBILE": [
+      {"label": "The website that the validator names", "url": "https://solanamobile.com/"},
+      {"label": "How we looked at the accounts", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-through-an-app"}
+    ],
+    "APP_TRUST_WALLET": [
+      {"label": "The website that the validator names", "url": "https://trustwallet.com/"},
+      {"label": "How we looked at the accounts", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-through-an-app"}
+    ],
+    "APP_PHANTOM": [
+      {"label": "The website that the validator names", "url": "https://phantom.app"},
+      {"label": "How we looked at the accounts", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-through-an-app"}
+    ],
+    "APP_BITGET": [
+      {"label": "The website that the validator names", "url": "https://web3.bitget.com/"},
+      {"label": "How we looked at the accounts", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-through-an-app"}
+    ],
+    "FUND_BITWISE": [
+      {"label": "The report of the fund to the SEC, September 2026", "url": "https://www.sec.gov/Archives/edgar/data/2045872/000119312526460042/bsol-20260930.htm"}
+    ],
+    "FUND_FIDELITY": [
+      {"label": "The report of the fund to the SEC, September 2026", "url": "https://www.sec.gov/Archives/edgar/data/2063380/000119312526460394/fsol-20260930.htm"}
+    ],
+    "FUND_GRAYSCALE": [
+      {"label": "The report of the fund to the SEC, September 2026", "url": "https://www.sec.gov/Archives/edgar/data/1896677/000189667726000020/gsol-20260930.htm"},
+      {"label": "The prospectus names Coinbase as custodian", "url": "https://www.sec.gov/Archives/edgar/data/1896677/000119312525254707/gsol__424b3.htm"}
+    ],
+    "UPHOLD": [
+      {"label": "The wallet at Solscan", "url": "https://solscan.io/account/86H6qCqUU9vfYyXYqDvxJSWmAkp3pDa7tDKskiwitCUv"},
+      {"label": "Uphold Hot Wallet 3 at Solscan", "url": "https://solscan.io/account/5rhms6jZQaXnQc6wbicnrxDTkKqKi4iwfWW3612r5rHb"}
+    ],
+    "SF_WALLETS": [
+      {"label": "Own wallets: 2,500,000 SOL from the key of its program", "url": "https://solscan.io/tx/27woabVDdDtTR19wqFL1dxAmRbUMfRK925ngtqfbFZmVnSXbupKu854KpUhPqBtMfaHZgJntTQNVX9rW87dpzykF"},
+      {"label": "Own wallets: 250,000 SOL of stake handed over by it", "url": "https://solscan.io/tx/4qt2pU1Y2XLtAesHB4os1j9jbLUoDQRjhs3U6hdFEm9QxMs6ikugWZrfR76x8fqS1ybznfAULjuCxQRnKi2fuHVH"},
+      {"label": "The key of its delegation program at Solscan", "url": "https://solscan.io/account/4ZJhPQAgUseCsWhKvJLTmmRRUV74fdoTpQLNfKoekbPY"}
     ]
   }
 }
