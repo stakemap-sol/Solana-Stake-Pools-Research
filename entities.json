@@ -100,6 +100,13 @@
       ]
     }
   ],
+  "managers": {
+    "UPBIT": ["8XmdpcJwcqyoezXDbnmMRoxtdfAqkbSxfZbyvXwKnn76"],
+    "OKX": ["GcJFx1MZJ8Zn7PwtRprnzrXz4NyApdm16yAkCFQ4JvG", "7JB2Gi33F7MMip22hP1JRrzZbh8K3FfNVQADSF4jTfH7"],
+    "GEMINI": ["8NDkBUK5TeK9a8wfzToa1phV2BTW5zA4DdXNvZKjHvWV", "CZP3LqzrFZH6ArRR398XzVukHsPXTzeYvPv2JxxL5gCN"],
+    "SFDP_STAKE": ["mpa4abUkjQoAvPzREkh5Mo75hZhPFQ2FSH6w7dWKuQ5"],
+    "FIREDANCER": ["5FaGzzW4hDAso13zpLXp2ar6ExfXd6x3PS5FuqrcxYcT"]
+  },
   "proofs": {
     "COINBASE": [
       {"label": "Coinbase 5 at Solscan", "url": "https://solscan.io/account/59L2oxymiQQ9Hvhh92nt8Y7nDYjsauFkdb3SybdnsG6h"},
@@ -261,6 +268,11 @@
       {"label": "Own wallets: 2,500,000 SOL from the key of its program", "url": "https://solscan.io/tx/27woabVDdDtTR19wqFL1dxAmRbUMfRK925ngtqfbFZmVnSXbupKu854KpUhPqBtMfaHZgJntTQNVX9rW87dpzykF"},
       {"label": "Own wallets: 250,000 SOL of stake handed over by it", "url": "https://solscan.io/tx/4qt2pU1Y2XLtAesHB4os1j9jbLUoDQRjhs3U6hdFEm9QxMs6ikugWZrfR76x8fqS1ybznfAULjuCxQRnKi2fuHVH"},
       {"label": "The key of its delegation program at Solscan", "url": "https://solscan.io/account/4ZJhPQAgUseCsWhKvJLTmmRRUV74fdoTpQLNfKoekbPY"}
+    ],
+    "COINBASE_CUSTODY": [
+      {"label": "Coinbase: every new wallet gets 0.05 SOL", "url": "https://help.coinbase.com/en/prime/staking/sol"},
+      {"label": "The wallet that gives it, at Solscan", "url": "https://solscan.io/account/59L2oxymiQQ9Hvhh92nt8Y7nDYjsauFkdb3SybdnsG6h"},
+      {"label": "How we looked at the wallets", "url": "https://github.com/stakemap-sol/Solana-Stake-Pools-Research/blob/main/DATA_API.md#stake-in-custody"}
     ]
   }
 }
