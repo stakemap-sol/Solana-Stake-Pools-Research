@@ -41,6 +41,7 @@ Send a `User-Agent` of your own (`my-app/1.0` is enough). The default one of a b
 | `v1/mainnet-beta/<epoch>/<file>.json` | never (immutable) | `max-age=31536000, immutable` | Archived snapshots, several per epoch. Cache them forever. |
 | `v1/mainnet-beta/validators/index.json` | once per epoch | `max-age=300` | Every validator seen since epoch 820, active or gone: vote and identity keys, current and former names, first and last epoch, latest active stake and stake rank. |
 | `v1/mainnet-beta/validators/<vote_pubkey>.json` | once per epoch | `max-age=300` | One validator's history: an entry per finalized epoch with total stake, stake by registry group, stake rank and (since epoch 1042) commission, client version, delinquency and Jito fields. See [Per-validator history](#per-validator-history). |
+| `v1/mainnet-beta/validators/silent.json` | with every `live.json` | `max-age=60` | Who has stake and does not vote now, with the epoch and the day of the last vote. See [Who does not vote](#who-does-not-vote). |
 | `v1/mainnet-beta/app/live.json` | with every `live.json` | `max-age=60` | The live snapshot in a fifth of the size. See [Light files](#light-files). |
 | `v1/mainnet-beta/app/history-<epoch>-<hash>.json` | once per epoch, under a new name | `max-age=31536000, immutable` | The whole history as columns, about 0.25 MB on the wire. The address is `history_app_url` in the manifest. |
 | `v1/mainnet-beta/app/epochs/<epoch>-<hash>.json` | never (immutable) | `max-age=31536000, immutable` | One light snapshot per finalized epoch, corrections applied. The addresses are in the history file. |
@@ -83,7 +84,7 @@ Top-level keys of `live.json` and every archived snapshot:
 | --- | --- |
 | `metadata` | `timestamp_utc`, `epoch`, `epoch_completed_percent`, `cluster_name`. |
 | `script_info` | Run diagnostics: `run_mode` (`full` or `light`), `execution_time_seconds`, `total_validators_in_cluster`, `total_validators_processed_successfully`, `gpav2_fallback_count`, `withdraw_authority_cache`, `checker_version` (since 6.0), `jito_metadata` (`status`: `ok`, `cached` = the Jito API failed and the last good response, at most 24 hours old, was reused, `unavailable` or `skipped`; `validators`: entries loaded; `cache_age_seconds`: age of the reused copy, null when fresh), `validator_age_registry` (since 6.2: `status` ok or missing, `updated_epoch`, `validators`), `engine` (since checker 6.4, epoch 1049, 4 October 2026: diagnostics of the stake engine that reads every stake account of the cluster in one pass - `status` (`ok`, `failed`, `disabled`, `missing` or `skipped`), `served` (validators taken from that pass), `cli_fallback` (validators read one by one through the Solana CLI instead) and, when the pass ran, `unreconciled` with `unreconciled_votes` (validators whose stake from the pass did not match the `activatedStake` the cluster reports) and counters of the pass such as `accounts`, `stake_accounts`, `pages` and `seconds`). |
-| `pool_definitions` | The registry rows used for classification: `short_name`, `long_name`, `group`, `category`, `type`, `public_key`, `description`, `url`, `image`. A row with `withdrawer` is told by two keys together: `public_key` is its stake authority, `withdrawer` its withdraw authority. Such a row comes before the ones with a single key, so one wallet can hold several programs. Rows of type `L` and `U` go by the lockup of a stake account and hold only what belongs to no other row: `L` is every account whose lockup still runs (`public_key` is the stake program), `U` the accounts whose lockup is over, by the key that kept it (`public_key` is the custodian). The day a lockup ends, its stake goes from the first to the second. |
+| `pool_definitions` | The registry rows used for classification: `short_name`, `long_name`, `group`, `category`, `type`, `public_key`, `description`, `url`, `image`. A row with `withdrawer` is told by two keys together: `public_key` is its stake authority, `withdrawer` its withdraw authority. Such a row comes before the ones with a single key, so one wallet can hold several programs. Rows of type `L` and `U` go by the lockup of a stake account and hold only what belongs to no other row: `L` while the lockup runs, `U` when it is over, and `public_key` names the family (see [Stakers](#stakers)). The day a lockup ends, its stake goes from the first to the second. Rows of type `A` go by the seed in the address of a stake account and hold what no row before them has claimed: `public_key` is `word:0`, and the tenth column of the registry names the validators where this seed means something else (see [Stake in custody](#stake-in-custody)). Rows of type `V` come last and go by the validator: `public_key` is `with:<vote account>`, and the row holds what no other row has claimed there (see [Stake through an app](#stake-through-an-app)). |
 | `validators` | One entry per validator, see below. |
 
 Each `validators[]` entry:
@@ -126,9 +127,17 @@ How it is found: within an epoch the active stake of a validator is fixed, it ca
 
 `validators/index.json` lists all validators with `vote`, `identity`, `name`, `icon_url`, `aliases` (former names), `former_identities`, `first_epoch`, `last_epoch`, `epochs`, `active_lamports`, `stake_rank`, `groups` (count), `validator_age`, `validator_age_epoch`, `validator_age_source` and `validator_age_is_min`; `active_lamports` and `stake_rank` are those of the running epoch (`epoch`, `ts`), and a validator without stake keeps the amount of its last epoch and has no rank (null); the rest is as of each validator's last epoch, sorted by last epoch then stake; `active_validators_count` counts the ones present in the latest epoch.
 
+### Who does not vote
+
+`validators/silent.json` is a small file with every validator that has active stake and does not vote at this moment: `validators` = `{"<vote_pubkey>": [last_vote_epoch, active_lamports, last_vote_day]}`, the largest stake first, `ts` = when it was looked at. Stake there earns nothing until the validator votes again.
+
+- The epoch is `0` and the day `null` for a validator that has never voted. The day is in UTC, worked out from the slot of the last vote and the ends of the epochs around it.
+- A node that is away for some minutes stands here too. From one whole epoch on, `last_vote_epoch` below the epoch before this one, its stakers have missed the rewards of an epoch.
+- When most of the network would stand in it, the node that we ask is behind and not the network: then the last good file stays, and `ts` says how old it is.
+
 ## Corrections of past epochs
 
-Sometimes a program or a pool is found late: its stake has stood inside another row, or in `OTHER`, in every snapshot before. When its past amounts can be worked out from the chain, they are published in [`history-corrections/`](history-corrections/), one file per registry row with the way it was done and how exact it is, and `aggregated-history.json` and the per-validator files are built with them. So the history of every stake pool begins with the pool itself, or with epoch 820, and not with the day its row was added.
+Sometimes a program or a pool is found late: its stake has stood inside another row, or in `OTHER`, in every snapshot before. When its past amounts can be worked out from the chain, they are published in [`history-corrections/`](history-corrections/), one file per registry row with the way it was done and how exact it is, and `aggregated-history.json` and the per-validator files are built with them. So the history of every stake pool begins with the pool itself, or with epoch 820, and not with the day its row was added. From the epoch `at_most_from` on, which was not over when a file was written, a row takes no more than its source holds in the snapshot, and a number far above all stake means the whole of it.
 
 The snapshots themselves are never changed: a snapshot shows what was known in its epoch, the history shows what is known now. The light snapshots in `app/epochs/` are corrected copies: `metadata.corrected_rows` names the rows, `metadata.recorded_snapshot_url` leads to the recorded file.
 
@@ -166,11 +175,66 @@ A staker is a pool, a program or a large holder: one registry group. `stakers/in
 
 `stakers/<GROUP>.json` is one of them in the running epoch: `active`, `previous`, `network` (all active stake), `joined` and `left` (validators, against the epoch before), `validators` as rows of `[vote, name, active, activating, deactivating, active one epoch earlier]`, `keys` as `[type, public key, registry row]`, `history` as columns (`epochs`, `ts`, `active`, `validators`). `stakers/<KEY>.json`, with a `key` of `entities.json`, has the same for an owner of several rows, all of them together, and in `parts` what each of them holds. For the pools and programs that say why they move stake, `why` adds up the reasons of the last ten epochs: `epochs` (first and last), `left` and `came`, each a list of `[reason, validators, lamports]` with the largest sum first; the line without a reason, if there is one, has `null` in its place.
 
-Some owners hold more than one row of the registry. `entities.json` in this repository names them (`key`, `name`, `image`, `url`, `description`) with their `groups`, each with a short `label` of 22 characters at most, while the full name is the `long_name` of its row; `app/live.json` carries the same list as `entities`. `proofs` in both files says how the owner of a group is known: one to three links per group, each with a `label` and a `url`. The stake of an owner is the sum of its rows, but a validator can have stake from two of them, so `entities` in the history as columns holds the number of different `validators` for every owner and every epoch, with the `groups` it was counted for.
+Some owners hold more than one row of the registry. `entities.json` in this repository names them (`key`, `name`, `image`, `url`, `description`) with their `groups`, each with a short `label` of 22 characters at most, while the full name is the `long_name` of its row; `app/live.json` carries the same list as `entities`. `proofs` in both files says how the owner of a group is known: one to three links per group, each with a `label` and a `url`. `managers` in the same file names keys that manage the stake of a group and do not own it, such as the wallet that signs for an exchange: registry group -> list of keys. They stand as `managers` in `stakers/<GROUP>.json`, and `stakers/index.json` has all of them the other way round, key -> group, so that whoever looks for such a key finds its stake. The stake of an owner is the sum of its rows, but a validator can have stake from two of them, so `entities` in the history as columns holds the number of different `validators` for every owner and every epoch, with the `groups` it was counted for.
 
 A row whose owner is known from the chain and from block explorers says so in its `description` ("How we know: ..."), and `proofs` in `entities.json` leads to the public pages where it can be checked: registry group -> list of `label` and `url`. For the owner `SOLANA_FOUNDERS`, the stake that the genesis of Solana gave to its founders, the proof is the launch code itself: it names 15 stake positions, and the address of every account follows from it. Nine of them stand as `FOUNDERS_NINE`, three more as `FOUNDERS_THREE`, the other three no longer lie there.
 
 **Locked stake, by where it comes from.** A stake account that was ever under a lockup keeps two things for good: the key that kept the lockup and the date on which it ends or has ended. A part that is split off takes both along. [`lock-families.json`](lock-families.json) says which of these marks belong together: `families` with their `name`, `what` it is, `how_we_know` and `links`, and `rules`, read from the top, the first one that fits decides. A rule names the keys that kept the lockup (`keepers`), the withdraw authorities (`wallets`), the stake accounts themselves (`accounts`), the first and the last date (`from`, `to`), the days of the month (`days`) and the largest stake in SOL (`most`); what it does not name it does not ask. A stake account that was looked at one by one stands in `accounts` as the first 16 signs of the SHA-256 of its address, and a wallet can stand in `wallets` in the same way: an account keeps its address when it goes to another wallet, and a part that is split off stays in the wallet at first. Every family has two groups in the registry, one while the lockup runs and one when it is over, under the owners `BIG_CURRENT_LOCKED` ("Big locked stakes") and `BIG_OLD_ONCE_LOCKED` ("Old big once locked stakes"). On the day a lockup ends its stake goes from the one to the other by itself. The name of a part says where the stake comes from, not whose it is today. The rows have the type `L` (locked) or `U` (over), and `lock:<family>:running` or `lock:<family>:over` in place of a public key; the light files of `app/` leave it empty, since it is no address.
+
+### Stake through an app
+
+Some apps run a validator of their own, or have one run under their name, and offer it to those who stake. No key on the chain says through which app a stake came, but the validator does: the rows of the kind `THROUGH_AN_APP` have the type `V` and `with:<vote account>` in place of a key, and hold what no other row has claimed on that validator. This SOL belongs to the people who staked it and not to the app. A large holder who chose the validator without its app is in the same row.
+
+Is it really the app? Most stake accounts are made with a seed, a short text that goes into the address, and every app writes it in its own way. On 1 January 2027 we read how 50 accounts of every app were made, 40 taken by lot and the ten largest:
+
+| Row | Validators | What the app writes | By lot, of 40 | The largest, of 10 |
+| --- | --- | --- | --- | --- |
+| `APP_LEDGER` | Ledger by Figment, Ledger by Bitwise | `stake:` and 26 hexadecimal digits | 40 | 10 |
+| `APP_EVERSTAKE` | Everstake | `exodus:` and the time, or `everstake`, a partner and the time | 27 and 3, 10 without a seed | 5 and 5 |
+| `APP_TANGEM` | the validator with the website tangem.com | 30 hexadecimal digits | 40 | 9, one could not be read |
+| `APP_SOLFLARE` | Solflare | `stake:` and a number | 40 | 10 |
+| `APP_SOLANA_MOBILE` | Solana Mobile Validator | `stake:` and a number | 40 | 8 |
+| `APP_TRUST_WALLET` | Trust Nodes | 32 letters and digits, a new key every time | 40 | 10 |
+| `APP_PHANTOM` | Phantom Validator | nothing, every account has a key of its own | 40 | 7 |
+| `APP_BITGET` | Bitget Wallet | nothing, every account has a key of its own | 40 | 10 |
+
+Where the app writes nothing, the validator alone speaks for it, and some of the stake may have come from other apps. Everstake is no wallet but a company that runs a validator for several of them.
+
+### Stake of a fund
+
+A fund that is listed in the United States tells the SEC every quarter how much SOL it holds and stakes. Validators whose stake shows the same amount on the same days belong to it. The rows of the kind `FUNDS_AND_COMPANIES`, with the stake that was active or on its way in the epoch in which the day ended:
+
+| Row | Validators | Day | In the report, SOL | In this archive, SOL | Epoch |
+| --- | --- | --- | --- | --- | --- |
+| `FUND_BITWISE` (BSOL) | Bitwise Onchain Solutions, named in the report | 31 December 2025 | 5,154,309 held | 5,153,748 | 903 |
+| | | 31 March 2026 | 6,905,641 held | 6,907,593 | 949 |
+| | | 30 June 2026 | 8,047,219 held | 8,066,147 | 995 |
+| | | 30 September 2026 | 11,304,758 held | 11,330,722 | 1046 |
+| `FUND_FIDELITY` (FSOL) | three without a name | 31 March 2026 | 848,168 staked | 847,844 | 949 |
+| | | 30 June 2026 | 1,681,514 staked, 99.64% of what it held | 1,688,751 | 995 |
+| | | 30 September 2026 | 2,034,562 staked | 2,035,846 | 1046 |
+| `FUND_GRAYSCALE` (GSOL) | three without a name | 31 December 2025 | 1,293,747 held | 1,297,987 | 903 |
+| | | 30 June 2026 | 1,373,774 held | 1,406,485 | 995 |
+| | | 30 September 2026 | 1,821,063 held | 1,848,944 | 1046 |
+
+The funds of Bitwise and Grayscale hold nearly all of their SOL staked. Where a row ends with `:0`, it takes only the stake accounts on the validator whose seed is `0`: this is how the custody of Coinbase makes them, one for every cold wallet, and both funds name it as their custodian. The links to the reports are in `proofs`.
+
+### Stake in custody
+
+Funds, companies and other large holders keep SOL in cold wallets at Coinbase and stake it from there. They [choose the validator themselves](https://help.coinbase.com/en/prime/staking/partial-amounts-and-addresses), by its vote account. The row `COINBASE_CUSTODY` has the type `A` and `word:0` in place of a key, because this custody makes the address of a stake account from the wallet and the seed `0`, one account for every wallet. It holds this stake with all validators, as far as no other row has claimed it: the funds of Bitwise and Grayscale lie in the same custody and have rows of their own. Whose SOL it is does not show.
+
+Is it really Coinbase? It [gives every new wallet of its custody 0.05 SOL](https://help.coinbase.com/en/prime/staking/sol), so the first transaction of a wallet tells. On 1 January 2027 we read it for 987 of the 1,997 wallets, the largest ones, with 99.6 percent of this stake:
+
+| The first SOL came from | In the years | Wallets | Their stake, SOL |
+| --- | --- | --- | --- |
+| [`59L2oxym...`](https://solscan.io/account/59L2oxymiQQ9Hvhh92nt8Y7nDYjsauFkdb3SybdnsG6h), Coinbase 5 on Solscan | since January 2022 | 942 | 23,712,493 |
+| the wallets Coinbase 1, 2 and 3 | August to December 2021 | 19 | 1,087,692 |
+| two wallets that gave the same until the day on which Coinbase 1 and 2 began | January to August 2021 | 21 | 3,242,584 |
+| somewhere else, or it could not be told | | 5 | 117,372 |
+
+Kraken uses the same seed for the wallets that it keeps for others. Its two validators stand in the tenth column of the row, and what lies there is not counted.
+
+The past comes from the stake accounts: the chain still has the last delegation of each of them, and the ones before that stand in the transactions of their wallets. We held it against the addresses that the snapshots list for validators with few accounts: in 75,355 of 75,752 cases an account stood in the list where we say it was. Accounts that were closed since are known only in part (we read the 483 that can have held the most, and six of them were made in this way), so a small part of this stake stays in `OTHER` for the time before.
 
 ## Events
 
@@ -322,9 +386,12 @@ What a staker really earned with a validator, measured epoch by epoch since epoc
 | `inflation10` ..., `mev10` ... | The two parts of it, `mev` with the shared fees. |
 | `earned10` ... | The same with the effect of stake that came or left, see below: what those who were there have earned. |
 | `epochs10` ... | How many epochs were counted. |
-| `thousand`, `place_all` | What 1,000 SOL staked at the beginning of epoch 820 are today, tips and fees included, and the place by it: for validators that were there in every epoch. Over so many epochs luck evens out. `ranked_all` says how many there are, `thousand_median` what the median validator has. |
+| `thousand`, `place_all` | What 1,000 SOL staked at the beginning of epoch 820 are today beside a steady stake (see below), tips and fees included, and the place by it: for validators that were there in every epoch. Over so many epochs luck evens out. `ranked_all` says how many there are, `thousand_median` what the median validator has. |
 | `commission_max`, `mev_commission_max`, `raises` | The highest commission (percent) and MEV commission (basis points) of the validator in all these epochs, and how many times the commission went up. |
 | `place` | By `year30`, for validators with 10,000 SOL or more, all 30 epochs and a commission below 100 percent; `ranked` says how many there are. |
+| `kept`, `brought` | A commission told in SOL, for 1,000 SOL over the last 365 days beside a steady stake: what the validator kept as its commission on the inflation and on the MEV tips, and what the staker had more at the end. `null` when the validator was not there in every one of these epochs. |
+
+`last_year` says which epochs these 365 days are (`first_epoch`, `last_epoch`, `days`) and what the median validator with 10,000 SOL or more and a commission below 100 percent kept and brought (`kept_median`, `brought_median`), and what those brought that kept nothing (`brought_median_without_commission`).
 
 `network` holds the median, the best tenth and the average by stake for each of the three windows, and how long their epochs were on average (`epoch_seconds`). `yields/network.json` has the same for every single epoch.
 
@@ -336,7 +403,7 @@ How it is measured, and what it was compared with:
 - MEV: the tips of the validator from Jito's public API. On 60 stake accounts the part that arrived is the one worked out here, to four digits.
 - Fees: what the validator handed over to its stakers, from the same accounts on the chain, compared in the same way.
 
-Alpenglow counts the reward of an epoch by the stake of the epoch before, and shares it among the stake of now. When half of the stake of a validator leaves, those who stay earn twice as much, once; when its stake doubles, everyone earns half. The files of the validators and `earned` have what really arrived. `year` and `place` take this effect out, because it says nothing about the validator.
+Alpenglow counts the reward of an epoch by the stake of the epoch before, and shares it among the stake of now. When half of the stake of a validator leaves, those who stay earn twice as much, once; when its stake doubles, everyone earns half. The files of the validators and `earned` have what really arrived. `year`, `thousand` and the places take this effect out, because it says nothing about the validator: each reward is divided by the stake it was counted by.
 
 ### Pool tokens
 
@@ -364,7 +431,7 @@ The prices before that come from deposits and withdrawals of those epochs, SOL a
 | Field | Meaning |
 | --- | --- |
 | `earned`, `earned_mev` | SOL that the stakers of the validator earned in the year after its commission, and the MEV and shared fees in it. Measured as in [Yields](#yields). |
-| `thousand`, `place`, `of`, `median_thousand` | What 1,000 SOL of 1 January are now; the place by it among the validators that were there in every epoch with 1,000 SOL or more on average; the median of them. |
+| `thousand`, `place`, `of`, `median_thousand` | What 1,000 SOL of 1 January are now beside a steady stake, as in [Yields](#yields); the place by it among the validators that were there in every epoch with 1,000 SOL or more on average; the median of them. |
 | `stake_first`, `stake`, `stake_high`, `stake_average` | Active stake in lamports: when the year opened, now, the most (`[epoch, lamports]`), on average. |
 | `givers`, `joined` | The pools, programs and known holders that stake 100 SOL or more with it now, the largest first, and those of them that came in the year: `[[group, epoch], ...]`. The programs of one owner count as one. |
 | `commission_max`, `mev_commission_max` | The highest commission of the year in percent, the highest MEV commission in hundredths of a percent. |
